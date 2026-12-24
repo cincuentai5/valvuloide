@@ -185,5 +185,6 @@ html{scroll-padding-top:0}
 @media(max-width:560px){.familias button{padding:12px 15px;font-size:15px}}
 
 /* Bloque de materiales */
-.tablas{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:40px 28px}.tablas li{display:flex;flex-direction:column;align-items:flex-start}
+.tablas{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px}.tablas li{display:flex;flex-direction:column;align-items:flex-start}
 .tablas .foto{display:block;width:100%}.tablas img{display:block;width:100%;height:auto;border-radius:22px}.tablas h3{margin:20px 0 0;font-size:22px;font-weight:600}.tablas h3 a{color:inherit}.tablas p{margin:8px 0 20px;font-size:17px;line-height:1.5;flex:1}
+@media(max-width:1099px){.tablas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:599px){.tablas{grid-template-columns:minmax(0,1fr)}}
