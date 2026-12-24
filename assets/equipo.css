@@ -19,3 +19,13 @@
 /* Modo miniatura, solo para generar las imágenes */
 .mini .panel,.mini header,.mini .tools,.mini #tags,.mini #lines,.mini .flow,.mini #hint{display:none!important}
 .mini .app{display:block}.mini #stage{height:100vh!important}
+
+.vv-barra .lupa{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* Equipos relacionados */
+.vv-rel{background:#01040a;color:#fff;padding:52px max(16px,calc(50vw - 600px)) 8px}.vv-rel h2{margin:0 0 22px}
+.vv-rel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.vv-rel a{display:block;height:100%;color:#fff;text-decoration:none;border:1px solid #16304f;border-radius:16px;overflow:hidden;background:#061122;transition:border-color .2s}.vv-rel a:hover{border-color:#4aa4ff}
+.vv-rel img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#0b1f3a}.vv-rel b{display:block;padding:14px 16px 4px;font-weight:600;font-size:19px;line-height:1.2}.vv-rel span{display:block;padding:0 16px 18px;font-size:16px;line-height:1.4;color:#b4c6de}
+@media(max-width:899px){.vv-rel ul{grid-template-columns:1fr 1fr}}
+@media(max-width:559px){.vv-rel ul{grid-template-columns:1fr;gap:10px}.vv-rel a{display:grid;grid-template-columns:36% minmax(0,1fr);grid-template-rows:auto 1fr}.vv-rel img{grid-row:1/3;height:100%}}
+.visor .vv-rel,.mini .vv-rel,.mini .vv-mas{display:none}

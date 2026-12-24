@@ -5,7 +5,7 @@
 <title>Variador de frecuencia por dentro | Valvuloide</title>
 <meta name="description" content="Explicación 3D interactiva de un variador de frecuencia: rectificador, bus de corriente directa, capacitores, IGBT, modulación PWM y resistencia de frenado.">
 <link rel="canonical" href="https://valvuloide.online/variador-frecuencia/"><meta name="theme-color" content="#01040a"><link rel="icon" href="../assets/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icono-180.png">
-<meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Variador de frecuencia por dentro"><meta property="og:description" content="Explicación 3D interactiva de un variador de frecuencia: rectificador, bus de corriente directa, capacitores, IGBT, modulación PWM y resistencia de frenado."><meta property="og:url" content="https://valvuloide.online/variador-frecuencia/"><meta property="og:image" content="https://valvuloide.online/assets/portada.jpg">
+<meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Variador de frecuencia por dentro"><meta property="og:description" content="Explicación 3D interactiva de un variador de frecuencia: rectificador, bus de corriente directa, capacitores, IGBT, modulación PWM y resistencia de frenado."><meta property="og:url" content="https://valvuloide.online/variador-frecuencia/"><meta property="og:image" content="https://valvuloide.online/assets/compartir/variador-frecuencia.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Variador de frecuencia en 3D"><meta name="twitter:card" content="summary_large_image">
 <script>if(/[?&]visor/.test(location.search))document.documentElement.classList.add('visor');if(/[?&]mini/.test(location.search))document.documentElement.classList.add('mini','visor')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
@@ -86,10 +86,10 @@ header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
 .flow.steam{background:#ffe3c7;color:#3a1d08}
 .read{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:9px}.read dt{font-size:14px;color:var(--soft)}.read dd{margin:0;font:600 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
 </style>
-<link rel="stylesheet" href="../assets/equipo.css?v=my1zjg2c">
+<link rel="stylesheet" href="../assets/equipo.css?v=my25t8h9">
 </head>
 <body>
-<nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><a href="../#equipos">Todos los equipos</a></nav>
+<nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><a href="../#buscar"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar equipo</a></nav>
 <main>
 <section class="app">
 <header><h1>Variador de frecuencia</h1></header>
@@ -137,6 +137,7 @@ header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
 <p class="note">Modelo didáctico. Los valores son un ejemplo con red de 460 V y 60 Hz y un motor de 4 polos. Los pulsos se dibujan mucho más anchos y lentos que los reales, y no se muestran filtros, fusibles ni protecciones.</p>
 </section>
 </main>
+<nav class="vv-rel" aria-labelledby="vv-rel"><h2 id="vv-rel">Va de la mano con</h2><ul><li><a href="../motor-electrico/"><img src="../assets/mini/motor-electrico.webp" width="640" height="480" loading="lazy" alt=""><b>Motor eléctrico trifásico</b><span>El rotor persigue un campo magnético que gira.</span></a></li><li><a href="../arrancador-motor/"><img src="../assets/mini/arrancador-motor.webp" width="640" height="480" loading="lazy" alt=""><b>Arrancador de motor</b><span>Un imán conecta el motor y el calor lo protege.</span></a></li><li><a href="../bomba-centrifuga/"><img src="../assets/mini/bomba-centrifuga.webp" width="640" height="480" loading="lazy" alt=""><b>Bomba centrífuga</b><span>El impulsor lanza el agua hacia afuera.</span></a></li><li><a href="../lazo-control/"><img src="../assets/mini/lazo-control.webp" width="640" height="480" loading="lazy" alt=""><b>Lazo de control PID</b><span>Medir, comparar y corregir: así se mantiene un nivel.</span></a></li></ul></nav>
 <nav class="vv-mas" aria-label="Más equipos"><a class="sig" href="../espacios-confinados/">Siguiente: Espacios confinados</a><a href="../#equipos">Todos los equipos</a></nav>
 
 <script src="../assets/three-0.159.0.min.js"></script>
