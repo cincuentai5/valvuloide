@@ -167,3 +167,4 @@ html{scroll-padding-top:0}
 .lista a{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;border-radius:14px}
 .lista img{aspect-ratio:4/3;height:100%}.lista b{font-size:clamp(13px,1.15vw,16px);padding:8px 10px 8px 12px}}
 @media(min-width:1024px) and (max-width:1279px){.lista a{grid-template-columns:34% minmax(0,1fr)}.lista b{padding:8px 6px 8px 10px}}
+@media(min-width:1360px){.lista{grid-template-columns:repeat(6,minmax(0,1fr))}.lista a{grid-template-columns:38% minmax(0,1fr)}.lista b{font-size:15px;padding:8px 8px 8px 12px}}
