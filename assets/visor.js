@@ -21,5 +21,4 @@
   });
   // El primer modelo se carga solo cuando el visor está por aparecer
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&ancho.matches){o.disconnect();if(!actual)abrir(items[0].dataset.eq)}},{rootMargin:'300px'}).observe(visor);
-  marco.addEventListener('pointerenter',()=>document.querySelector('.custom-cursor').classList.remove('is-visible'));
 })();

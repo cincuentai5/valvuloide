@@ -17,7 +17,7 @@
 .preloader-status span{color:rgba(255,255,255,.5);font-size:18px;font-weight:400}
 .preloader-status strong{color:#fff;font-size:28px;font-weight:400;line-height:1}.preloader-status b{font:inherit}
 html.is-loading{overflow:hidden}
-.custom-cursor{position:fixed;z-index:1100;top:0;left:0;width:0;height:0;opacity:0;pointer-events:none;transition:opacity .2s ease;will-change:transform}.custom-cursor.is-visible{opacity:1}.custom-cursor-ring{position:absolute;top:0;left:0;width:30px;height:30px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%);transition:width .25s ease,height .25s ease,background-color .25s ease;mix-blend-mode:difference}.custom-cursor-ring::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}.custom-cursor.is-hovering .custom-cursor-ring{width:46px;height:46px;background:rgba(255,255,255,.12)}
+
 .hero-copy{left:auto;right:40px}
 .site-header,.hero-title .kicker,.app-download,.hero-copy>p,.hero-copy .actions .pill{opacity:0}
 .site-header{transform:translateY(22px);filter:blur(5px)}
@@ -47,8 +47,8 @@ html.is-loading{overflow:hidden}
 @keyframes card-rise{to{opacity:1;transform:translateY(0)}}
 
 @media(max-width:900px){.hero-copy{left:24px;right:auto}}
-@media(pointer:fine){body,a,button{cursor:none}}
-@media(pointer:coarse){.custom-cursor{display:none}}
+
+
 @media(prefers-reduced-motion:reduce){.site-header,.hero-title .kicker,.app-download,.hero-copy>p,.hero-copy .actions .pill,.title-char,.second-ui .second-intro,.second-ui .feature-grid article{animation-duration:.01ms!important;animation-delay:0s!important}}
 /* ===== Valvuloide: cambios sobre la plantilla ===== */
 html{scroll-padding-top:90px}
@@ -133,10 +133,9 @@ td{color:#d3dff0}
   .feature-grid article{height:200px}
 }
 /* Sin WebGL */
-.sin3d .preloader,.sin3d #scene,.sin3d .logo-flight,.sin3d .second-ui,.sin3d .custom-cursor{display:none!important}
+.sin3d .preloader,.sin3d #scene,.sin3d .logo-flight,.sin3d .second-ui{display:none!important}
 .sin3d main{height:100vh}
 .sin3d .site-header,.sin3d .hero-ui *{opacity:1!important;transform:none!important;filter:none!important}
-.sin3d body,.sin3d a{cursor:auto}
 /* Ajustes tras la revisión visual */
 html{scroll-padding-top:0}
 .lista img{height:auto}
