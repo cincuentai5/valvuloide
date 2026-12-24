@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
-<link rel="stylesheet" href="assets/estilo.css?v=my13rc9q">
+<link rel="stylesheet" href="assets/estilo.css?v=my145wfq">
 <script>
 // Si no hay WebGL o la escena falla, la página se muestra sin 3D en lugar de quedarse cargando.
 function sin3D(){document.documentElement.classList.add('sin3d');document.documentElement.classList.remove('is-loading')}
@@ -50,6 +50,7 @@ addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.j
   <a class="trust-card" href="valvula-bola/" data-eq="valvula-bola">Bola</a>
   <a class="trust-card" href="valvula-mariposa/" data-eq="valvula-mariposa">Mariposa</a>
   <a class="trust-card" href="valvula-check/" data-eq="valvula-check">Check</a>
+  <a class="trust-card" href="valvula-seguridad/" data-eq="valvula-seguridad">Seguridad</a>
   <a class="trust-card" href="bomba-centrifuga/" data-eq="bomba-centrifuga">Bomba centrífuga</a>
   <a class="trust-card" href="intercambiador/" data-eq="intercambiador">Intercambiador</a>
   <a class="trust-card" href="trampa-vapor/" data-eq="trampa-vapor">Trampa de vapor</a>
@@ -60,7 +61,7 @@ addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.j
   <h2>Cada equipo, pieza por pieza</h2>
   <p class="second-intro">Cada modelo separa sus piezas por color, explica qué hace cada una y se mueve como el equipo real.</p>
   <div class="feature-grid">
-    <article><span>5 modelos</span><div><h3><a href="valvula-compuerta/" data-eq="valvula-compuerta">Válvulas</a></h3><p>Compuerta, globo, bola, mariposa y check. Abren, cierran, regulan o impiden el retorno.</p></div></article>
+    <article><span>6 modelos</span><div><h3><a href="valvula-compuerta/" data-eq="valvula-compuerta">Válvulas</a></h3><p>Compuerta, globo, bola, mariposa, check y seguridad. Abren, regulan o protegen.</p></div></article>
     <article><span>1 modelo</span><div><h3><a href="bomba-centrifuga/" data-eq="bomba-centrifuga">Bombas</a></h3><p>El impulsor toma el agua por el centro y la carcasa cambia su velocidad por presión.</p></div></article>
     <article><span>1 modelo</span><div><h3><a href="intercambiador/" data-eq="intercambiador">Intercambiadores</a></h3><p>El calor cruza la pared de los tubos sin que los dos fluidos se mezclen.</p></div></article>
     <article><span>1 modelo</span><div><h3><a href="trampa-vapor/" data-eq="trampa-vapor">Trampas de vapor</a></h3><p>Un balde que flota saca el condensado y retiene el vapor.</p></div></article>
@@ -79,6 +80,7 @@ addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.j
     <li><a href="valvula-bola/" data-eq="valvula-bola"><img src="assets/mini/valvula-bola.webp" width="640" height="480" loading="lazy" alt=""><b>Válvula de bola</b><span>Un cuarto de vuelta abre o cierra.</span></a></li>
     <li><a href="valvula-mariposa/" data-eq="valvula-mariposa"><img src="assets/mini/valvula-mariposa.webp" width="640" height="480" loading="lazy" alt=""><b>Válvula de mariposa</b><span>Un disco gira dentro del tubo.</span></a></li>
     <li><a href="valvula-check/" data-eq="valvula-check"><img src="assets/mini/valvula-check.webp" width="640" height="480" loading="lazy" alt=""><b>Válvula check</b><span>Se abre sola y no deja regresar el agua.</span></a></li>
+    <li><a href="valvula-seguridad/" data-eq="valvula-seguridad"><img src="assets/mini/valvula-seguridad.webp" width="640" height="480" loading="lazy" alt=""><b>Válvula de seguridad</b><span>Abre de golpe cuando la presión pasa del límite.</span></a></li>
     <li><a href="bomba-centrifuga/" data-eq="bomba-centrifuga"><img src="assets/mini/bomba-centrifuga.webp" width="640" height="480" loading="lazy" alt=""><b>Bomba centrífuga</b><span>El impulsor lanza el agua hacia afuera.</span></a></li>
     <li><a href="intercambiador/" data-eq="intercambiador"><img src="assets/mini/intercambiador.webp" width="640" height="480" loading="lazy" alt=""><b>Intercambiador de calor</b><span>El calor cruza los tubos sin mezclar fluidos.</span></a></li>
     <li><a href="trampa-vapor/" data-eq="trampa-vapor"><img src="assets/mini/trampa-vapor.webp" width="640" height="480" loading="lazy" alt=""><b>Trampa de vapor</b><span>Un balde que flota deja salir el agua y retiene el vapor.</span></a></li>
@@ -92,7 +94,7 @@ addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.j
 
 <section class="bloque" id="comparar">
   <h2>Elige la adecuada</h2>
-  <p class="entrada">Las cinco válvulas controlan el paso, pero cada una hace bien un trabajo distinto.</p>
+  <p class="entrada">Cada válvula hace bien un trabajo distinto. Compáralas antes de escoger.</p>
   <table>
     <thead><tr><th scope="col">Válvula</th><th scope="col">Úsala para</th><th scope="col">Cómo se mueve</th><th scope="col">¿Regula?</th><th scope="col">Pérdida de presión</th></tr></thead>
     <tbody>
@@ -101,13 +103,14 @@ addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.j
       <tr><th scope="row"><a href="valvula-bola/">Bola</a></th><td data-t="Úsala para">Abrir o cerrar rápido y con buen sello</td><td data-t="Cómo se mueve">Palanca, un cuarto de vuelta</td><td data-t="¿Regula?">No la estándar, daña los asientos</td><td data-t="Pérdida de presión">Muy baja</td></tr>
       <tr><th scope="row"><a href="valvula-mariposa/">Mariposa</a></th><td data-t="Úsala para">Tubos grandes donde importan el peso y el espacio</td><td data-t="Cómo se mueve">Palanca o reductor, un cuarto de vuelta</td><td data-t="¿Regula?">Sí, en apertura intermedia</td><td data-t="Pérdida de presión">Baja</td></tr>
       <tr><th scope="row"><a href="valvula-check/">Check</a></th><td data-t="Úsala para">Impedir que el flujo regrese</td><td data-t="Cómo se mueve">Sola, con el empuje del fluido</td><td data-t="¿Regula?">No</td><td data-t="Pérdida de presión">Baja a media</td></tr>
+      <tr><th scope="row"><a href="valvula-seguridad/">Seguridad</a></th><td data-t="Úsala para">Descargar el exceso de presión y proteger el equipo</td><td data-t="Cómo se mueve">Sola, cuando la presión vence al resorte</td><td data-t="¿Regula?">No, solo actúa en una emergencia</td><td data-t="Pérdida de presión">No aplica, no va en la línea de paso</td></tr>
     </tbody>
   </table>
 </section>
 
 <footer class="pie"><span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#marca"/></svg><span>Valvuloide</span></span><p>Modelos didácticos. Para seleccionar u operar un equipo real, usa los datos del fabricante y las normas que apliquen.</p></footer>
 </div>
-<script src="assets/escena.js?v=my13rc9q"></script>
-<script src="assets/visor.js?v=my13rc9q"></script>
+<script src="assets/escena.js?v=my145wfq"></script>
+<script src="assets/visor.js?v=my145wfq"></script>
 </body>
 </html>
