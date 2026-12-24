@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Compatibilidad de aceros en 3D | Valvuloide</title>
+<meta name="description" content="Tabla interactiva de compatibilidad de aceros: norma de tubería, placa, brida, accesorio, válvula y tubing, con su electrodo, varilla TIG y número P.">
+<link rel="canonical" href="https://valvuloide.online/compatibilidad-aceros/"><meta name="theme-color" content="#01040a"><link rel="icon" href="../assets/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icono-180.png">
+<meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Compatibilidad de aceros en 3D"><meta property="og:description" content="Tabla interactiva de compatibilidad de aceros: norma de tubería, placa, brida, accesorio, válvula y tubing, con su electrodo, varilla TIG y número P."><meta property="og:url" content="https://valvuloide.online/compatibilidad-aceros/"><meta property="og:image" content="https://valvuloide.online/assets/portada.jpg">
+<script>if(/[?&]visor/.test(location.search))document.documentElement.classList.add('visor');if(/[?&]mini/.test(location.search))document.documentElement.classList.add('mini','visor')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f3a40;--deep:#0a2a2f;--lift:#17505a;--ink:#f4f1e6;--soft:#b9d0cf;--line:#2f6a72;--hot:#ffd23f;--water:#52c3ff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(29px,4.4vw,50px)}
+h2{font-size:clamp(30px,4vw,44px)}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.app{position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:radial-gradient(90% 60% at 50% 34%,#2a7480 0,#17505a 45%,var(--bg) 100%)}
+header{padding:14px 170px 0 16px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:-6px}
+#stage{position:relative;height:clamp(400px,57svh,640px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 34px);mask-image:linear-gradient(transparent,#000 34px)}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lines line{stroke:var(--ink);stroke-width:1.25;opacity:.85}
+#lines circle{fill:var(--ink);stroke:var(--deep);stroke-width:1.5}
+.tag{position:absolute;left:0;top:0;height:30px;padding:0 10px 0 7px;border:0;border-radius:15px;background:var(--deep);font-size:14px;font-weight:500;line-height:30px;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:opacity .25s,background .2s,color .2s}
+.tag::after{content:"";position:absolute;inset:-6px 0}
+.tag i,.parts i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tag[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.tag.off{transition:none;opacity:0;pointer-events:none}
+.flow{opacity:0;position:absolute;left:0;top:0;padding:3px 10px;border-radius:6px;background:var(--water);color:#06222e;font-weight:600;font-size:15px;line-height:22px;white-space:nowrap;pointer-events:none;transition:opacity .25s}
+.flow.dry{background:var(--soft)}
+.tools{position:absolute;right:12px;top:16px;z-index:2;display:flex;gap:8px}
+.tools button{width:44px;height:44px;border:0;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+[hidden]{display:none!important}
+.tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;padding:24px}
+#load progress{width:200px;accent-color:var(--hot);margin:auto}
+.panel{background:var(--deep);padding:12px 16px 22px;display:grid;gap:12px;align-content:start}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--bg);padding:4px;border-radius:12px}
+.modes button{height:46px;border:0;border-radius:9px;background:none;font-weight:600}
+.modes button[aria-pressed=true]{background:var(--hot);color:#1d2a10}
+.turn label{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.turn output{color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;display:block;touch-action:pan-y;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--water) var(--p,100%),var(--line) var(--p,100%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--water) var(--p,100%),var(--line) var(--p,100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#e2412f;border:4px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#e2412f;border:4px solid var(--ink)}
+#say{min-height:7em}
+@media(max-width:350px){h1{font-size:25px}}
+#say b{display:block;font:600 24px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:5px}
+.band{padding:clamp(40px,6vw,76px) max(16px,calc(50vw - 600px))}
+.band h2{margin-bottom:clamp(20px,3vw,34px)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));column-gap:44px;list-style:none;margin:0;padding:0}
+.parts button{width:100%;height:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start}
+.parts i{width:18px;height:18px;margin-top:4px}
+.parts b{display:block;font-weight:600;font-size:19px}
+.parts span{color:var(--soft)}
+.parts button:hover b{color:var(--hot)}
+.route{background:var(--water);color:#06222e}
+.route ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:24px 32px}
+.route li{border-top:3px solid #06222e;padding-top:12px}
+.route b,.specs b{display:block;font:600 23px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:4px}
+.specs{background:var(--deep)}
+.specs dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 44px}
+.specs dt{font:600 clamp(42px,6vw,62px)/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--hot);margin-bottom:8px}
+.specs dd{margin:0;max-width:46ch}
+.note{margin-top:36px;color:var(--soft);font-size:15px;max-width:75ch}
+@media(min-width:900px){
+.app{grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto 1fr}
+header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
+#stage{grid-column:1;grid-row:1/3;height:clamp(560px,100svh,900px)}
+.tools{top:auto;right:auto;left:calc(100% - 360px);bottom:16px}.tools button{background:var(--bg)}
+.panel{grid-column:2;grid-row:2;padding:0 30px 30px;gap:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.modes button{padding:0}
+.modes{grid-template-columns:6fr 9fr 5fr 8fr}.modes button{padding:0 2px;white-space:nowrap}.flow.steam{background:#ffe3c7;color:#3a1d08}.flow.oil{background:#ffc04d;color:#2e1c00}.flow.air{background:#dff3ff;color:#0a2a3a}#sl{--water:#ffb03a}
+.vtabla{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:500;text-underline-offset:4px;text-decoration-color:var(--water)}
+.modes button{font-size:16px}
+.tag{height:36px;border-radius:10px;line-height:15px;font-size:12px;text-align:left;color:var(--soft)}.tag b{display:block;font-size:14px;line-height:16px;font-weight:600;color:var(--ink)}.tag[aria-pressed=true],.tag[aria-pressed=true] b{color:var(--deep)}.tag b.d{color:#ffc04d}.tag[aria-pressed=true] b.d{color:#7a3d00}
+@media(min-width:900px){.panel{padding-bottom:76px;gap:12px}.visor h1{font-size:27px}.visor header{padding-top:20px;padding-bottom:12px}.visor #say{min-height:0}}.elige{display:grid;gap:10px}.elige label{display:block;font-weight:500;margin-bottom:4px}
+.fila{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}.fila.uno{grid-template-columns:minmax(0,1fr)}
+.fila button,.elige select{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fila button{display:grid;place-items:center;padding:0}.fila svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.elige select{width:100%;padding:0 10px;font:600 17px Barlow,sans-serif;text-overflow:ellipsis}
+.fila button:hover,.elige select:hover{border-color:var(--water)}
+.app[data-modo=comp] .turn>label,.app[data-modo=comp] #sl,.app[data-modo=parts] .turn>label,.app[data-modo=parts] #sl,.app[data-modo=comp] #pause{display:none!important}
+#say .cod{display:block;font-weight:600;font-size:19px;margin-bottom:5px;overflow-wrap:anywhere}#say p+p{margin-top:8px}
+.dud{color:#ffc04d;font-weight:600}
+.flow.a{background:#4fa3ff;color:#04182c}.flow.b{background:#f08a2c;color:#2a1200}
+.tabla{background:var(--bg)}.busca{max-width:560px;margin-bottom:22px}.busca label{display:block;font-weight:500;margin-bottom:6px}
+.busca input{width:100%;height:50px;border:1px solid var(--line);border-radius:10px;background:var(--deep);padding:0 14px;font-size:18px}.busca input::placeholder{color:#8ba4c4}
+#cuantos{margin-top:8px;color:var(--soft);font-size:15px}
+.rueda{overflow-x:auto}table{border-collapse:collapse;font-size:15px;line-height:1.35;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}thead th{font-weight:600;color:var(--soft);font-size:14px;vertical-align:bottom}
+tbody th{font-weight:400;position:sticky;left:0;background:var(--bg);min-width:190px;padding-right:16px}tbody th button{background:none;border:0;padding:0;min-height:28px;text-align:left;font-weight:600;font-size:17px;text-decoration:underline;text-decoration-color:var(--water);text-underline-offset:4px}tbody th button:hover{color:var(--water)}tbody th small{display:block;color:var(--soft);font-size:14px}
+tr.fam th{position:static;font:600 23px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;padding-top:30px}
+td span{display:block}mark{background:#ffd23f;color:#1a1200;border-radius:3px;padding:0 2px}@media(min-width:1100px){td span{white-space:nowrap}}td .dud::after{content:"por verificar";display:block;font-weight:400;font-size:13px}
+@media(max-width:1099px){thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}table,tbody,tr,td,tbody th{display:block}tbody tr:not(.fam){border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:10px 16px}tbody th,td{border:0;padding:0}tr:not(.fam) th{grid-column:1/-1;position:static}td::before{content:attr(data-l);display:block;color:var(--soft);font-size:13px}}
+
+.flow.steam{background:#ffe3c7;color:#3a1d08}
+.read{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:9px}.read dt{font-size:14px;color:var(--soft)}.read dd{margin:0;font:600 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+</style>
+<link rel="stylesheet" href="../assets/equipo.css?v=my1cdwjh">
+</head>
+<body>
+<nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><a href="../#equipos">Todos los equipos</a></nav>
+<main>
+<section class="app">
+<header><h1>Qué norma lleva cada acero</h1></header>
+<div id="stage" tabindex="0" role="group" aria-label="Modelo 3D del tramo de tubería. Arrastra o usa las flechas para girarlo.">
+<div id="load"><span id="loadtxt">Armando el tramo de tubería…</span><progress id="bar" max="1" value="0.05"></progress></div>
+<svg id="lines" aria-hidden="true"></svg>
+<div id="tags"></div>
+<div class="flow" id="fin">Entra →</div><div class="flow" id="fout">Sale →</div>
+</div>
+<div class="tools">
+<button id="pause" aria-label="Pausar" hidden></button>
+<button id="zoom" aria-pressed="false" aria-label="Acercar"></button>
+<button id="home" aria-label="Volver a la vista inicial"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
+</div>
+<div class="panel">
+<div class="elige"><label for="mA" id="lA">Material</label><div class="fila"><button id="prev" aria-label="Material anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><select id="mA"></select><button id="next" aria-label="Material siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div id="segundo" hidden><label for="mB">Comparar con</label><div class="fila uno"><select id="mB"></select></div></div></div><div class="modes" role="group" aria-label="Qué quieres ver">
+<button data-m="parts" aria-pressed="true">Piezas</button><button data-m="smaw" aria-pressed="false">Electrodo</button><button data-m="tig" aria-pressed="false">TIG</button><button data-m="comp" aria-pressed="false">Comparar</button>
+</div>
+<div class="turn"><label for="sl"><span>Avance del cordón</span><output id="out" for="sl"></output></label>
+<input id="sl" type="range" min="0" max="100" step="1" value="0">
+<dl class="read"><div><dt>Número P</dt><dd id="r0"></dd></div><div><dt>Número UNS</dt><dd id="r1"></dd></div></dl></div>
+<div id="say" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="band"><h2>Qué hace cada pieza</h2><ul class="parts" id="list"></ul></section>
+
+<section class="band route"><h2>Cómo leer la tabla</h2>
+<ol>
+<li><b>Elige el material de la línea</b>Cada renglón es un acero o una aleación. Casi siempre lo fija el servicio: qué fluido pasa, a qué temperatura y a qué presión.</li>
+<li><b>Busca la norma según la pieza</b>El mismo metal cambia de norma según cómo se fabrica. Un tubo, una brida forjada y una válvula fundida de 304 llevan tres códigos distintos.</li>
+<li><b>Toma el aporte de soldadura</b>La tabla da un electrodo revestido y una varilla TIG para unir ese material con él mismo.</li>
+<li><b>Revisa el número P</b>ASME agrupa los metales que se comportan parecido al soldarse. Sirve para saber qué procedimientos ya calificados se pueden aprovechar.</li>
+</ol></section>
+
+<section class="band tabla" id="tabla"><h2>La tabla completa</h2>
+<div class="busca"><label for="q">Busca una norma, un acero o una soldadura</label><input id="q" type="search" placeholder="A-105, 316L, ER-309…" autocomplete="off" spellcheck="false"><p id="cuantos" role="status"></p></div>
+<div class="rueda" tabindex="0" role="region" aria-label="Tabla de materiales"><table><thead><tr id="cab"></tr></thead><tbody id="filas"></tbody></table></div>
+<p class="note"><span class="dud">Por verificar</span> señala un dato que no pudimos confirmar o que parece no corresponder a ese material. No lo uses sin revisarlo en la norma.</p></section><section class="band specs"><h2>Lo que conviene saber</h2>
+<dl>
+<div><dt>F304 y CF8</dt><dd><b>Dos nombres, un mismo tipo de acero</b>F304 es la forja y CF8 es la fundición del 304. Se usan juntos en la misma línea, aunque la composición no sea idéntica.</dd></div>
+<div><dt>L</dt><dd><b>Bajo carbono</b>En 304L y 316L la L indica menos carbono. Ayuda a que la zona soldada conserve su resistencia a la corrosión.</dd></div>
+<div><dt>A-53 y A-106</dt><dd><b>Los dos son tubo de acero al carbón</b>A-53 es de uso general y puede tener costura. A-106 siempre es sin costura y está pensado para servicio a alta temperatura.</dd></div>
+<div><dt>15E</dt><dd><b>El grado 91 va aparte</b>Las ediciones recientes de ASME IX lo separan como P 15E. Antes estaba en el 5B, y todavía hay tablas que lo muestran así.</dd></div>
+<div><dt>Solo TIG</dt><dd><b>Titanio</b>La tabla no da electrodo revestido para titanio. Se suelda con TIG y mucha protección de gas, porque caliente reacciona con el aire.</dd></div>
+<div><dt>P igual</dt><dd><b>No quiere decir que ya se pueda soldar</b>Compartir número P ayuda con la calificación del procedimiento. Espesor, precalentamiento, tratamiento térmico y servicio se revisan aparte.</dd></div>
+</dl>
+<p class="note">Tabla de referencia para aprender. Antes de comprar o soldar, verifica la edición vigente de ASME Sección II y Sección IX, y sigue el WPS y el PQR de tu trabajo. Monel, Inconel, Incoloy y Hastelloy son marcas de sus dueños.</p>
+</section>
+</main>
+<nav class="vv-mas" aria-label="Más equipos"><a class="sig" href="../valvula-compuerta/">Siguiente: Válvula de compuerta</a><a href="../#equipos">Todos los equipos</a></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script>
+{
+// ───────── Contenido ─────────
+// Tramo de tubería ilustrativo, sin escala
+const PARTS=[
+{id:'tubo',c:'#e8dcc0',n:'Tubería',t:'Lleva el fluido de un equipo a otro. Se pide por diámetro nominal y cédula.',at:[-1,-2.9,0],p:['B',1,.3]},
+{id:'placa',c:'#4fa3ff',n:'Placa',t:'Lámina gruesa para soportes, tanques y recipientes. Aquí sostiene el tubo.',at:[4,-7.5,.3],p:['B',0,.62]},
+{id:'forja',c:'#f08a2c',n:'Brida forjada',t:'Se forma a golpes o a presión, con el metal caliente. Así se hacen bridas y válvulas chicas.',at:[-7.2,-3.3,0],p:['B',0,0]},
+{id:'acc',c:'#58c06b',n:'Codo a tope',t:'Accesorio que se suelda orilla con orilla al tubo. También hay tes, reducciones y tapas.',at:[12.6,1.6,2.6],p:['T',1,1]},
+{id:'fund',c:'#a48cf5',n:'Válvula fundida',t:'El cuerpo se hace vaciando metal líquido en un molde. Por eso usa otra norma que la brida.',at:[-16,6.4,0],p:['T',0,0]},
+{id:'tubing',c:'#f0408a',n:'Tubing',t:'Tubo delgado que se mide por su diámetro exterior. Se usa en instrumentos, calderas e intercambiadores.',at:[1,7.5,.35],p:['T',0,.6]},
+{id:'sold',c:'#ffd23f',n:'Varilla TIG',t:'El cordón que une las piezas. El metal de aporte se elige según el material base.',at:[8,1.4,2.9],p:['B',1,1]}];
+const VAL0=0,SL=[0,100],SLM=["smaw","tig"],MVAL={"smaw":0,"tig":0},INTRO=["",""];
+const VISTA=[0.38,0.24],CEN=[-2.2,2.6],PUNTOS=[[-21.8,-5,0],[-21.8,5,0],[-20.5,16.5,4],[17.2,10.6,0],[17.2,-3,3],[8,-10,4],[-1,-10,4]],CERCA=[8,-0.5,16,14.5],SPAN=1.1,VCERCA=[],VATRAS=[],GRUPO={"fund":["bolts"],"sold":["arco"]},REMAP=id=>id;
+const $=i=>document.getElementById(i);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('list').innerHTML=PARTS.map(p=>`<li><button data-p="${p.id}"><i style="--c:${p.c}"></i><div><b>${p.n}</b><span>${p.t}</span></div></button></li>`).join('');
+$('tags').innerHTML=PARTS.map(p=>`<button class="tag off" id="t-${p.id}" data-p="${p.id}" aria-pressed="false" style="--c:${p.c}"><i></i>${p.n}</button>`).join('');
+$('lines').innerHTML=PARTS.map(p=>`<g id="g-${p.id}"><line/><circle r="4"/></g>`).join('');
+
+// ───────── Formas (distancias con signo) ─────────
+const {min,max,abs,sqrt,PI,sin,cos,atan2,exp,floor,round}=Math;
+const hypot=(a,b,c=0)=>sqrt(a*a+b*b+c*c); // mucho más rápida que Math.hypot
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
+const smin=(a,b,k)=>{const h=max(k-abs(a-b),0)/k;return min(a,b)-h*h*k*.25},smax=(a,b,k)=>-smin(-a,-b,k);
+const cyl=(q,t,r,a,b,rd)=>{const u=q-r+rd,v=abs(t-(a+b)/2)-(b-a)/2+rd;return min(max(u,v),0)+hypot(max(u,0),max(v,0))-rd};
+const ell=(x,y,z,a,b,c)=>{const k=hypot(x/a,y/b,z/c),g=hypot(x/a/a,y/b/b,z/c/c);return g<1e-5?-min(a,b,c):k*(k-1)/g};
+const seg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1);return hypot(x-a[0]-dx*t,y-a[1]-dy*t)};
+
+const TAU=2*PI,rnd=Math.random;
+
+const DATOS={"familias":["Acero al carbón","Cromo-molibdeno","Inoxidables ferríticos y martensíticos","Inoxidables austeníticos y dúplex","Aleaciones de níquel","Titanio"],
+"materiales":[
+{"id":"carbon","fam":0,"nom":"Acero al carbón","comp":"Hierro + Carbón","p":"1","uns":["K02801","K01800","K02100","K03005"],"tubo":["A-53","A-106 B","API-5L"],"placa":["A-285","A-515","A-516","A-283"],"forja":["A-181","A-105"],"acc":["A-234 WPB"],"fund":["A-216 WCB"],"tubing":["A-161","A-178","A-179","A-192","A-210"],"smaw":["E-6010","E-7018"],"tig":["ER-70S-3","ER-70S-2"],"uso":"El más usado: agua, aire, vapor e hidrocarburos sin mucha corrosión.","dud":{"uns":["K01800"]}},
+{"id":"baja-temperatura","fam":0,"nom":"Acero al carbón de baja temperatura","comp":"Hierro + Carbón","p":"1","uns":["K03008"],"tubo":["A-333 Gr 1-6"],"placa":["A-516"],"forja":["A-350 LF2"],"acc":["A-420 WPL 1/6"],"fund":["A-352 LCB"],"tubing":["A-334 Gr 1-6"],"smaw":["E-7018"],"tig":["ER-70S-2"],"uso":"Se prueba a golpe en frío para que no se vuelva quebradizo.","dud":{"uns":["K03008"]}},
+{"id":"p1","fam":1,"nom":"C - 1/2 Mo (P1)","comp":"C - 1/2 Mo","p":"3","uns":["K11522"],"tubo":["A-335 P1"],"placa":["A-204"],"forja":["A-182 F1"],"acc":["A-234 WP1"],"fund":["A-217 WC1"],"tubing":["A-213 T1"],"smaw":["E-7018 A1"],"tig":["ER-70S A1"],"uso":"Un poco de molibdeno para aguantar más calor que el acero al carbón."},
+{"id":"p2","fam":1,"nom":"1/2 Cr - 1/2 Mo (P2)","comp":"1/2 Cr - 1/2 Mo","p":"3","uns":["K11547"],"tubo":["A-335 P2"],"placa":["A-387 Gr 2"],"forja":["A-182 F2"],"acc":["A-234 WP1"],"fund":["A-217 WC1"],"tubing":["A-213 T2"],"smaw":["E-8018 B1"],"tig":["ER-80S B2"],"uso":"Primer escalón con cromo, para tubería caliente."},
+{"id":"p12","fam":1,"nom":"1 Cr - 1/2 Mo (P12)","comp":"1 Cr - 1/2 Mo","p":"4","uns":["K11562"],"tubo":["A-335 P12"],"placa":["A-387 Gr 12"],"forja":["A-182 F-12"],"acc":["A-234 WP12"],"fund":["A-217 WC6"],"tubing":["A-213 T-12"],"smaw":["E-8018 B2"],"tig":["ER-80S B2"],"uso":"Tubería de vapor y calderas."},
+{"id":"p11","fam":1,"nom":"1 1/4 Cr - 1/2 Mo (P11)","comp":"1 1/4 Cr - 1/2 Mo","p":"4","uns":["K11597"],"tubo":["A-335 P11"],"placa":["A-387 Gr 11"],"forja":["A-182 F-11"],"acc":["A-234 WP11"],"fund":["A-217 WC6"],"tubing":["A-213 T-11"],"smaw":["E-8018 B2"],"tig":["ER-80S B2"],"uso":"Muy común en líneas de vapor de alta temperatura."},
+{"id":"p22","fam":1,"nom":"2 1/4 Cr - 1 Mo (P22)","comp":"2 1/4 Cr - 1 Mo","p":"5A","uns":["K21590"],"tubo":["A-335 P22"],"placa":["A-387 Gr 22"],"forja":["A-182 F-22"],"acc":["A-234 WP22"],"fund":["A-217 WC9"],"tubing":["A-213 T-22"],"smaw":["E-9018 B3"],"tig":["ER-90S B3"],"uso":"Vapor a alta presión y equipos con hidrógeno caliente."},
+{"id":"p21","fam":1,"nom":"3 Cr - 1 Mo (P21)","comp":"3 Cr - 1 Mo","p":"5A","uns":["K31545"],"tubo":["A-335 P21"],"placa":["A-387 Gr 21"],"forja":["A-182 F-21"],"acc":["A-234 WP21"],"fund":["A-217 WC9"],"tubing":["A-213 T-21"],"smaw":["E-9018 B3"],"tig":["ER-90S B3"],"uso":"Parecido al P22, con más cromo."},
+{"id":"p5","fam":1,"nom":"5 Cr - 1/2 Mo (P5)","comp":"5 Cr - 1/2 Mo","p":"5B","uns":["K41545"],"tubo":["A-335 P5"],"placa":["A-387 Gr 5"],"forja":["A-182 F-5"],"acc":["A-234 WP5"],"fund":["A-217 C5"],"tubing":["A-213 T-5"],"smaw":["E-8018 B6"],"tig":["ER-80S B6"],"uso":"Refinerías, donde el azufre caliente ataca al acero."},
+{"id":"p9","fam":1,"nom":"9 Cr - 1 Mo (P9)","comp":"9 Cr - 1 Mo","p":"5B","uns":["K90941"],"tubo":["A-335 P9"],"placa":["A-387 Gr 9"],"forja":["A-182 F-9"],"acc":["A-234 WP9"],"fund":["A-217 C12"],"tubing":["A-213 T9"],"smaw":["E-8018 B8"],"tig":["ER-80S B8"],"uso":"Hornos de refinería, con más azufre y más calor."},
+{"id":"p91","fam":1,"nom":"9 Cr - 1 Mo - V (P91)","comp":"9 Cr - 1 Mo - V","p":"15E","uns":["K90901"],"tubo":["A-335 P91"],"placa":["A-387 Gr 91"],"forja":["A-182 F91"],"acc":["A-234 WP91"],"fund":["A-217 C12A"],"tubing":["A-213 T91"],"smaw":["E-9018 B9"],"tig":["ER-90S B9"],"uso":"Vapor a temperaturas muy altas. Es muy sensible a cómo se suelda y se trata con calor.","pn":"5B en ediciones anteriores"},
+{"id":"410","fam":2,"nom":"SS 410","comp":"12 Cr","p":"6","uns":["S41000"],"tubo":["A-268 TP-410"],"placa":["A-240 Gr 410"],"forja":["A-182 F-6"],"acc":["A-815 WP410"],"fund":["A-217 CA 15"],"tubing":["A-268 TP-410"],"smaw":["E-410-16"],"tig":["ER-410"],"uso":"Se endurece con calor. Se usa en internos de válvulas y piezas de desgaste."},
+{"id":"430","fam":2,"nom":"SS 430","comp":"17 Cr","p":"7","uns":["S43000"],"tubo":["A-268 TP-430"],"placa":["A-240 Gr 430"],"forja":["A-182 F430"],"acc":["A-815 WP430"],"fund":[],"tubing":["A-268 TP-430"],"smaw":["E-430-16"],"tig":["ER-430"],"uso":"Magnético y económico, para corrosión ligera."},
+{"id":"405","fam":2,"nom":"SS 405","comp":"12 Cr - Al","p":"7","uns":["S40500"],"tubo":["A-268 TP-405"],"placa":["A-240 Gr 405"],"forja":["A-182 F429"],"acc":["A-815 WP405"],"fund":["A-352 CA6NM"],"tubing":["A-268 TP-405"],"smaw":["E-405-16"],"tig":["ER-405"],"uso":"El aluminio evita que se endurezca al soldarlo.","dud":{"forja":["A-182 F429"],"fund":["A-352 CA6NM"],"smaw":["E-405-16"],"tig":["ER-405"]}},
+{"id":"304","fam":3,"nom":"SS 304","comp":"18 Cr - 8 Ni","p":"8","uns":["S30400"],"tubo":["A-312 TP-304"],"placa":["A-240 Gr 304"],"forja":["A-182 F304"],"acc":["A-403 WP-304"],"fund":["A-351 CF8"],"tubing":["A-213 TP-304"],"smaw":["E-308-16"],"tig":["ER-308"],"uso":"El inoxidable de uso general: alimentos, agua y químicos suaves."},
+{"id":"304l","fam":3,"nom":"SS 304L","comp":"18 Cr - 8 Ni (L)","p":"8","uns":["S30403"],"tubo":["A-312 TP-304L"],"placa":["A-240 Gr 304L"],"forja":["A-182 F304L"],"acc":["A-403 WP-304L"],"fund":["A-351 CF3"],"tubing":["A-213 TP-304L"],"smaw":["E-308L-16"],"tig":["ER-308L"],"uso":"Un 304 con menos carbono, para que la soldadura no pierda resistencia a la corrosión."},
+{"id":"309","fam":3,"nom":"SS 309","comp":"23 Cr - 12 Ni","p":"8","uns":["S30900"],"tubo":["A-312 TP-309"],"placa":["A-240 Gr 309"],"forja":["A-182 F309H"],"acc":["A-403 WP-309"],"fund":["A-351 CH20"],"tubing":["A-213 TP-309S"],"smaw":["E-309-16"],"tig":["ER-309"],"uso":"Aguanta calor. Su aporte también se usa para unir inoxidable con acero al carbón."},
+{"id":"310","fam":3,"nom":"SS 310","comp":"25 Cr - 20 Ni","p":"8","uns":["S31000"],"tubo":["A-312 TP-310"],"placa":["A-240 Gr 310"],"forja":["A-182 F310"],"acc":["A-403 WP-310"],"fund":["A-351 CK20"],"tubing":["A-213 TP-310"],"smaw":["E-310-16"],"tig":["ER-310"],"uso":"Para temperaturas todavía más altas, como partes de hornos."},
+{"id":"316","fam":3,"nom":"SS 316","comp":"16 Cr - 12 Ni - 2 Mo","p":"8","uns":["S31600"],"tubo":["A-312 TP-316"],"placa":["A-240 Gr 316"],"forja":["A-182 F316"],"acc":["A-403 WP-316"],"fund":["A-351 CF8M"],"tubing":["A-213 TP-316"],"smaw":["E-316-16"],"tig":["ER-316"],"uso":"El molibdeno lo protege mejor de los cloruros que el 304."},
+{"id":"316l","fam":3,"nom":"SS 316L","comp":"16 Cr - 12 Ni - 2 Mo (L)","p":"8","uns":["S31603"],"tubo":["A-312 TP-316L"],"placa":["A-240 Gr 316L"],"forja":["A-182 F-316L"],"acc":["A-403 WP-316L"],"fund":["A-351 CF3M"],"tubing":["A-213 TP-316L"],"smaw":["E-316L-16"],"tig":["ER-316L"],"uso":"Un 316 con menos carbono. Es de los más usados cuando hay que soldar."},
+{"id":"317","fam":3,"nom":"SS 317","comp":"18 Cr - 13 Ni - 3 Mo","p":"8","uns":["S31700"],"tubo":["A-312 TP-317"],"placa":["A-240 Gr 317"],"forja":["A-182 F-317"],"acc":["A-403 WP-317"],"fund":["A-351 CG8M"],"tubing":["A-213 TP-317"],"smaw":["E-317-16"],"tig":["ER-317"],"uso":"Más molibdeno que el 316, para químicos más agresivos."},
+{"id":"321","fam":3,"nom":"SS 321","comp":"18 Cr - 10 Ni - Ti","p":"8","uns":["S32100"],"tubo":["A-312 TP-321"],"placa":["A-240 Gr 321"],"forja":["A-182 F321"],"acc":["A-403 WP-321"],"fund":[],"tubing":["A-213 TP-321"],"smaw":["E-347-16"],"tig":["ER-321"],"uso":"Estabilizado con titanio para trabajar caliente después de soldarse."},
+{"id":"347","fam":3,"nom":"SS 347","comp":"18 Cr - 10 Ni - Cb","p":"8","uns":["S34700"],"tubo":["A-312 TP-347"],"placa":["A-240 Gr 347"],"forja":["A-182 F347"],"acc":["A-403 WP-347"],"fund":["A-351 CF8C"],"tubing":["A-213 TP-347"],"smaw":["E-347-16"],"tig":["ER-347"],"uso":"Estabilizado con niobio, que la tabla llama Cb."},
+{"id":"2205","fam":3,"nom":"Dúplex 2205","comp":"22 Cr - 5 Ni - 3 Mo","p":"10H","uns":["S32205"],"tubo":["A-790 TP-2205"],"placa":["A-240 Gr 2205"],"forja":["A-182 F51"],"acc":["A-815 WPS32205"],"fund":["A-890 CD3MN"],"tubing":["A-789 S32205"],"smaw":["E-2209"],"tig":["ER-2209"],"uso":"Más resistente que el 316 y mejor contra cloruros. Pide controlar bien el calor al soldar."},
+{"id":"alloy20","fam":4,"nom":"Alloy 20","comp":"35 Ni - 20 Cr - 2 Mo","p":"45","uns":["N08020"],"tubo":["B-464","B-729"],"placa":["B-463 N08020"],"forja":["B-462 N08020"],"acc":["B-366 WP20CB"],"fund":["A-351 CN7M"],"tubing":["B-729","B-468"],"smaw":["E-320LR"],"tig":["ER-320LR"],"uso":"Pensado para ácido sulfúrico."},
+{"id":"niquel200","fam":4,"nom":"Níquel 200","comp":"99 Ni","p":"41","uns":["N02200"],"tubo":["B-161","B-725"],"placa":["B-162 N02200"],"forja":["B-564 N02200"],"acc":["B-366 WPN"],"fund":["A-494 CZ100"],"tubing":["B-163","B-730"],"smaw":["E-Ni-1"],"tig":["ERNi-1"],"uso":"Níquel casi puro, para sosa cáustica."},
+{"id":"monel400","fam":4,"nom":"Monel® 400","comp":"67 Ni - 31 Cu","p":"42","uns":["N04400"],"tubo":["B-165","B-725"],"placa":["B-127 N04400"],"forja":["B-564 N04400"],"acc":["B-366 WPNC"],"fund":["A-494 M35-1"],"tubing":["B-163","B-165"],"smaw":["E-NiCu-7"],"tig":["ERNiCu-7"],"uso":"Níquel con cobre, para agua de mar y ácido fluorhídrico."},
+{"id":"inconel600","fam":4,"nom":"Inconel® 600","comp":"72 Ni - 15 Cr - 8 Fe","p":"43","uns":["N06600"],"tubo":["B-167","B-517"],"placa":["B-168 N06600"],"forja":["B-564 N06600"],"acc":["B-366 WPNCI"],"fund":["A-494 CY40"],"tubing":["B-163","B-516"],"smaw":["E-NiCrFe-3"],"tig":["ERNiCr-3"],"uso":"Para calor y ambientes que atacan al inoxidable."},
+{"id":"incoloy800","fam":4,"nom":"Incoloy® 800","comp":"33 Ni - 20 Cr - 45 Fe","p":"45","uns":["N08800"],"tubo":["B-407","B-514"],"placa":["B-409 N08800"],"forja":["B-564 N08800"],"acc":["B-366 WPNIC"],"fund":["A-351 CT15C"],"tubing":["B-163","B-515"],"smaw":["E-NiCrFe-3"],"tig":["ERNiCr-3"],"uso":"Para trabajar mucho tiempo a alta temperatura."},
+{"id":"c276","fam":4,"nom":"Hastelloy® C276","comp":"58 Ni - 16 Cr - 16 Mo","p":"43","uns":["N10276"],"tubo":["B-622","B-619"],"placa":["B-575 N10276"],"forja":["B-564 N10276"],"acc":["B-366 WPHC276"],"fund":["A-494 CW-12MW"],"tubing":["B-622 N10276"],"smaw":["E-NiCrMo-4"],"tig":["ERNiCrMo-4"],"uso":"Para los químicos más agresivos."},
+{"id":"ti2","fam":5,"nom":"Titanio Gr 2","comp":"99 Ti Puro","p":"51","uns":["R50400"],"tubo":["B-861","B-862"],"placa":["B-265 Gr 2"],"forja":["B-381 F2"],"acc":["B-363 WPT2"],"fund":["B-367 Gr C2"],"tubing":["B-338 Gr 2"],"smaw":[],"tig":["ER-Ti-2"],"uso":"Ligero y muy resistente al agua de mar y al cloro húmedo."},
+{"id":"ti7","fam":5,"nom":"Titanio Gr 7","comp":"99 Ti + .25 Pd","p":"51","uns":["R52400"],"tubo":["B-861","B-862"],"placa":["B-265 Gr 7"],"forja":["B-381 F7"],"acc":["B-363 WPT7"],"fund":["B-367 Gr C7"],"tubing":["B-338 Gr 7"],"smaw":[],"tig":["ER-Ti-7"],"uso":"Un Gr 2 con paladio, que resiste mejor los ácidos."}
+]};
+const MT=DATOS.materiales,CAMPOS=[['uns','Número UNS'],['tubo','Tubería'],['placa','Placa'],['forja','Forjado'],['acc','Accesorio a tope'],['fund','Fundido'],['tubing','Tubing'],['smaw','Electrodo'],['tig','Varilla TIG']];
+let iA=max(0,MT.findIndex(m=>'#'+m.id==location.hash)),iB=MT.findIndex(m=>m.id=='304'),AL_MATERIAL=()=>{};if(!MT.some(m=>'#'+m.id==location.hash))iA=MT.findIndex(m=>m.id=='316l');
+const esDud=(m,k,v)=>!!(m.dud&&m.dud[k]&&m.dud[k].includes(v)),hayDud=(m,k)=>!!(m.dud&&m.dud[k]);
+const codigos=(m,k)=>m[k].length?m[k].map(v=>esDud(m,k,v)?`<span class="dud">${v} (por verificar)</span>`:v).join(', '):'La tabla no da una norma';
+const plano=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+{const op=DATOS.familias.map((f,i)=>`<optgroup label="${f}">${MT.map((m,j)=>m.fam==i?`<option value="${j}">${m.nom}</option>`:'').join('')}</optgroup>`).join('');$('mA').innerHTML=$('mB').innerHTML=op;
+ const pon=(a,b=iB)=>{iA=(a+MT.length)%MT.length;iB=b;$('mA').value=iA;$('mB').value=iB;try{history.replaceState(null,'','#'+MT[iA].id)}catch(e){}AL_MATERIAL()};
+ $('mA').value=iA;$('mB').value=iB;$('mA').onchange=e=>pon(+e.target.value);$('mB').onchange=e=>pon(iA,+e.target.value);$('prev').onclick=()=>pon(iA-1);$('next').onclick=()=>pon(iA+1);
+ addEventListener('hashchange',()=>{const i=MT.findIndex(m=>'#'+m.id==location.hash);if(i>=0&&i!=iA)pon(i)});
+ // Tabla con buscador: compara sin guiones, espacios ni acentos
+ $('cab').innerHTML='<th scope="col">Material</th><th scope="col">Número P</th>'+CAMPOS.map(c=>`<th scope="col">${c[1]}</th>`).join('');
+ const marca=(v,q)=>{if(!q)return v;const ix=[];let s='';for(let i=0;i<v.length;i++){const c=plano(v[i]);if(c){s+=c;ix.push(i)}}const k=s.indexOf(q);return k<0?v:v.slice(0,ix[k])+'<mark>'+v.slice(ix[k],ix[k+q.length-1]+1)+'</mark>'+v.slice(ix[k+q.length-1]+1)};
+ const pinta=()=>{const q=plano($('q').value);let h='',n=0;DATOS.familias.forEach((f,i)=>{const L=MT.map((m,j)=>[m,j]).filter(([m])=>m.fam==i&&(!q||[m.nom,m.comp,'P'+m.p,f,...CAMPOS.flatMap(c=>m[c[0]])].some(t=>plano(t).includes(q))));if(!L.length)return;n+=L.length;h+=`<tr class="fam"><th colspan="11" scope="colgroup">${f}</th></tr>`+L.map(([m,j])=>`<tr><th scope="row"><button data-i="${j}">${marca(m.nom,q)}</button>${m.nom.startsWith(m.comp)?'':`<small>${marca(m.comp,q)}</small>`}</th><td data-l="Número P"><span>${marca('P '+m.p,q)}</span>${m.pn?`<small>${m.pn}</small>`:''}</td>`+CAMPOS.map(([k,l])=>`<td data-l="${l}">${m[k].length?m[k].map(v=>`<span${esDud(m,k,v)?' class="dud"':''}>${marca(v,q)}</span>`).join(''):k=='smaw'?'No aplica':'Sin dato'}</td>`).join('')+'</tr>').join('')});
+  $('filas').innerHTML=h;$('cuantos').textContent=!n?'No está en la tabla. Prueba con menos letras, por ejemplo A-182.':q?(n==1?'1 material coincide':n+' materiales coinciden'):MT.length+' materiales. Toca un nombre para verlo en el modelo.'};
+ $('q').oninput=pinta;pinta();
+ $('filas').onclick=e=>{const b=e.target.closest('button');if(!b)return;pon(+b.dataset.i);document.querySelector('.app').scrollIntoView({behavior:still?'auto':'smooth'})}}
+
+// ───────── Mallado (surface nets) de media pieza, con tapa plana exacta en z = 0 ─────────
+function mesher(f,x0,x1,y0,y1,zd,h){
+ const nx=(x1-x0)/h+2|0,ny=(y1-y0)/h+2|0,nz=zd/h+3|0,V=new Float32Array(nx*ny*nz),N=(i,j,k)=>(k*ny+j)*nx+i,B=4;
+ const X=i=>x0+i*h,Y=j=>y0+j*h,Z=k=>-(k-.5)*h;
+ for(let k=0;k<nz;k+=B)for(let j=0;j<ny;j+=B)for(let i=0;i<nx;i+=B){
+  const c=f(X(i+1.5),Y(j+1.5),Z(k+1.5)),far=abs(c)>h*6.5;
+  for(let c3=k;c3<min(k+B,nz);c3++)for(let b=j;b<min(j+B,ny);b++)for(let a=i;a<min(i+B,nx);a++)V[N(a,b,c3)]=far?c:f(X(a),Y(b),Z(c3))}
+ const id=new Int32Array(nx*ny*nz).fill(-1),P=[],Nn=[],C=[],I=[],e=.03;
+ const grad=(x,y,z)=>{const a=f(x+e,y-e,z-e),b=f(x-e,y-e,z+e),c=f(x-e,y+e,z-e),d=f(x+e,y+e,z+e);return[a-b-c+d,-a-b+c+d,-a+b-c+d]};
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+  const v=[];let m=0;for(let q=0;q<8;q++){v[q]=V[N(i+(q&1),j+(q>>1&1),k+(q>>2))];if(v[q]<0)m++}
+  if(!m||m==8)continue;
+  let sx=0,sy=0,sz=0,n=0;
+  for(let q=0;q<8;q++)for(let b=1;b<8;b<<=1)if(!(q&b)&&(v[q]<0)!=(v[q|b]<0)){const t=v[q]/(v[q]-v[q|b]);sx+=(q&1)+(b==1?t:0);sy+=(q>>1&1)+(b==2?t:0);sz+=(q>>2)+(b==4?t:0);n++}
+  let x=X(i+sx/n),y=Y(j+sy/n),z=k?Z(k+sz/n):0,g;
+  const ox=x,oy=y,oz=z;
+  for(let s=0;s<2;s++){g=grad(x,y,z);const L=g[0]**2+g[1]**2+(k?g[2]**2:0)||1,d=f(x,y,z)*4*e/L;x=clamp(x-g[0]*d,ox-h*.6,ox+h*.6);y=clamp(y-g[1]*d,oy-h*.6,oy+h*.6);if(k)z=clamp(z-g[2]*d,oz-h*.6,min(oz+h*.6,0))}
+  g=grad(x,y,z);if(!k)g[2]=0;const L=hypot(...g)||1;
+  const a=g[0]/L,b=g[1]/L,c=g[2]/L;
+  const ao=clamp(.34+.3*clamp(f(x+a*.7,y+b*.7,z+c*.7)/.7,0,1)+.36*clamp(f(x+a*3,y+b*3,z+c*3)/3,0,1),0,1);
+  id[N(i,j,k)]=P.length/3;P.push(x,y,z);Nn.push(a,b,c);C.push(ao,ao,ao)}
+ const quad=(a,b,c,d)=>{if(min(a,b,c,d)<0)return;
+  const p=q=>[P[q*3],P[q*3+1],P[q*3+2]],A=p(a),Bq=p(b),D=p(c),E=p(d),u=[D[0]-A[0],D[1]-A[1],D[2]-A[2]],w=[E[0]-Bq[0],E[1]-Bq[1],E[2]-Bq[2]];
+  let s=0;for(const q of[a,b,c,d])s+=(u[1]*w[2]-u[2]*w[1])*Nn[q*3]+(u[2]*w[0]-u[0]*w[2])*Nn[q*3+1]+(u[0]*w[1]-u[1]*w[0])*Nn[q*3+2];
+  s>0?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const s=V[N(i,j,k)]<0;
+  if(s!=V[N(i+1,j,k)]<0)quad(id[N(i,j-1,k-1)],id[N(i,j,k-1)],id[N(i,j,k)],id[N(i,j-1,k)]);
+  if(s!=V[N(i,j+1,k)]<0)quad(id[N(i-1,j,k-1)],id[N(i,j,k-1)],id[N(i,j,k)],id[N(i-1,j,k)]);
+  if(s!=V[N(i,j,k+1)]<0)quad(id[N(i-1,j-1,k)],id[N(i,j-1,k)],id[N(i,j,k)],id[N(i-1,j,k)])}
+ const cap=[],pt=(i,j)=>{const q=id[N(i,j,0)];return q<0?[X(i+.5),Y(j+.5)]:[P[q*3],P[q*3+1]]};
+ for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++)if(V[N(i,j,1)]<0){const a=pt(i-1,j-1),b=pt(i,j-1),c=pt(i,j),d=pt(i-1,j);for(const q of[a,b,c,a,c,d])cap.push(q[0],q[1],0)}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));G.setAttribute('color',new THREE.Float32BufferAttribute(C,3));G.setIndex(I);
+ return[G,capGeo(cap)]}
+function capGeo(p){const g=new THREE.BufferGeometry(),n=p.length/3,N=new Float32Array(n*3),U=new Float32Array(n*2);for(let i=0;i<n;i++){N[i*3+2]=1;U[i*2]=p[i*3]/1.6;U[i*2+1]=p[i*3+1]/1.6}
+ g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));return g}
+
+// ───────── Piezas torneadas: perfil [r,y] cerrado, completas o a la mitad ─────────
+function lathe(prof,half=true,ch=.09){
+ let A=0;prof.forEach((p,i)=>{const q=prof[(i+1)%prof.length];A+=p[0]*q[1]-q[0]*p[1]});if(A<0)prof=[...prof].reverse();
+ const pr=[];prof.forEach((p,i)=>{const a=prof[(i+prof.length-1)%prof.length],b=prof[(i+1)%prof.length],la=hypot(a[0]-p[0],a[1]-p[1]),lb=hypot(b[0]-p[0],b[1]-p[1]);
+  if(p[0]<.01||!ch){pr.push(p);return}const c=min(ch,la*.3,lb*.3);pr.push([p[0]+(a[0]-p[0])/la*c,p[1]+(a[1]-p[1])/la*c],[p[0]+(b[0]-p[0])/lb*c,p[1]+(b[1]-p[1])/lb*c])});
+ const P=[],N=[],I=[],S=half?48:72,T=half?PI:2*PI;
+ pr.forEach((p,i)=>{const q=pr[(i+1)%pr.length],dx=q[0]-p[0],dy=q[1]-p[1],L=hypot(dx,dy);if(L<1e-4||(p[0]<.01&&q[0]<.01))return;const nr=dy/L,ny=-dx/L,b=P.length/3;
+  for(let s=0;s<=S;s++){const t=s/S*T,c=cos(t),z=-sin(t);P.push(p[0]*c,p[1],p[0]*z,q[0]*c,q[1],q[0]*z);N.push(nr*c,ny,nr*z,nr*c,ny,nr*z);if(s<S){const k=b+s*2;I.push(k,k+2,k+1,k+1,k+2,k+3)}}});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setIndex(I);
+ if(!half)return[g];
+ const v=pr.map(p=>new THREE.Vector2(p[0],p[1])),f=THREE.ShapeUtils.triangulateShape(v,[]),cp=[];
+ for(const t of f){for(const k of t)cp.push(v[k].x,v[k].y,0);for(const k of[t[0],t[2],t[1]])cp.push(-v[k].x,v[k].y,0)}
+ return[g,capGeo(cp)]}
+
+
+const stage=$('stage');let R;
+try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){$('load').innerHTML='Este navegador no puede mostrar gráficos 3D. La explicación de las piezas está más abajo.'}
+if(R)start();
+async function start(){
+ const step=async(v,t)=>{$('bar').value=v;$('loadtxt').textContent=t;await new Promise(r=>setTimeout(r,20))};
+ R.setPixelRatio(min(devicePixelRatio||1,2));R.setClearColor(0,0);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,10,600);
+ {// estudio de luz para los reflejos
+  const s=new THREE.Scene();s.background=new THREE.Color('#2c4a50');
+  const box=(c,i,x,y,z,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+  box('#fff',7,-7,7,6,6,8);box('#fff',3,8,3,5,2.5,10);box('#cfe',2.2,0,10,-2,12,6);box('#9fd8e0',2.4,-6,2,-9,5,9);box('#fff',1.6,7,1,-8,3,9);
+  const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(s,.03).texture}
+ scene.add(new THREE.HemisphereLight('#ffffff','#3d6a70',.45));
+ const sun=new THREE.DirectionalLight('#fff6e6',1.75);sun.position.set(-22,42,46);sun.target.position.set(CEN[0],CEN[1],0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-28,right:28,top:26,bottom:-26,near:5,far:120});sun.shadow.bias=-.0006;sun.shadow.normalBias=.08;sun.shadow.radius=4;scene.add(sun,sun.target);
+ const back=new THREE.DirectionalLight('#bfeaf2',1.1);back.position.set(25,20,-45);scene.add(back);
+
+ const cv=(w,h,d)=>{const c=document.createElement('canvas');c.width=w;c.height=h;d(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+ const hatch=cv(64,64,(g,w)=>{g.fillStyle='#fff';g.fillRect(0,0,w,w);g.strokeStyle='#d9d9d9';g.lineWidth=5;for(let i=-1;i<4;i++){g.beginPath();g.moveTo(i*32-8,w+8);g.lineTo(i*32+w+8,-8);g.stroke()}});
+ hatch.wrapS=hatch.wrapT=THREE.RepeatWrapping;hatch.generateMipmaps=true;
+ const mats=[],picks=[];
+ const mat=(part,c,o={})=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.42,metalness:.08,envMapIntensity:.55,...o});m.userData={part,base:m.color.clone(),k:1};mats.push(m);return m};
+ const add=(g,m,parent=scene)=>{const o=new THREE.Mesh(g,m);o.receiveShadow=true;o.castShadow=true;o.userData.part=m.userData.part;parent.add(o);picks.push(o);return o};
+ const cut=(part,c)=>{const k=new THREE.Color(c).lerp(new THREE.Color('#fff'),.06);return mat(part,k,{map:hatch,roughness:.75,metalness:0,envMapIntensity:.3,emissive:k.clone(),emissiveIntensity:.12})};
+ const halfPart=(part,c,prof,parent=scene,o={})=>{const[g,k]=lathe(prof);add(g,mat(part,c,{side:2,...o}),parent);const q=add(k,cut(part,c),parent);q.castShadow=false};
+ const COL=Object.fromEntries(PARTS.map(p=>[p.id,p.c]));
+
+
+
+
+ // ───────── Taller: piezas comunes ─────────
+ const steel={metalness:.8,roughness:.32,envMapIntensity:1.15},smooth={roughness:.34};
+ const grp=(x=0,y=0,z=0,p=scene)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g};
+ const ejeX=(x=0,y=0,z=0,p=scene)=>{const g=grp(x,y,z,p);g.rotation.z=-PI/2;return g}; // el torno gira alrededor de X
+ const ejeZ=(x=0,y=0,z=0,p=scene)=>{const g=grp(x,y,z,p);g.rotation.x=PI/2;return g}; // y alrededor de Z (solo piezas completas)
+ const half=(part,prof,g=scene,o={},c)=>halfPart(part,c||COL[part]||'#7d8b92',prof,g,o);
+ const full=(part,prof,g=scene,o={},c)=>add(lathe(prof,false)[0],mat(part,c||COL[part]||'#7d8b92',{side:2,...o}),g);
+ const fund=(part,f,b,h=.2,o={},g=scene)=>{const[a,k]=mesher(f,...b,h);add(a,mat(part,COL[part],{vertexColors:true,roughness:.45,...o}),g);const q=add(k,cut(part,COL[part]),g);q.castShadow=false};
+ const caja=(part,w,h,d,x,y,z,g=scene,o={},c)=>{const m=add(new THREE.BoxGeometry(w,h,d),mat(part,c||COL[part]||'#7d8b92',{...smooth,...o}),g);m.position.set(x,y,z);return m};
+ const tubo=(part,r,l,e,x,y,z,g=scene,o={},c,n=36)=>{const m=add(new THREE.CylinderGeometry(r,r,l,n),mat(part,c||COL[part]||'#7d8b92',{...smooth,...o}),g);if(e=='x')m.rotation.z=PI/2;if(e=='z')m.rotation.x=PI/2;m.position.set(x,y,z);return m};
+ const hx=(r,l,e,x,y,z,g=scene,part='bolts',c='#7d8b92')=>{const q=new THREE.CylinderGeometry(r,r,l,6).toNonIndexed();q.computeVertexNormals();const m=add(q,mat(part,c,steel),g);if(e=='x')m.rotation.z=PI/2;if(e=='z')m.rotation.x=PI/2;m.position.set(x,y,z);return m};
+ const extr=(part,pts,d,z,g=scene,o={},c,holes=[])=>{const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(...p)));for(const h of holes)s.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(...p))));const q=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:24});q.translate(0,0,z);return add(q,mat(part,c||COL[part]||'#7d8b92',{...smooth,side:2,...o}),g)};
+ const cara=(part,pts,z,g=scene,c,holes=[])=>{const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(...p)));for(const h of holes)s.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(...p))));const q=new THREE.ShapeGeometry(s,24),u=q.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)/1.6,u.getY(i)/1.6);const m=add(q,cut(part,c||COL[part]||'#7d8b92'),g);m.position.z=z;m.castShadow=false;return m};
+ const curva=(part,pts,r,g=scene,o={},c,seg=120,cl=false)=>add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),cl),seg,r,12,cl),mat(part,c||COL[part]||'#7d8b92',{...smooth,...o}),g);
+ const resorte=(part,r,w,H,N,g,c)=>{const p=[];for(let i=0;i<=30*N;i++){const t=i/(30*N),a=t*N*TAU;p.push(new THREE.Vector3(r*cos(a),w+t*(H-2*w),r*sin(a)))}return add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),46*N|0,w,10),mat(part,c||COL[part]||'#7d8b92',{roughness:.32,metalness:.3}),g)};
+ const piso=(y,x=0,w=40,d=26,z=-3)=>{const t=cv(256,256,g=>{const q=g.createRadialGradient(128,128,10,128,128,126);q.addColorStop(0,'rgba(3,20,24,.62)');q.addColorStop(1,'rgba(3,20,24,0)');g.fillStyle=q;g.fillRect(0,0,256,256)});const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));o.rotation.x=-PI/2;o.position.set(x,y,z);scene.add(o)};
+
+ // perfil [y,z] cerrado estirado a lo largo de X con giro tw (rotores y engranes helicoidales)
+ const helice=(part,pts,L,tw,g=scene,o={},{nl=40,suave=false,c}={})=>{const n=pts.length,P=[],I=[];for(let i=0;i<=nl;i++){const a=tw*(i/nl-.5),q=cos(a),s=sin(a),x=L*(i/nl-.5);for(const[y,z]of pts)P.push(x,y*q-z*s,y*s+z*q)}for(let i=0;i<nl;i++)for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n;I.push(a,b,a+n,b,b+n,a+n)}
+  let q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(P,3));q.setIndex(I);if(!suave)q=q.toNonIndexed();q.computeVertexNormals();const m=mat(part,c||COL[part],{...smooth,side:2,...o});add(q,m,g);
+  const f=THREE.ShapeUtils.triangulateShape(pts.map(p=>new THREE.Vector2(...p)),[]);for(const e of[0,nl]){const T=[];for(const t of f)for(const k of t){const u=(e*n+k)*3;T.push(P[u],P[u+1],P[u+2])}const w=new THREE.BufferGeometry();w.setAttribute('position',new THREE.Float32BufferAttribute(T,3));w.computeVertexNormals();add(w,m,g)}};
+ // corona de álabes alrededor de X; media=true deja solo la mitad de atrás
+ const corona=(part,n,r0,r1,cu,gr,giro,x,g=scene,o={},media=false,c)=>{const b=new THREE.BoxGeometry(cu,1,gr,3,6,1),bp=b.attributes.position;for(let i=0;i<bp.count;i++){const t=bp.getY(i)+.5,u=bp.getX(i)/cu;bp.setY(i,mix(r0,r1,t));bp.setZ(i,bp.getZ(i)*(1.1-abs(u))+cu*.35*(1-4*u*u))}const nb=b.toNonIndexed(),s=nb.attributes.position,P=[];for(let k=0;k<n;k++){const a=(k+.5)*TAU/n;if(media&&sin(a)<.02)continue;const q=cos(a),e=sin(a),gc=cos(giro),gs=sin(giro);for(let i=0;i<s.count;i++){const X=s.getX(i),Y=s.getY(i),Z=s.getZ(i),x1=X*gc+Z*gs,z1=-X*gs+Z*gc;P.push(x+x1,Y*q+z1*e,-Y*e+z1*q)}}const w=new THREE.BufferGeometry();w.setAttribute('position',new THREE.Float32BufferAttribute(P,3));w.computeVertexNormals();return add(w,mat(part,c||COL[part],{metalness:.45,roughness:.35,side:2,...o}),g)};
+ // contorno de engrane de evolvente [y,z] con z dientes y módulo m
+ const engrane=(z,m,ho=.012)=>{const al=20*PI/180,Rp=z*m/2,Rb=Rp*cos(al),Ra=Rp+m,Rr=Rp-1.25*m,inv=t=>Math.tan(t)-t,h=PI/(2*z)-ho+inv(al),H=r=>r<=Rb?h:h-inv(Math.acos(Rb/r)),p=[];for(let k=0;k<z;k++){const c=k*TAU/z,rs=[];for(let i=0;i<=5;i++)rs.push(mix(max(Rr,min(Rb,Ra)),Ra,i/5));p.push([Rr,c-H(Rr)-.03]);for(const r of rs)p.push([r,c-H(r)]);for(const r of rs.reverse())p.push([r,c+H(r)]);p.push([Rr,c+H(Rr)+.03])}return p.map(([r,a])=>[r*cos(a),r*sin(a)])};
+ // membrana de media pieza: orilla fija en radio R1 y altura yo, centro móvil hasta radio R0. Devuelve una función que la coloca
+ const membrana=(part,R0,R1,R2,yo,th,g=scene,o={})=>{const N=22,P=[];for(let i=0;i<=N;i++)P.push([mix(.05,R2,i/N),th/2]);for(let i=N;i>=0;i--)P.push([mix(.05,R2,i/N),-th/2]);const[a,k]=lathe(P,true,0),m1=add(a,mat(part,COL[part],{side:2,roughness:.5,...o}),g),m2=add(k,cut(part,COL[part]),g);m2.castShadow=false;const B=[a,k].map(q=>q.attributes.position.array.slice());
+  return yc=>{[a,k].forEach((q,j)=>{const p=q.attributes.position,b=B[j];for(let i=0;i<p.count;i++){const r=hypot(b[i*3],b[i*3+2]),t=clamp((r-R0)/(R1-R0),0,1);p.array[i*3+1]=b[i*3+1]+mix(yc,yo,t*t*(3-2*t))}p.needsUpdate=true;if(!j)q.computeVertexNormals()})}};
+
+ // ───────── Estado común ─────────
+ let mode='parts',sel=null,wet=0,playing=!still,val=VAL0,near0=0;
+ const U={wet:{value:0},time:{value:0},z:{value:0}},flujos=[];
+ // lámina de fluido en el plano de corte: el cuerpo GLSL recibe x, y y debe llenar vec4 c (color, opacidad)
+ const NOISE='float hs(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*43758.5);}float ns(vec2 q){vec2 i=floor(q),r=fract(q);r=r*r*(3.-2.*r);return mix(mix(hs(i),hs(i+vec2(1.,0.)),r.x),mix(hs(i+vec2(0.,1.)),hs(i+1.),r.x),r.y);}float fb(vec2 q){return .55*ns(q)+.3*ns(q*2.1+7.)+.15*ns(q*4.3+3.);}float onda(float x,float y,float t){return sin(x*.9+sin(y*.8+t*.7)*1.3-t*.9)*sin(y*1.1+sin(x*.6-t*.5)*1.2);}';
+ const lamina=(x,y,w,h,body,us={},z=-.02,g=scene)=>{for(const k in us)U[k]={value:us[k]};const decl=Object.keys(us).map(k=>'uniform float '+k+';').join('');
+  const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:2,uniforms:U,vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 p;uniform float wet,time;'+decl+NOISE+'void main(){float x=p.x,y=p.y,ax=abs(x),ay=abs(y);vec4 c=vec4(0.);'+body+'if(c.a*wet<.01)discard;gl_FragColor=vec4(c.rgb,c.a*wet);\n#include <colorspace_fragment>\n}'}));
+  o.geometry.translate(x,y,0);o.position.z=z;o.renderOrder=2;g.add(o);return o};
+ const quads=(N,ex)=>{const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);g.instanceCount=N;return[g,ex.map(([n,a,k])=>{const b=new THREE.InstancedBufferAttribute(a,k);g.setAttribute(n,b);return b})]};
+ const puntos=(geo,vs,fs,ord)=>{const o=new THREE.Mesh(geo,new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:U,vertexShader:vs,fragmentShader:fs}));o.frustumCulled=false;o.renderOrder=ord;scene.add(o)};
+ // flujo: clases [{n, linea:()=>[[x,y,z,vel]...], q:()=>ritmo, on:(x,y,z,tau)=>visibilidad, col:[r,g,b] o tau=>color}], libres: {n, mueve:i=>[x,y,z,alfa,vx,vy,vz], col}
+ const flujo=(clases,{ancho=.12,zoom=.08,M=170,largo=.055,frente=false,libres}={})=>{const F=innerWidth<700?.66:1,L=[];for(const c of clases)for(let i=0;i<c.n*F;i++)L.push(c);const NL=L.length,NF=libres?libres.n:0,NP=NL+NF;
+  const path=new Float32Array(NL*M*3),T=new Float32Array(NL),tau=new Float32Array(NL),pos=new Float32Array(NP*3),ve=new Float32Array(NP*3),al=new Float32Array(NP),col=new Float32Array(NP*3).fill(1);
+  const cr=(p,q,r,s,t)=>.5*(2*q+(r-p)*t+(2*p-5*q+4*r-s)*t*t+(3*q-p-3*r+s)*t*t*t);
+  L.forEach((c,n)=>{const K=c.linea(),D=[];let t=0,o=null;for(let i=0;i<K.length-1;i++)for(let j=0;j<12;j++){const h=j/12,A=K[max(i-1,0)],B=K[i],C=K[i+1],E=K[min(i+2,K.length-1)],G=[0,1,2].map(m=>cr(A[m],B[m],C[m],E[m],h));if(!frente)G[2]=min(G[2],-.03);if(o)t+=hypot(G[0]-o[0],G[1]-o[1],G[2]-o[2])/mix(B[3],C[3],h);D.push([t,...G]);o=G}
+   T[n]=t;let i=0;for(let m=0;m<M;m++){const g=t*m/(M-1);while(i<D.length-2&&D[i+1][0]<g)i++;const A=D[i],B=D[i+1],h=clamp((g-A[0])/(B[0]-A[0]||1),0,1);for(let e=0;e<3;e++)path[(n*M+m)*3+e]=mix(A[e+1],B[e+1],h)}tau[n]=rnd();if(Array.isArray(c.col))col.set(c.col,n*3)});
+  if(libres&&libres.col)for(let i=0;i<NF;i++)col.set(typeof libres.col=='function'?libres.col(i):libres.col,(NL+i)*3);
+  const[g,bufs]=quads(NP,[['ip',pos,3],['iv',ve,3],['ia',al,1],['ic',col,3]]);
+  puntos(g,`attribute vec3 ip,iv,ic;attribute float ia;varying vec2 u;varying float a,k;varying vec3 c3;uniform float z;
+  void main(){vec4 c=modelViewMatrix*vec4(ip,1.);vec3 v=(modelViewMatrix*vec4(iv,0.)).xyz;float s=length(v.xy);vec2 d=s>.05?v.xy/s:vec2(1.,0.);float w=mix(${ancho.toFixed(3)},${zoom.toFixed(3)},z),l=w+min(s*${largo.toFixed(3)},w*7.);k=l/w;u=vec2(position.x*k,position.y);c.xy+=d*position.x*l+vec2(-d.y,d.x)*position.y*w;a=ia;c3=ic;gl_Position=projectionMatrix*c;}`,
+  `varying vec2 u;varying float a,k;varying vec3 c3;uniform float wet;void main(){float x=max(abs(u.x)-(k-1.),0.);float r=length(vec2(x,u.y));float f=(1.-smoothstep(.45,1.,r))*mix(.25,1.,clamp((u.x/k+1.)*.5,0.,1.))*a*wet;if(f<.01)discard;gl_FragColor=vec4(c3,f);
+  #include <colorspace_fragment>
+  }`,3);
+  flujos.push(dt=>{for(let n=0;n<NL;n++){const c=L[n],Q=c.q();tau[n]+=dt*Q/T[n];if(tau[n]>=1)tau[n]-=1;const m=tau[n]*(M-1),i=min(floor(m),M-2),w=m-i,o=(n*M+i)*3,p=n*3,k=(M-1)/T[n]*Q;for(let e=0;e<3;e++){pos[p+e]=mix(path[o+e],path[o+3+e],w);ve[p+e]=(path[o+3+e]-path[o+e])*k}
+    let on=clamp(tau[n]*16,0,1)*clamp((1-tau[n])*16,0,1);if(c.on)on*=c.on(pos[p],pos[p+1],pos[p+2],tau[n]);if(typeof c.col=='function')col.set(c.col(tau[n],pos[p],pos[p+1]),p);al[n]+=(on*.92-al[n])*(dt?min(1,dt*9):1);if(tau[n]<.02)al[n]=min(al[n],on)}
+   for(let i=0;i<NF;i++){const n=NL+i,p=n*3,r=libres.mueve(i,dt);pos[p]=r[0];pos[p+1]=r[1];pos[p+2]=r[2];al[n]=r[3];ve[p]=r[4]||0;ve[p+1]=r[5]||0;ve[p+2]=r[6]||0}
+   for(const b of bufs)b.needsUpdate=true})};
+ // burbujas o gotas redondas: nace(i)=>[x,y,z,vx,vy,tam], vive(x,y,i)=>visibilidad 0..1 (negativo: vuelve a nacer)
+ const burbujas=(n,nace,vive,{col=[.95,.99,1],q=()=>1,lleno=0}={})=>{const N=innerWidth<700?n*.66|0:n,P=new Float32Array(N*3),A=new Float32Array(N),Z=new Float32Array(N),B=[],[g,bs]=quads(N,[['ip',P,3],['ia',A,1],['is',Z,1]]),nac=i=>{const b=B[i]=nace(i);P.set(b.slice(0,3),i*3);Z[i]=b[5];A[i]=0};for(let i=0;i<N;i++){nac(i);const b=B[i],t=rnd()*3;P[i*3]+=b[3]*t;P[i*3+1]+=b[4]*t}
+  puntos(g,'attribute vec3 ip;attribute float ia,is;varying vec2 u;varying float a;void main(){vec4 c=modelViewMatrix*vec4(ip,1.);c.xy+=position.xy*is;u=position.xy;a=ia;gl_Position=projectionMatrix*c;}',`varying vec2 u;varying float a;uniform float wet;void main(){float r=length(u);float f=(smoothstep(1.,.86,r)*(${(.38+lleno).toFixed(2)}+.55*smoothstep(.45,.9,r))+.7*(1.-smoothstep(.1,.3,length(u-vec2(-.35,.4)))))*a*wet;if(f<.01||r>1.)discard;gl_FragColor=vec4(${col.map(q=>q.toFixed(2)).join()},min(f,1.));
+  #include <colorspace_fragment>
+  }`,4);
+  flujos.push(dt=>{const Q=q();for(let i=0;i<N;i++){const p=i*3,b=B[i];P[p]+=b[3]*dt*Q;P[p+1]+=b[4]*dt*Q;const v=vive(P[p],P[p+1],i,P[p+2]);if(v<0){nac(i);continue}A[i]+=(min(v,Q*9)*.95-A[i])*(dt?min(1,dt*8):1)}for(const b of bs)b.needsUpdate=true})};
+ // valores que cada modelo puede reemplazar
+ let sim=()=>{},estado=()=>[],aplica=()=>0,fase=()=>mode,TXT={},SALIDA=()=>'',LECT=()=>[],ROTULOS=()=>[],AT=p=>p.at,AL_MODO=()=>{};
+
+ // ───────── Este equipo ─────────
+ for(const p of PARTS)p.d=p.t;
+ const XS=8,RO=3,RI=2.45,app=document.querySelector('.app');
+ await step(.2,'Fundiendo la válvula…');
+ // válvula de compuerta fundida
+ {const xc=-16;fund('fund',(x,y,z)=>{const u=x-xc,q=hypot(y,z),r=hypot(u,z);let d=smin(cyl(q,u,3.15,-5,5,.1),cyl(r,y,3.5,-3.9,7.6,.8),1.2);d=min(d,cyl(q,u,5.2,-5.4,-4.3,.12),cyl(q,u,5.2,4.3,5.4,.12),cyl(r,y,4.9,6.7,7.8,.12));d=max(d,-cyl(q,u,RI,-9,9,.01),-cyl(r,y,2.6,-3,9,.3));for(const s of[-1,1])for(const t of[-1,1])d=max(d,.42-hypot(y-t*4.2,z)*1);return d},[-21.8,-10.2,-5.6,8.2,5.6],.2);
+  const g=grp(xc,0,0);half('fund',[[.5,7.9],[4.9,7.9],[4.9,9],[2.2,9.2],[1.5,11.5],[1.5,12.6],[.5,12.6]],g);
+  full('bolts',[[0,1.2],[.42,1.2],[.42,15.6],[0,15.6]],g,steel);
+  half('bolts',[[0,-2.9],[2.3,-2.4],[2.5,2.8],[1,3.4],[0,3.4]],g,steel); // compuerta
+  g.children.at(-1).position.set(0,0,-.02);
+  const vol=add(new THREE.TorusGeometry(3.7,.32,12,60),mat('bolts','#7d8b92',steel),g);vol.rotation.x=PI/2;vol.position.y=15;for(const a of[0,1,2]){const m=tubo('bolts',.2,7.2,'x',0,15,0,g,steel);m.rotation.set(0,a*PI/3,PI/2)}
+  for(const s of[-1,1])hx(.6,.55,'y',s*4.1,9.25,-.2,g)}
+ await step(.5,'Armando la línea…');
+ const ex=ejeX();
+ // brida de cuello, junta y pernos
+ half('forja',[[RI,-10.45],[5.2,-10.45],[5.2,-9.2],[3.9,-9],[RO,-5.6],[RO,-4.5],[RI+.12,-4.05],[RI,-4.05]],ex);
+ half('bolts',[[RI,-10.6],[3.7,-10.6],[3.7,-10.45],[RI,-10.45]],ex);
+ for(const s of[-1,1]){tubo('bolts',.38,4.4,'x',-10.5,s*4.2,-.05,scene,steel);hx(.72,.6,'x',-8.75,s*4.2,-.05);hx(.72,.6,'x',-12.15,s*4.2,-.05)}
+ // tubo: cortado cerca de la brida, entero junto al codo
+ half('tubo',[[RI,-3.95],[RI+.12,-3.95],[RO,-3.5],[RO,1.5],[RI,1.5]],ex);
+ full('tubo',[[RI,1.5],[RO,1.5],[RO,XS-.5],[RI+.1,XS-.06],[RI,XS-.06]],ex);
+ half('sold',[[RI-.1,-4.2],[RI-.1,-3.8],[RO,-3.35],[RO+.25,-4],[RO,-4.65]],ex);
+ // codo de radio largo y tramo de subida
+ {const n=48,s=56,P=[],I=[];const aro=(r,a)=>{for(let j=0;j<=s;j++){const t=j/s*TAU,q=6+r*cos(t);P.push(XS+q*sin(a),6-q*cos(a),r*sin(t))}};
+  for(let i=0;i<=n;i++)aro(i==0||i==n?RI+.1:RO,i==1?.085:i==n-1?PI/2-.085:mix(0.01,PI/2-.01,i/n));for(let i=0;i<=n;i++)aro(RI,mix(PI/2-.01,.01,i/n));const M=2*n+2;for(let i=0;i<M-1;i++)for(let j=0;j<s;j++){const a=i*(s+1)+j,b=a+s+1;I.push(a,a+1,b,a+1,b+1,b)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();add(g,mat('acc',COL.acc,{...smooth,side:2}))}
+ full('tubo',[[RI,6.5],[RO,6.5],[RO,10.4],[RI,10.4]],grp(14,0,0)).userData.lado='b';
+ full('sold',[[RI,5.8],[RO-.1,5.3],[RO+.05,5.35],[RO+.26,6.05],[RO,6.8],[RI,6.5]],grp(14,0,0));
+ // soporte de placa
+ caja('placa',4.4,6.3,.6,3.9,-6.1,0);caja('placa',10,.7,7,3.9,-9.4,0);
+ for(const s of[-1,1])tubo('sold',.17,4.4,'x',3.9,-2.98,s*.42);
+ // línea de instrumento con manómetro
+ full('bolts',[[0,2.8],[.85,2.8],[.85,3.7],[.5,3.9],[0,3.9]],grp(3.5,0,0),steel);
+ {const L=new THREE.CurvePath(),V=(x,y)=>new THREE.Vector3(x,y,0),l=(a,b)=>L.add(new THREE.LineCurve3(a,b)),q=(a,b,c)=>L.add(new THREE.QuadraticBezierCurve3(a,b,c));l(V(3.5,3.6),V(3.5,6.3));q(V(3.5,6.3),V(3.5,7.5),V(2.3,7.5));l(V(2.3,7.5),V(-2.8,7.5));q(V(-2.8,7.5),V(-4,7.5),V(-4,8.7));l(V(-4,8.7),V(-4,9.6));add(new THREE.TubeGeometry(L,140,.34,14),mat('tubing',COL.tubing,smooth))}
+ tubo('bolts',1.75,.9,'z',-4,11.2,0,scene,steel);tubo('cara',1.5,.04,'z',-4,11.2,.47,scene,{},'#f4f1e6');{const m=caja('aguja',.13,1.25,.05,-4.35,11.5,.53,scene,{},'#e2412f');m.rotation.z=.8}
+ piso(-9.8,-1,46,24,-1);
+
+ // ── Cordón: escamas que aparecen con el avance; la de atrás ya está hecha ──
+ const NF=54,NA=54,esc=new THREE.SphereGeometry(1,14,10),mc=mat('sold','#ffffff',{metalness:.35,roughness:.38}),cor=new THREE.InstancedMesh(esc,mc,NF+NA),ob=new THREE.Object3D();cor.userData.part='sold';cor.castShadow=true;scene.add(cor);picks.push(cor);
+ const RC=RO-.05,ang=i=>i<NA?PI/2+(i+.5)/NA*PI:-PI/2+(i-NA+.5)/NF*PI;
+ for(let i=0;i<NA+NF;i++){const a=ang(i);ob.position.set(XS,RC*sin(a),RC*cos(a));ob.rotation.set(-a,0,0);ob.scale.set(.66+.03*sin(i*2.3),.2,.27);ob.updateMatrix();cor.setMatrixAt(i,ob.matrix);cor.setColorAt(i,new THREE.Color('#fff'))}cor.computeBoundingSphere();
+ tubo('sold',RI+.12,.3,'x',XS,0,0,scene,{},'#8d949a',56); // raíz
+
+ // ── Herramientas ──
+ const porta=grp(XS),Y=new THREE.Vector3(0,1,0),brazo=(d,p=porta)=>{const g=grp(0,0,0,p);g.quaternion.setFromUnitVectors(Y,new THREE.Vector3(...d).normalize());return g};
+ const gE=brazo([-.18,-.42,1]);tubo('arco',.13,7.5,'y',0,4.1,0,gE,steel);tubo('arco',.27,6,'y',0,3.6,0,gE,{},'#b9a183');tubo('arco',.55,1.6,'y',0,7.6,0,gE,{},'#2f3a44');{const m=tubo('arco',.62,4.6,'x',0,8,0,gE,{},'#e2412f');m.position.x=2.3}
+ const gT=brazo([-.3,-.85,1]);tubo('arco',.085,1.3,'y',0,.72,0,gT,steel);full('arco',[[.42,.75],[.58,.75],[.85,2.6],[.6,2.6]],gT,{},'#f3d9cf');tubo('arco',.75,1.5,'y',0,3.3,0,gT,{},'#2f3a44');{const m=tubo('arco',.55,5,'x',2.3,3.9,0,gT,{},'#2f3a44');m.rotation.z=PI/2+.35}
+ const gV=brazo([.12,1,.42]);tubo('arco',.13,8,'y',0,4.25,0,gV,{metalness:.5,roughness:.3},'#ffd23f');
+ const gas=new THREE.Mesh(new THREE.CylinderGeometry(.42,.95,.8,28,1,true),new THREE.MeshBasicMaterial({color:'#8fe0ff',transparent:true,opacity:.26,depthWrite:false,side:2}));gas.position.y=.42;gT.add(gas);
+ const luz=new THREE.Sprite(new THREE.SpriteMaterial({map:cv(128,128,g=>{const q=g.createRadialGradient(64,64,2,64,64,63);q.addColorStop(0,'#fff');q.addColorStop(.16,'#eaf6ff');q.addColorStop(.4,'rgba(120,190,255,.42)');q.addColorStop(1,'rgba(60,140,255,0)');g.fillStyle=q;g.fillRect(0,0,128,128)}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));luz.renderOrder=6;luz.position.z=.3;porta.add(luz);
+ const foco=new THREE.PointLight('#cfe8ff',0,16,1.6);foco.position.z=1.2;porta.add(foco);
+
+ // ── Material, colores y textos ──
+ const METAL=[['#6c7780',.55,.5],['#80766c',.55,.46],['#a3adb3',.7,.36],['#d3dce0',.8,.26],['#cfc29d',.75,.3],['#aaa8c4',.7,.32]];
+ const LADO={fund:0,forja:0,tubo:0,placa:0,tubing:0,acc:1},cA=()=>MT[iA],cB=()=>MT[iB],noE=()=>mode=='smaw'&&!cA().smaw.length,suelda=()=>(mode=='smaw'||mode=='tig')&&!noE();
+ const frio=new THREE.Color(),tc=new THREE.Color(),cal=new THREE.Color();let pausa=0,dirt=1;
+ const pinta=()=>{const m=cA(),w=mode=='smaw'||mode=='tig',[mcol,mm,mr]=METAL[m.fam],igual=cA().p==cB().p;
+  for(const q of mats){const u=q.userData,id=u.part;if(!(id in LADO)&&id!='sold')continue;u.o??={c:u.base.clone(),m:q.metalness,r:q.roughness};if(q==mc)continue;const corte=!!q.map;
+   if(w){u.base.set(mcol);if(id=='sold')u.base.lerp(tc.set('#fff'),.2);if(!corte){q.metalness=mm;q.roughness=mr}}
+   else{u.base.copy(u.o.c);q.metalness=u.o.m;q.roughness=u.o.r;if(mode=='comp')u.base.set(id=='sold'?(igual?'#58c06b':'#ffd23f'):(LADO[id]||q==arriba)?'#f08a2c':'#4fa3ff')}
+   if(corte)q.emissive.copy(u.base);u.k=min(u.k,.99)-.006}
+  frio.set(w?mcol:mode=='comp'?(igual?'#58c06b':'#ffd23f'):COL.sold);if(w)frio.lerp(tc.set('#fff'),.25);dirt++};
+ const arriba=picks.find(o=>o.userData.lado=='b')?.material;
+ const textos=()=>{const m=cA();app.dataset.modo=mode;if(!$('vt'))$('say').insertAdjacentHTML('afterend','<a class="vtabla" id="vt" href="./#tabla" target="_top">Ver los 32 en la tabla</a>');$('segundo').hidden=mode!='comp';$('lA').textContent=mode=='comp'?'Primer material':'Material';
+  const dt=document.querySelectorAll('.read dt'),l=mode=='comp'?['P del primero','P del segundo']:['Número P','Número UNS'];dt.forEach((d,i)=>d.textContent=l[i]);
+  INTRO[0]=m.nom;INTRO[1]=`<p>${m.nom.startsWith(m.comp)?'':m.comp+'. '}${m.uso}</p><p>Toca una pieza para ver su norma completa.${m.pn?` El número P aparece como ${m.pn}.`:''}</p>`;
+  for(const p of PARTS){const k=p.id=='sold'?'tig':p.id,v=m[k],b=$('t-'+p.id);p.t=`<span class="cod">${codigos(m,k)}</span>${p.id=='sold'&&m.smaw.length?`Con electrodo: ${codigos(m,'smaw')}. `:''}${p.d}`;
+   b.innerHTML=`<i></i><span>${p.n}<b${hayDud(m,k)?' class="d"':''}>${v.length?v[0]+(v.length>1?' +'+(v.length-1):''):'Sin dato'}</b></span>`;delete widths[p.id]}
+  pinta()};
+ AL_MATERIAL=()=>{textos();if(suelda()&&!still&&val>=100)val=0;ui()};
+ AL_MODO=(m,a)=>{if(m!=a){tnear=m=='smaw'||m=='tig'?1:0;pausa=0;if(still&&tnear)val=60}textos()};
+ fase=()=>mode+'|'+iA+'|'+iB;
+ const texto=()=>{const m=cA(),b=cB();
+  if(mode=='smaw')return m.smaw.length?['Electrodo revestido',`<span class="cod">${codigos(m,'smaw')}</span><p>La varilla se derrite y se vuelve parte del cordón. Su recubrimiento suelta gas y escoria, que protegen el metal del aire.</p>${m.id=='carbon'?'<p>Es común usar E-6010 en la raíz y E-7018 en el relleno.</p>':''}`]:['Sin electrodo para titanio','<span class="cod">Solo TIG</span><p>La tabla no da electrodo revestido para este metal. Cambia a TIG para ver su varilla.</p>'];
+  if(mode=='tig')return['Varilla TIG',`<span class="cod">${codigos(m,'tig')}</span><p>El arco sale de una punta de tungsteno que casi no se gasta. La varilla se acerca aparte y el argón protege el metal.</p>`];
+  if(iA==iB)return['Es el mismo material','Elige otro en «Comparar con» para ver si comparten número P.'];
+  const otra=m.p!=b.p,av=m.pn||b.pn?'<p>El grado 91 se muestra como P 15E, igual que en las ediciones recientes.</p>':'';
+  return otra?[`Números P distintos: ${m.p} y ${b.p}`,`<p>Son grupos distintos, así que el procedimiento debe cubrir esa combinación.</p><p>La tabla no dice qué aporte usar entre ellos. Eso lo define el WPS.</p>${av}`]:[`Los dos son P ${m.p}`,`<p>Están en el mismo grupo, y eso puede permitir aprovechar un procedimiento ya calificado.</p><p>No basta para aprobar la unión. El WPS confirma aporte, precalentamiento y servicio.</p>${av}`]};
+ TXT=new Proxy({},{get:()=>texto()});
+ SALIDA=()=>noE()?'No aplica':round(val)+' %';
+ LECT=()=>mode=='comp'?['P '+cA().p,'P '+cB().p]:['P '+cA().p,cA().uns[0]+(cA().uns.length>1?' +'+(cA().uns.length-1):'')];
+ ROTULOS=()=>mode=='comp'?[[-9,-7.6,cA().nom,0,'a'],[13,-5.4,cB().nom,0,'b']]:noE()?[[XS,-.4,'Este metal no lleva electrodo',1,'',1]]:[];
+ sim=(dt,on)=>{if(!on||!suelda()||still)return;if(val<100)val=min(100,val+dt*9);else if((pausa+=dt)>2.2){pausa=0;val=0}};
+ estado=()=>[val];
+ aplica=()=>{const w=mode=='smaw'||mode=='tig',on=suelda(),a=mix(-PI/2,PI/2,val/100),n=w?(noE()?0:NA+round(val/100*NF)):NA+NF,act=on&&val<100;cor.count=n;
+  for(let i=0;i<n;i++){const e=i>=NA&&act?n-1-i:99;cal.copy(frio);if(e<16){const h=exp(-e/4.5);cal.lerp(tc.setRGB(2.4,.62+.7*h,.08+.5*h*h),h)}cor.setColorAt(i,cal)}cor.instanceColor.needsUpdate=true;
+  porta.visible=act;gE.visible=mode=='smaw';gT.visible=gV.visible=mode=='tig';porta.position.set(XS,(RC+.25)*sin(a),(RC+.25)*cos(a));porta.rotation.x=-a;
+  const f=still?1:.85+.15*sin(U.time.value*47)*sin(U.time.value*31);luz.scale.setScalar((mode=='tig'?2:2.7)*f);foco.intensity=act?60*f:0;
+  return w?round(val)+mode+iA:mode+dirt};
+ // chispas del electrodo
+ {const N=46,S=[];const nace=i=>{const t=rnd()*TAU,q=4+rnd()*7;S[i]=[porta.position.x,porta.position.y,porta.position.z+.2,cos(t)*q*.6,sin(t)*q*.6+2,2+rnd()*5,rnd()*.55+.12]};for(let i=0;i<N;i++){nace(i);S[i][6]*=rnd()}
+  flujo([],{ancho:.055,zoom:.045,largo:.03,frente:true,libres:{n:N,col:[1,.72,.25],mueve:(i,dt)=>{const s=S[i];s[6]-=dt;if(s[6]<0)nace(i);s[4]-=16*dt;s[0]+=s[3]*dt;s[1]+=s[4]*dt;s[2]+=s[5]*dt;return[s[0],s[1],s[2],mode=='smaw'&&suelda()&&val<100?min(1,s[6]*5):0,s[3],s[4],s[5]]}}})}
+ await step(.95,'Acomodando las piezas…');
+ setTimeout(()=>{textos();ui()});
+
+
+ // ───────── Cámara y gestos ─────────
+ const HOME={az:VISTA[0],el:VISTA[1]};let az=HOME.az,el=HOME.el,taz=az,tel=el,zoom=1,tz=1,near=0,tnear=0,W=1,Hh=1;const cur={d:120,x:CEN[0],y:CEN[1],s:0};
+ const look=new THREE.Vector3(),v=new THREE.Vector3();
+ const aim=(a,e,d,x,y,s)=>{look.set(x,y,0);cam.position.set(x+sin(a)*cos(e)*d,y+sin(e)*d,cos(a)*cos(e)*d);cam.lookAt(look);cam.setViewOffset(W,Hh,0,s,W,Hh);cam.updateMatrixWorld()};
+ const FP=PUNTOS;
+ const GOAL={};
+ const fit=()=>{const b=W<560?84:92,t=W<560?84:60,s=(b-t)/2;let d=50;for(;d<340;d*=1.015){aim(HOME.az,HOME.el,d,CEN[0],CEN[1],s);if(FP.every(p=>{v.set(...p).project(cam);return abs(v.x)<.97&&v.y<1-2*t/Hh&&v.y>-1+2*b/Hh}))break}GOAL.a={d,x:CEN[0],y:CEN[1],s};
+  const T=Math.tan(cam.fov*PI/360);GOAL.n={d:max(CERCA[3]/2/T,CERCA[2]/2/T/(W/Hh)),x:CERCA[0],y:CERCA[1],s:0};dirty=true};
+ const goal=()=>tnear?GOAL.n:GOAL.a,place=()=>aim(az,el,cur.d/zoom,cur.x,cur.y,cur.s);
+ const size=()=>{W=stage.clientWidth;Hh=stage.clientHeight;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix();dirty=true};
+ let dirty=true;const pts=new Map();let moved=0,pinch=0,hold=null;
+ stage.prepend(R.domElement);
+ stage.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==1){moved=0;hold=e.target.closest('.tag')}pinch=0});
+ addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];
+  if(pts.size==1){moved+=abs(dx)+abs(dy);if(moved>5){taz-=dx*.0085;tel=clamp(tel+dy*.006,-.3,1.25);}}
+  p[0]=e.clientX;p[1]=e.clientY;
+  if(pts.size==2){moved=99;const[a,b]=[...pts.values()],d=hypot(a[0]-b[0],a[1]-b[1]);if(pinch)tz=clamp(tz*d/pinch,.8,3);pinch=d}});
+ const ray=new THREE.Raycaster();
+ const up=e=>{if(!pts.delete(e.pointerId))return;pinch=0;if(e.type=='pointerup'&&moved<=5&&!hold&&!pts.size){const b=stage.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/W*2-1,1-(e.clientY-b.top)/Hh*2),cam);const h=ray.intersectObjects(picks,false)[0];let id=h?.object.userData.part;if(id)id=REMAP(id,h.point);if(id&&PARTS.some(p=>p.id==id))pick(id);else if(!h)pick(null)}};
+ addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ stage.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();tz=clamp(tz*exp(-e.deltaY*.01),.8,3)},{passive:false});
+ stage.addEventListener('keydown',e=>{if(e.target!=stage)return;const k={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(k){taz+=k[0];tel=clamp(tel+k[1],-.3,1.25);e.preventDefault()}else if(e.key=='+')tz=min(3,tz*1.2);else if(e.key=='-')tz=max(.8,tz/1.2)});
+
+
+
+
+
+ // ───────── Interfaz ─────────
+ const icon=(i,p)=>$(i).innerHTML=`<svg viewBox="0 0 24 24">${p}</svg>`,modes=[...document.querySelectorAll('.modes button')];
+ const put=(i,t)=>{if($(i)&&$(i).textContent!=t)$(i).textContent=t};
+ const bar=()=>{if($('sl')){$('sl').value=val;$('sl').style.setProperty('--p',(val-SL[0])/(SL[1]-SL[0])*100+'%');put('out',SALIDA())}LECT().forEach((t,i)=>put('r'+i,String(t)))};
+ let ph='';const ui=()=>{const run=mode!='parts';ph=fase();
+  for(const b of modes)b.setAttribute('aria-pressed',b.dataset.m==mode);bar();
+  const p=PARTS.find(p=>p.id==sel),T=p?[p.n,p.t]:!run?INTRO:TXT[ph]||['',''];
+  const html=`<b>${T[0]}</b>${T[1]}`;if($('say').innerHTML!=html)$('say').innerHTML=html;
+  for(const r of PARTS)$('t-'+r.id).setAttribute('aria-pressed',r.id==sel);
+  $('pause').hidden=!run;$('pause').setAttribute('aria-label',playing?'Pausar':'Continuar');icon('pause',playing?'<path d="M8 5v14M16 5v14"/>':'<path d="M7 4l12 8-12 8z"/>');
+  $('zoom').setAttribute('aria-pressed',!!tnear);$('zoom').setAttribute('aria-label',tnear?'Ver el equipo completo':'Acercar');icon('zoom',`<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6${tnear?'':'M10.5 7.5v6'}"/>`);
+  dirty=true};
+ const pick=id=>{sel=sel==id?null:id;ui()};
+ const front=()=>{taz=round((taz-HOME.az)/TAU)*TAU+HOME.az;tel=HOME.el;tz=1};
+ const go=(m,g)=>{const a=mode;mode=m;sel=null;if(g!=null)val=g;if(m!='parts'&&!still)playing=true;AL_MODO(m,a,g);ui()};
+ $('tags').addEventListener('click',e=>{const b=e.target.closest('.tag');if(b&&moved<=5)pick(b.dataset.p)});
+ $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode='parts';AL_MODO('parts');sel=b.dataset.p;tnear=0;front();ui();stage.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})});
+ for(const b of modes)b.onclick=()=>{const m=b.dataset.m;front();if(m=='parts')tnear=0;go(m,MVAL[m])};
+ if($('sl'))$('sl').oninput=e=>go(mode=='parts'||!SLM.includes(mode)?SLM[0]:mode,+e.target.value);
+ $('pause').onclick=()=>{playing=!playing;ui()};
+ $('zoom').onclick=()=>{tnear=tnear?0:1;tz=1;ui()};
+ $('home').onclick=()=>{front();tnear=0;sel=null;ui()};
+ const proj=(x,y,z)=>{v.set(x,y,z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*Hh]};
+ const widths={};const labels=()=>{const facing=cos(az)*cos(el)>.12,close=near>.5,span=min(W-16,Hh*SPAN),x0=(W-span)/2,gap=W<560?(Hh<430?34:42):58;
+  for(const p of PARTS){const b=$('t-'+p.id),g=$('g-'+p.id),vis=(mode=='parts'?!close||VCERCA.includes(p.id):p.id==sel)&&(facing||VATRAS.includes(p.id));
+   b.classList.toggle('off',!vis);g.style.display=vis?'':'none';if(!vis)continue;
+   const w=widths[p.id]??=b.offsetWidth,A=proj(...AT(p)),[k,r,u]=p.p,back=cos(az)<0,side=k=='L'||k=='R',x=side?((k=='L')!=back?x0:x0+span-w):x0+(span-w)*(back?1-u:u),y=k=='B'?Hh-38-r*38:8+r*gap;
+   b.style.transform=`translate(${round(x)}px,${round(y)}px)`;const l=g.firstChild,c=g.lastChild,m=A[1]>y+30?y+30:A[1]<y?y:y+15;l.setAttribute('x1',clamp(A[0],x+14,x+w-14));l.setAttribute('y1',m);l.setAttribute('x2',A[0]);l.setAttribute('y2',A[1]);c.setAttribute('cx',A[0]);c.setAttribute('cy',A[1])}
+  const R=ROTULOS();['fin','fout',...R.slice(2).map((_,i)=>'fx'+i)].forEach((i,j)=>{let e=$(i);if(!e){e=document.createElement('div');e.id=i;e.className='flow';$('fout').after(e)}const q=R[j];if(!q||!q[2]){e.style.opacity=0;return}const[x,y,t,dry,cls,cerca]=q;put(i,t);e.className='flow'+(dry?' dry':'')+(cls?' '+cls:'');const A=proj(x,y,0),w=e.offsetWidth;e.style.opacity=wet>.5&&facing&&(!close||cerca)&&!sel?1:0;e.style.transform=`translate(${round(clamp(A[0]-w/2,6,W-w-6))}px,${round(clamp(A[1],6,Hh-34))}px)`})};
+
+ // ───────── Ciclo ─────────
+ for(let i=0;i<20;i++)for(const f of flujos)f(1/30);
+ let last=0,seen=true,drawn=null;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(stage);
+ $('load').remove();size();fit();Object.assign(cur,goal());const ro=new ResizeObserver(()=>{size();fit();Object.assign(cur,goal())});ro.observe(stage);
+ document.fonts?.ready.then(()=>{for(const k in widths)delete widths[k];ui()});
+ const frame=t=>{requestAnimationFrame(frame);if(!seen)return;const dt=min((t-last)/1000,.05)||.016;last=t;const e=still?1:1-exp(-dt*8),f=still?1:1-exp(-dt*5),G=goal();
+  const Z=()=>[az,el,zoom,near,wet,cur.d,cur.x,cur.y,cur.s],ch=Z();az+=(taz-az)*e;el+=(tel-el)*e;zoom+=(tz-zoom)*e;near+=(tnear-near)*f;wet+=((mode=='parts'?0:1)-wet)*f;for(const k in cur)cur[k]+=(G[k]-cur[k])*f;
+  if(Z().some((q,i)=>abs(q-ch[i])>1e-4))dirty=true;
+  const run=mode!='parts'&&playing;
+  if(playing||still||mode=='parts'){const o=estado();sim(still?.6:dt,mode!='parts');const n=estado();if(n.some((q,i)=>abs(q-o[i])>1e-5)){dirty=true;bar()}if(fase()!=ph)ui()}
+  for(const m of mats){const u=m.userData,k=!sel||u.part==sel||(GRUPO[sel]||[]).includes(u.part)?1:.26;if(abs(u.k-k)>.004){u.k+=(k-u.k)*e;m.color.copy(u.base).multiplyScalar(u.k);m.envMapIntensity=(u.env??=m.envMapIntensity)*mix(.3,1,u.k);if(m.emissiveIntensity&&m.emissive.r+m.emissive.g>0)m.emissiveIntensity=.12*u.k;dirty=true}}
+  if(run||(mode!='parts'&&dirty)){for(const q of flujos)q(run?dt:0);if(run)U.time.value+=dt}
+  if(!dirty&&!run)return;
+  const sg=aplica(run?dt:0);if(drawn!==sg){R.shadowMap.needsUpdate=true;drawn=sg}
+  U.wet.value=wet*(sel?.35:1);U.z.value=near;place();labels();R.render(scene,cam);dirty=false};
+ ui();requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
