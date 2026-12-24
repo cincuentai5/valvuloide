@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
-<link rel="stylesheet" href="assets/estilo.css?v=my25t8h9">
+<link rel="stylesheet" href="assets/estilo.css?v=my26mvvw">
 <script>
 // Si no hay WebGL o la escena falla, la página se muestra sin 3D en lugar de quedarse cargando.
 function sin3D(){document.documentElement.classList.add('sin3d');document.documentElement.classList.remove('is-loading')}
@@ -34,7 +34,7 @@ addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.j
 
 <header class="site-header">
   <a class="brand" href="#top" aria-label="Valvuloide, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#marca"/></svg><span>Valvuloide</span></a>
-  <nav aria-label="Principal"><a href="valvula-compuerta/" data-eq="valvula-compuerta">Válvulas</a><a href="bomba-centrifuga/" data-eq="bomba-centrifuga">Bombas</a><a href="caldera/" data-eq="caldera">Calor y vapor</a><a href="compresor-tornillo/" data-eq="compresor-tornillo">Aire</a><a href="motor-electrico/" data-eq="motor-electrico">Motores</a><a href="tuberia-cedulas/" data-eq="tuberia-cedulas">Tubería</a><a href="#tablas">Tablas</a></nav>
+  <nav aria-label="Principal"><a href="valvula-compuerta/" data-eq="valvula-compuerta">Válvulas</a><a href="bomba-centrifuga/" data-eq="bomba-centrifuga">Bombas</a><a href="caldera/" data-eq="caldera">Calor y vapor</a><a href="compresor-tornillo/" data-eq="compresor-tornillo">Aire</a><a href="motor-electrico/" data-eq="motor-electrico">Motores</a><a href="tuberia-cedulas/" data-eq="tuberia-cedulas">Tubería</a><a href="#tablas">Tablas</a><a href="practica/">Practica</a></nav>
   <a class="pill primary demo" href="#equipos">Ver equipos</a>
 </header>
 
@@ -162,6 +162,15 @@ addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.j
   </div>
 </section>
 
+<section class="bloque" id="practica">
+  <h2>Practica lo que viste</h2>
+  <ul class="tablas">
+    <li><a class="foto" href="practica/" tabindex="-1" aria-hidden="true"><img src="assets/mini/cavitacion.webp" width="640" height="480" loading="lazy" alt=""></a><h3><a href="practica/">Encuentra la falla</a></h3><p>La bomba suena a grava. El motor se para solo. Revisa el equipo y decide la causa.</p><a class="pill light" href="practica/#fallas">Resolver un caso</a></li>
+    <li><a class="foto" href="practica/#rutas" tabindex="-1" aria-hidden="true"><img src="assets/mini/caldera.webp" width="640" height="480" loading="lazy" alt=""></a><h3><a href="practica/#rutas">Rutas de aprendizaje</a></h3><p>Calderas, bombas, tubería, instrumentos y más, en orden y con tu avance guardado.</p><a class="pill light" href="practica/#rutas">Elegir una ruta</a></li>
+    <li><a class="foto" href="valvula-compuerta/?examen" tabindex="-1" aria-hidden="true"><img src="assets/mini/valvula-compuerta.webp" width="640" height="480" loading="lazy" alt=""></a><h3><a href="valvula-compuerta/?examen">Examen por equipo</a></h3><p>Seis preguntas sobre el modelo 3D: toca la pieza, di qué hace y resuelve una duda de trabajo.</p><a class="pill light" href="valvula-compuerta/?examen">Probar con una válvula</a></li>
+  </ul>
+</section>
+
 <section class="bloque" id="comparar">
   <h2>Elige la adecuada</h2>
   <p class="entrada">Cada válvula hace bien un trabajo distinto. Compáralas antes de escoger.</p>
@@ -200,7 +209,7 @@ addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.j
 
 <footer class="pie"><span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#marca"/></svg><span>Valvuloide</span></span><p>Modelos didácticos. Para seleccionar u operar un equipo real, usa los datos del fabricante y las normas que apliquen.</p></footer>
 </div>
-<script src="assets/escena.js?v=my25t8h9"></script>
-<script src="assets/visor.js?v=my25t8h9"></script>
+<script src="assets/escena.js?v=my26mvvw"></script>
+<script src="assets/visor.js?v=my26mvvw"></script>
 </body>
 </html>

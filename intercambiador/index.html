@@ -6,7 +6,7 @@
 <meta name="description" content="Explicación 3D interactiva de un intercambiador de calor de carcasa y tubos cortado a la mitad, con cada pieza en un color.">
 <link rel="canonical" href="https://valvuloide.online/intercambiador/"><meta name="theme-color" content="#01040a"><link rel="icon" href="../assets/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icono-180.png">
 <meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Intercambiador de calor por dentro"><meta property="og:description" content="Explicación 3D interactiva de un intercambiador de calor de carcasa y tubos cortado a la mitad, con cada pieza en un color."><meta property="og:url" content="https://valvuloide.online/intercambiador/"><meta property="og:image" content="https://valvuloide.online/assets/compartir/intercambiador.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Intercambiador de calor en 3D"><meta name="twitter:card" content="summary_large_image">
-<script>if(/[?&]visor/.test(location.search))document.documentElement.classList.add('visor');if(/[?&]mini/.test(location.search))document.documentElement.classList.add('mini','visor')</script>
+<script>if(/[?&]visor/.test(location.search))document.documentElement.classList.add('visor');if(/[?&]mini/.test(location.search))document.documentElement.classList.add('mini','visor');if(/[?&]caso/.test(location.search))document.documentElement.classList.add('caso','visor')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -84,10 +84,10 @@ header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
 .panel{grid-column:2;grid-row:2;padding:0 30px 30px;gap:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="../assets/equipo.css?v=my25t8h9">
+<link rel="stylesheet" href="../assets/equipo.css?v=my26mvvw">
 </head>
 <body>
-<nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><a href="../#buscar"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar equipo</a></nav>
+<nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><span class="der"><button type="button" class="vv-examen">Examen</button><a href="../#buscar"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar equipo</a></span></nav>
 <main>
 <section class="app">
 <header><h1>Intercambiador de calor de carcasa y tubos</h1></header>
@@ -135,6 +135,7 @@ header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
 <p class="note">Modelo didáctico de un intercambiador de espejos fijos con un paso por los tubos y uno por la carcasa. Se dibujaron pocos tubos, y más gruesos de lo normal, para que se vea el interior. También los hay de tubos en U, de cabezal flotante y de varios pasos. Las temperaturas son un ejemplo con agua en ambos lados, calculado con un modelo simplificado a contracorriente; no sirven para dimensionar un equipo real.</p>
 </section>
 </main>
+<section class="vv-reta"><div><h2>¿Ya lo dominas?</h2><p data-mejor>Seis preguntas, unos dos minutos.</p></div><div><button type="button" class="vv-examen">Hacer el examen</button></div></section>
 <nav class="vv-rel" aria-labelledby="vv-rel"><h2 id="vv-rel">Va de la mano con</h2><ul><li><a href="../intercambiador-placas/"><img src="../assets/mini/intercambiador-placas.webp" width="640" height="480" loading="lazy" alt=""><b>Intercambiador de placas</b><span>Caliente y frío pasan entre placas alternadas.</span></a></li><li><a href="../torre-enfriamiento/"><img src="../assets/mini/torre-enfriamiento.webp" width="640" height="480" loading="lazy" alt=""><b>Torre de enfriamiento</b><span>Se evapora un poco de agua para enfriar el resto.</span></a></li><li><a href="../trampa-vapor/"><img src="../assets/mini/trampa-vapor.webp" width="640" height="480" loading="lazy" alt=""><b>Trampa de vapor</b><span>Un balde que flota deja salir el agua y retiene el vapor.</span></a></li><li><a href="../torre-fraccionadora/"><img src="../assets/mini/torre-fraccionadora.webp" width="640" height="480" loading="lazy" alt=""><b>Torre fraccionadora</b><span>El crudo se separa por temperatura, plato por plato.</span></a></li></ul></nav>
 <nav class="vv-mas" aria-label="Más equipos"><a class="sig" href="../intercambiador-placas/">Siguiente: Intercambiador de placas</a><a href="../#equipos">Todos los equipos</a></nav>
 
@@ -402,7 +403,7 @@ async function start(){
  // ───────── Ciclo ─────────
  let last=0,seen=true;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(stage);
  $('load').remove();size();fit();const ro=new ResizeObserver(()=>{size();fit()});ro.observe(stage);
- document.fonts?.ready.then(()=>{for(const k in widths)delete widths[k];ui()});
+ window.vvMedir=()=>{for(const k in widths)delete widths[k];ui()};document.fonts?.ready.then(window.vvMedir);
  const frame=t=>{requestAnimationFrame(frame);if(!seen)return;const dt=min((t-last)/1000,.05)||.016;last=t;const e=still?1:1-exp(-dt*9),f=still?1:1-exp(-dt*5);
   const ch=[az,el,zoom,near,hotA,coldA,heat];az+=(taz-az)*e;el+=(tel-el)*e;zoom+=(tz-zoom)*e;near+=(tnear-near)*f;
   hotA+=((mode=='hot'||mode=='heat'?1:0)-hotA)*f;coldA+=((mode=='cold'||mode=='heat'?1:0)-coldA)*f;heat+=((mode=='heat'?1:0)-heat)*f;
@@ -417,5 +418,7 @@ async function start(){
 }
 }
 </script>
+<script type="application/json" id="vv-ex">{"q":"El intercambiador calienta cada vez menos. ¿Cuál es la causa más común?","o":["Suciedad pegada en los tubos","Que los tubos crecieron","Que el metal se volvió más conductor"],"r":"La capa de suciedad aísla y estorba el paso del calor."}</script>
+<script src="../assets/practica.js?v=my26mvvw"></script>
 </body>
 </html>

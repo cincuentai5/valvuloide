@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El indicador marca de menos: encuentra la falla | Valvuloide</title>
+<meta name="description" content="Después de cambiar el termopar, el indicador marca casi 30 °C menos que el sensor vecino y tarda mucho en reaccionar.">
+<link rel="canonical" href="https://valvuloide.online/practica/temperatura-baja/"><meta name="theme-color" content="#01040a"><link rel="icon" href="../../assets/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/icono-180.png">
+<meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="El indicador marca de menos: encuentra la falla"><meta property="og:description" content="Después de cambiar el termopar, el indicador marca casi 30 °C menos que el sensor vecino y tarda mucho en reaccionar."><meta property="og:url" content="https://valvuloide.online/practica/temperatura-baja/"><meta property="og:image" content="https://valvuloide.online/assets/compartir/sensores-temperatura.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/equipo.css?v=my26mvvw"><link rel="stylesheet" href="../../assets/practica.css?v=my26mvvw">
+</head>
+<body>
+<nav class="vv-barra" aria-label="Sitio"><a href="../../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><span class="der"><a href="../">Practica</a><a href="../../#buscar">Buscar equipo</a></span></nav>
+<main class="caso-p">
+<div class="mira"><iframe id="modelo" src="../../sensores-temperatura/?caso" title="Modelo 3D del equipo. Toca una pieza para revisarla."></iframe><p id="aviso" role="status">Cargando el modelo…</p></div>
+<div class="ficha"><h1>El indicador marca de menos</h1><p class="sintoma">Después de cambiar el termopar, el indicador marca casi 30 °C menos que el sensor vecino y tarda mucho en reaccionar.</p>
+<div class="linea"><h2>Revisa el equipo</h2><span id="cuenta" role="status">0 de 4 revisadas</span></div>
+<div class="lista-b" id="pistas"><button type="button" aria-expanded="false">Cable</button><p hidden>Es de extensión, del mismo tipo que el termopar.</p><button type="button" aria-expanded="false">Terminales</button><p hidden>Apretadas y con la polaridad correcta.</p><button type="button" aria-expanded="false">Largo del sensor nuevo</button><p hidden>Es 3 cm más corto que el anterior.</p><button type="button" aria-expanded="false">Transmisor</button><p hidden>Se probó con un simulador y mide bien.</p></div>
+<h2>¿Cuál es la causa?</h2><p id="falta">Revisa al menos dos puntos antes de decidir.</p>
+<div class="lista-b" id="causas"><button type="button" data-i="0" disabled>La punta no toca el fondo del termopozo</button><button type="button" data-i="1" disabled>Cable equivocado</button><button type="button" data-i="2" disabled>La polaridad está al revés</button><button type="button" data-i="3" disabled>El transmisor está descalibrado</button></div>
+<div id="fin" hidden><h2 tabindex="-1">Qué se hace</h2><p id="logro"></p><p>Pon un sensor del largo correcto, con resorte que lo empuje hasta el fondo del termopozo.</p><div class="accion"><a class="boton" href="../oxigeno-en-el-agua/">Siguiente caso</a><a class="boton claro" href="../">Ver mi avance</a></div><ul><li><a href="../../sensores-temperatura/">Repasar: Sensores de temperatura</a></li></ul></div>
+<p class="nota-c">Caso de estudio. En un equipo real sigue el procedimiento de tu planta y bloquea la energía antes de intervenir.</p></div>
+</main>
+<script type="application/json" id="datos">{"id":"temperatura-baja","rev":[["cable","Cable","Es de extensión, del mismo tipo que el termopar."],["bornes","Terminales","Apretadas y con la polaridad correcta."],["vaina","Largo del sensor nuevo","Es 3 cm más corto que el anterior."],["trans","Transmisor","Se probó con un simulador y mide bien."]],"causas":[["La punta no toca el fondo del termopozo",1,"El sensor quedó corto y hay aire en medio. El calor pasa mal: marca menos y se atrasa."],["Cable equivocado",0,"El cable es del tipo correcto."],["La polaridad está al revés",0,"Las terminales están correctas. Al revés, la lectura bajaría cuando el proceso se calienta."],["El transmisor está descalibrado",0,"Se probó y mide bien."]],"modo":"mal","sl":350}</script>
+<script src="../../assets/practicar.js?v=my26mvvw"></script>
+</body>
+</html>

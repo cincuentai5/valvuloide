@@ -29,3 +29,19 @@
 @media(max-width:899px){.vv-rel ul{grid-template-columns:1fr 1fr}}
 @media(max-width:559px){.vv-rel ul{grid-template-columns:1fr;gap:10px}.vv-rel a{display:grid;grid-template-columns:36% minmax(0,1fr);grid-template-rows:auto 1fr}.vv-rel img{grid-row:1/3;height:100%}}
 .visor .vv-rel,.mini .vv-rel,.mini .vv-mas{display:none}
+/* Examen */
+.vv-barra .der{display:flex;gap:22px}.vv-barra button{background:none;border:0;color:#fff;font:inherit;font-weight:500;min-height:44px;padding:0;cursor:pointer}.vv-barra button:hover{color:#8cc6ff}
+.vv-reta{background:#123a69;color:#fff;padding:44px max(16px,calc(50vw - 600px));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}.vv-reta p{margin-top:8px;color:#d5e3f5}.vv-reta div:last-child{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.vv-reta button,.vv-ex .fuerte{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;border-radius:999px;background:#218eff;color:#000814;font:600 18px Barlow,sans-serif;cursor:pointer;text-decoration:none}.vv-reta button:hover,.vv-ex .fuerte:hover{background:#6cb6ff}.vv-reta a{color:#fff;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px}
+.examen .panel>:not(.vv-ex),.examen .flow,.examen .tools #pause{display:none!important}.examen[data-ex=toca] .tag,.examen[data-ex=funcion] .tag{min-width:34px;justify-content:center}.examen[data-ex=funcion] #tags{pointer-events:none}
+.vv-ex{display:grid;gap:12px;align-content:start}.vv-ex h2{font-size:29px}.vv-ex h2:focus{outline:0}.vv-ex .cuenta,.vv-ex .pista{color:var(--soft)}.vv-ex .avance{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.vv-ex .avance i{display:block;height:100%;background:var(--water)}
+.vv-ex .ops{display:grid;gap:8px}.vv-ex .ops button{text-align:left;min-height:50px;padding:11px 15px;border:1px solid #2b527f;border-radius:12px;background:var(--bg);line-height:1.35;color:var(--ink)}.vv-ex .ops button:not(:disabled):hover{border-color:#4aa4ff}.vv-ex .ops button:disabled{cursor:default;color:#93a9c5}.vv-ex .ops .buena:disabled{background:#7ee0a0;border-color:#7ee0a0;color:#06240f}.vv-ex .ops .mala:disabled{border-color:#ff8d7a;color:#ffc2b7}
+.vv-ex .res b{font:600 24px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}.vv-ex .si b{color:#7ee0a0}.vv-ex .no b{color:#ff9d8c}.vv-ex .res p{margin-top:4px}
+.vv-ex .pie-ex{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:4px}.vv-ex .suave{background:none;border:0;padding:0;min-height:48px;color:var(--soft);text-decoration:underline;text-underline-offset:5px}.vv-ex .suave:hover{color:#fff}
+.vv-ex .nota-ex{font-size:62px}.vv-ex .repaso{margin:0;padding:0;list-style:none}.vv-ex .repaso li{border-top:1px solid var(--line);padding:10px 0}.vv-ex .repaso b{display:block;font-weight:600}.vv-ex .repaso span{color:var(--soft)}
+@media(max-width:899px){.examen #stage{height:clamp(300px,46svh,520px)}.examen .app header{display:none}}
+@media(max-width:480px){.vv-barra .der{gap:16px}.vv-barra .lupa{display:none}}
+/* Modelo dentro de un caso */
+.caso .panel,.caso header,.caso .tools,.caso .vv-reta,.visor .vv-reta{display:none!important}.caso,.caso body,.caso .app{background:none}.caso .app{display:block}.caso #stage{height:100vh!important}
+.examen .band,.examen .vv-reta,.examen .vv-rel,.examen .vv-mas{display:none!important}
+@media(max-width:899px){.examen .tools{display:none}.examen .panel{min-height:54svh}}

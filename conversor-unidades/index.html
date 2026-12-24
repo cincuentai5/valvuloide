@@ -6,7 +6,7 @@
 <meta name="description" content="Conversor de unidades industriales interactivo en 3D: psi a bar, kg/cm² a psi, °C a °F, gpm a m³/h, barriles a litros, lb·ft a N·m, HP a kW, toneladas de refrigeración.">
 <link rel="canonical" href="https://valvuloide.online/conversor-unidades/"><meta name="theme-color" content="#01040a"><link rel="icon" href="../assets/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icono-180.png">
 <meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Conversor de unidades industriales"><meta property="og:description" content="Conversor de unidades industriales interactivo en 3D: psi a bar, kg/cm² a psi, °C a °F, gpm a m³/h, barriles a litros, lb·ft a N·m, HP a kW, toneladas de refrigeración."><meta property="og:url" content="https://valvuloide.online/conversor-unidades/"><meta property="og:image" content="https://valvuloide.online/assets/compartir/conversor-unidades.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Conversor de unidades en 3D"><meta name="twitter:card" content="summary_large_image">
-<script>if(/[?&]visor/.test(location.search))document.documentElement.classList.add('visor');if(/[?&]mini/.test(location.search))document.documentElement.classList.add('mini','visor')</script>
+<script>if(/[?&]visor/.test(location.search))document.documentElement.classList.add('visor');if(/[?&]mini/.test(location.search))document.documentElement.classList.add('mini','visor');if(/[?&]caso/.test(location.search))document.documentElement.classList.add('caso','visor')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -88,10 +88,10 @@ header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
 .flow.steam{background:#ffe3c7;color:#3a1d08}
 .read{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:9px}.read dt{font-size:14px;color:var(--soft)}.read dd{margin:0;font:600 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
 </style>
-<link rel="stylesheet" href="../assets/equipo.css?v=my25t8h9">
+<link rel="stylesheet" href="../assets/equipo.css?v=my26mvvw">
 </head>
 <body>
-<nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><a href="../#buscar"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar equipo</a></nav>
+<nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><span class="der"><a href="../practica/">Practica</a><a href="../#buscar"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar equipo</a></span></nav>
 <main>
 <section class="app">
 <header><h1>Conversor de unidades</h1></header>
@@ -425,7 +425,7 @@ async function start(){
  for(let i=0;i<20;i++)for(const f of flujos)f(1/30);
  let last=0,seen=true,drawn=null;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(stage);
  $('load').remove();size();fit();Object.assign(cur,goal());const ro=new ResizeObserver(()=>{size();fit();Object.assign(cur,goal())});ro.observe(stage);
- document.fonts?.ready.then(()=>{for(const k in widths)delete widths[k];ui()});
+ window.vvMedir=()=>{for(const k in widths)delete widths[k];ui()};document.fonts?.ready.then(window.vvMedir);
  const frame=t=>{requestAnimationFrame(frame);if(!seen)return;const dt=min((t-last)/1000,.05)||.016;last=t;const e=still?1:1-exp(-dt*8),f=still?1:1-exp(-dt*5),G=goal();
   const Z=()=>[az,el,zoom,near,wet,cur.d,cur.x,cur.y,cur.s],ch=Z();az+=(taz-az)*e;el+=(tel-el)*e;zoom+=(tz-zoom)*e;near+=(tnear-near)*f;wet+=((mode=='parts'?0:1)-wet)*f;for(const k in cur)cur[k]+=(G[k]-cur[k])*f;
   if(Z().some((q,i)=>abs(q-ch[i])>1e-4))dirty=true;
@@ -440,5 +440,6 @@ async function start(){
 }
 }
 </script>
+<script src="../assets/practica.js?v=my26mvvw"></script>
 </body>
 </html>

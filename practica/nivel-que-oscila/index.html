@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El nivel sube y baja sin parar: encuentra la falla | Valvuloide</title>
+<meta name="description" content="Ayer cambiaron los ajustes del controlador. Desde entonces el nivel sube y baja, y la válvula abre y cierra todo el tiempo.">
+<link rel="canonical" href="https://valvuloide.online/practica/nivel-que-oscila/"><meta name="theme-color" content="#01040a"><link rel="icon" href="../../assets/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/icono-180.png">
+<meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="El nivel sube y baja sin parar: encuentra la falla"><meta property="og:description" content="Ayer cambiaron los ajustes del controlador. Desde entonces el nivel sube y baja, y la válvula abre y cierra todo el tiempo."><meta property="og:url" content="https://valvuloide.online/practica/nivel-que-oscila/"><meta property="og:image" content="https://valvuloide.online/assets/compartir/lazo-control.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/equipo.css?v=my26mvvw"><link rel="stylesheet" href="../../assets/practica.css?v=my26mvvw">
+</head>
+<body>
+<nav class="vv-barra" aria-label="Sitio"><a href="../../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><span class="der"><a href="../">Practica</a><a href="../../#buscar">Buscar equipo</a></span></nav>
+<main class="caso-p">
+<div class="mira"><iframe id="modelo" src="../../lazo-control/?caso" title="Modelo 3D del equipo. Toca una pieza para revisarla."></iframe><p id="aviso" role="status">Cargando el modelo…</p></div>
+<div class="ficha"><h1>El nivel sube y baja sin parar</h1><p class="sintoma">Ayer cambiaron los ajustes del controlador. Desde entonces el nivel sube y baja, y la válvula abre y cierra todo el tiempo.</p>
+<div class="linea"><h2>Revisa el equipo</h2><span id="cuenta" role="status">0 de 4 revisadas</span></div>
+<div class="lista-b" id="pistas"><button type="button" aria-expanded="false">Válvula</button><p hidden>Se mueve suave y sigue bien a la señal.</p><button type="button" aria-expanded="false">Transmisor</button><p hidden>Coincide con la mirilla del tanque.</p><button type="button" aria-expanded="false">Consumo</button><p hidden>Ha estado parejo todo el turno.</p><button type="button" aria-expanded="false">Controlador</button><p hidden>La ganancia quedó cinco veces más alta que antes. En manual, el nivel se queda quieto.</p></div>
+<h2>¿Cuál es la causa?</h2><p id="falta">Revisa al menos dos puntos antes de decidir.</p>
+<div class="lista-b" id="causas"><button type="button" data-i="0" disabled>El transmisor falla</button><button type="button" data-i="1" disabled>La válvula se pega</button><button type="button" data-i="2" disabled>El consumo cambia mucho</button><button type="button" data-i="3" disabled>El ajuste es demasiado agresivo</button></div>
+<div id="fin" hidden><h2 tabindex="-1">Qué se hace</h2><p id="logro"></p><p>Pasa a manual para estabilizar, regresa los ajustes anteriores y sintoniza con cambios pequeños. Anota cada valor.</p><div class="accion"><a class="boton" href="../suena-a-grava/">Siguiente caso</a><a class="boton claro" href="../">Ver mi avance</a></div><ul><li><a href="../../lazo-control/">Repasar: Lazo de control PID</a></li><li><a href="../../valvula-control/">Repasar: Válvula de control neumática</a></li></ul></div>
+<p class="nota-c">Caso de estudio. En un equipo real sigue el procedimiento de tu planta y bloquea la energía antes de intervenir.</p></div>
+</main>
+<script type="application/json" id="datos">{"id":"nivel-que-oscila","rev":[["valv","Válvula","Se mueve suave y sigue bien a la señal."],["trans","Transmisor","Coincide con la mirilla del tanque."],["dem","Consumo","Ha estado parejo todo el turno."],["ctrl","Controlador","La ganancia quedó cinco veces más alta que antes. En manual, el nivel se queda quieto."]],"causas":[["El transmisor falla",0,"Coincide con la mirilla."],["La válvula se pega",0,"Se mueve suave. Una válvula pegada también oscila, por eso se revisa primero."],["El consumo cambia mucho",0,"Ha estado parejo."],["El ajuste es demasiado agresivo",1,"Con tanta ganancia corrige de más: se pasa, regresa y se vuelve a pasar. En manual se calma."]],"modo":"mal"}</script>
+<script src="../../assets/practicar.js?v=my26mvvw"></script>
+</body>
+</html>
