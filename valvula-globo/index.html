@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Válvula de globo por dentro | Valvuloide</title>
+<meta name="description" content="Explicación 3D interactiva de una válvula de globo de 4 pulgadas clase 150, cortada a la mitad, con cada pieza en un color distinto.">
+<link rel="canonical" href="https://valvuloide.online/valvula-globo/"><meta name="theme-color" content="#01040a"><link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Válvula de globo por dentro"><meta property="og:description" content="Explicación 3D interactiva de una válvula de globo de 4 pulgadas clase 150, cortada a la mitad, con cada pieza en un color distinto."><meta property="og:url" content="https://valvuloide.online/valvula-globo/"><meta property="og:image" content="https://valvuloide.online/assets/portada.jpg">
+<script>if(/[?&]visor/.test(location.search))document.documentElement.classList.add('visor');if(/[?&]mini/.test(location.search))document.documentElement.classList.add('mini','visor')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f3a40;--deep:#0a2a2f;--lift:#17505a;--ink:#f4f1e6;--soft:#b9d0cf;--line:#2f6a72;--hot:#ffd23f;--water:#52c3ff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(29px,4.4vw,50px)}
+h2{font-size:clamp(30px,4vw,44px)}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.app{display:grid;grid-template-columns:minmax(0,1fr);background:radial-gradient(90% 60% at 50% 34%,#2a7480 0,#17505a 45%,var(--bg) 100%)}
+header{padding:14px 16px 0}
+#stage{position:relative;height:clamp(400px,56svh,620px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 34px);mask-image:linear-gradient(transparent,#000 34px)}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lines line{stroke:var(--ink);stroke-width:1.25;opacity:.85}
+#lines circle{fill:var(--ink);stroke:var(--deep);stroke-width:1.5}
+.tag{position:absolute;left:0;top:0;height:30px;padding:0 10px 0 7px;border:0;border-radius:15px;background:var(--deep);font-size:14px;font-weight:500;line-height:30px;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:opacity .25s,background .2s,color .2s}
+.tag::after{content:"";position:absolute;inset:-6px 0}
+.tag i,.parts i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tag[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.tag.off{transition:none;opacity:0;pointer-events:none}
+.flow{position:absolute;left:0;top:0;padding:3px 10px;border-radius:6px;background:var(--water);color:#06222e;font-weight:600;font-size:15px;line-height:22px;white-space:nowrap;pointer-events:none;transition:opacity .25s}
+.flow.dry{background:var(--soft)}
+.tools{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}
+.tools button{width:44px;height:44px;border:0;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+[hidden]{display:none!important}
+.tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hint{position:absolute;left:16px;bottom:18px;font-size:14px;color:var(--soft);pointer-events:none;transition:opacity .5s}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;padding:24px}
+#load progress{width:200px;accent-color:var(--hot);margin:auto}
+.panel{background:var(--deep);padding:12px 16px 22px;display:grid;gap:12px;align-content:start}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);padding:4px;border-radius:12px}
+.modes button{height:46px;border:0;border-radius:9px;background:none;font-weight:600}
+.modes button[aria-pressed=true]{background:var(--hot);color:#1d2a10}
+.turn label{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.turn output{color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;display:block;touch-action:pan-y;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--water) var(--p,100%),var(--line) var(--p,100%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--water) var(--p,100%),var(--line) var(--p,100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#e2412f;border:4px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#e2412f;border:4px solid var(--ink)}
+#say{min-height:7.6em}
+#say b{display:block;font:600 24px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:5px}
+.band{padding:clamp(40px,6vw,76px) max(16px,calc(50vw - 600px))}
+.band h2{margin-bottom:clamp(20px,3vw,34px)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));column-gap:44px;list-style:none;margin:0;padding:0}
+.parts button{width:100%;height:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start}
+.parts i{width:18px;height:18px;margin-top:4px}
+.parts b{display:block;font-weight:600;font-size:19px}
+.parts span{color:var(--soft)}
+.parts button:hover b{color:var(--hot)}
+.route{background:var(--water);color:#06222e}
+.route ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:24px 32px}
+.route li{border-top:3px solid #06222e;padding-top:12px}
+.route b,.specs b{display:block;font:600 23px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:4px}
+.specs{background:var(--deep)}
+.specs dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 44px}
+.specs dt{font:600 clamp(42px,6vw,62px)/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--hot);margin-bottom:8px}
+.specs dd{margin:0;max-width:46ch}
+.note{margin-top:36px;color:var(--soft);font-size:15px;max-width:75ch}
+@media(min-width:900px){
+.app{grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto 1fr}
+header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
+#stage{grid-column:1;grid-row:1/3;height:clamp(560px,100svh,900px)}
+.panel{grid-column:2;grid-row:2;padding:0 30px 30px;gap:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/equipo.css?v=my128y7t">
+</head>
+<body>
+<nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 26v28l26-14 26 14V26L32 40z" fill="#218eff"/><path d="M32 40V14M17 12h30" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg>Valvuloide</a><a href="../#equipos">Todos los equipos</a></nav>
+<main>
+<section class="app">
+<header><h1>Válvula de globo de 4&Prime;, 150 libras</h1></header>
+<div id="stage" tabindex="0" role="group" aria-label="Modelo 3D de la válvula cortada a la mitad. Arrastra o usa las flechas para girarlo.">
+<div id="load"><span id="loadtxt">Armando la válvula…</span><progress id="bar" max="1" value="0.05"></progress></div>
+<svg id="lines" aria-hidden="true"></svg>
+<div id="tags"></div>
+<div class="flow" id="fin" style="opacity:0">Entra →</div><div class="flow" id="fout" style="opacity:0">Sale →</div>
+<span id="hint">Arrastra para girar</span>
+<div class="tools">
+<button id="pause" aria-label="Pausar el agua" hidden></button>
+<button id="zoom" aria-label="Acercar al asiento" aria-pressed="false"></button>
+<button id="home" aria-label="Volver a la vista inicial"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
+</div>
+</div>
+<div class="panel">
+<div class="modes" role="group" aria-label="Qué quieres ver">
+<button id="m-parts" aria-pressed="true">Piezas</button><button id="m-open" aria-pressed="false">Abierta</button><button id="m-shut" aria-pressed="false">Cerrada</button>
+</div>
+<div class="turn"><label for="turns"><span>Gira el volante</span><output id="out" for="turns">Abierta 6 vueltas</output></label>
+<input id="turns" type="range" min="0" max="6" step="0.05" value="6"></div>
+<div id="say" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="band"><h2>Qué hace cada pieza</h2><ul class="parts" id="list"></ul></section>
+
+<section class="band route"><h2>El agua hace una S para cruzar</h2>
+<ol>
+<li><b>Entra por debajo</b>El agua llega recta por la tubería y choca con la pared interna, que la obliga a bajar.</li>
+<li><b>Sube por el asiento</b>La única salida es el hueco redondo del asiento. Ahí empuja al obturador desde abajo.</li>
+<li><b>Se abre en abanico</b>Pasa por la rendija entre asiento y obturador. Esa rendija es la que regula cuánta agua cruza.</li>
+<li><b>Baja y sale</b>Rodea el obturador, vuelve a bajar y sigue por la tubería. Tantas vueltas le quitan presión.</li>
+</ol></section>
+
+<section class="band specs"><h2>Qué quiere decir “4&Prime; 150 libras”</h2>
+<dl>
+<div><dt>4&Prime;</dt><dd><b>El tamaño de la tubería</b>Es el diámetro nominal, unos 100 mm de paso (DN 100). No es lo que mide la válvula por fuera: de cara a cara tiene 292 mm.</dd></div>
+<div><dt>Clase 150</dt><dd><b>No significa que aguante solo 150 psi</b>Es una clase de presión. En acero al carbono común (A216 WCB) admite 285 psi a temperatura ambiente, y menos conforme se calienta: 200 psi a 204 °C.</dd></div>
+<div><dt>8 tornillos</dt><dd><b>Así se une a la tubería</b>Cada brida mide 229 mm de diámetro y lleva 8 tornillos de 5/8&Prime;. Una brida de otra clase no empata con esta.</dd></div>
+<div><dt>Regular</dt><dd><b>Para lo que mejor sirve</b>Permite dejar pasar mucho, poco o nada. Si solo hace falta abrir o cerrar sin perder presión, suele convenir una de compuerta o de bola.</dd></div>
+</dl>
+<p class="note">Modelo didáctico. Bridas y largo siguen las medidas ASME B16.5 y B16.10; las formas internas, la carrera de 30 mm y las 6 vueltas son representativas y cambian según el fabricante. Instálala siempre según la flecha marcada en el cuerpo: algunas trabajan con el flujo al revés. Para presión y temperatura reales, manda la placa de la válvula.</p>
+</section>
+</main>
+<nav class="vv-mas" aria-label="Más equipos"><a class="sig" href="../valvula-bola/">Siguiente: Válvula de bola</a><a href="../#equipos">Todos los equipos</a></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script>
+{
+// ───────── Contenido ─────────
+// Unidades del modelo: 1 = 1 cm. X = sentido del flujo, Y = arriba. Corte en z = 0; se conserva z < 0.
+const PARTS=[
+ {id:'wheel',n:'Volante',c:'#e2412f',at:l=>[-8.2,33.6+l,7.2],s:'top',t:'La rueda que giras con la mano. A la derecha cierra, a la izquierda abre.'},
+ {id:'stem',n:'Vástago',c:'#dde6ea',at:l=>[0,26.2,1.4],s:'L',t:'La barra que une el volante con el obturador. Su rosca convierte el giro en subir y bajar.'},
+ {id:'packing',n:'Empaquetadura',c:'#58c06b',at:l=>[-1.9,18.8,0],s:'L',t:'Anillos blandos apretados alrededor del vástago. Evitan que el agua se escape hacia arriba.'},
+ {id:'disc',n:'Obturador',c:'#f0408a',at:l=>[-3.7,2.4+l,0],s:'L',t:'También llamado disco o tapón. Baja para tapar el paso y sube para abrirlo.'},
+ {id:'seat',n:'Asiento',c:'#ffd23f',at:l=>[-5.6,.7,0],s:'L',t:'El anillo donde apoya el obturador. Si se raya o se gasta, la válvula gotea aunque esté cerrada.'},
+ {id:'nut',n:'Tuerca del yugo',c:'#c98544',at:l=>[1.85,29.8,0],s:'R',t:'Tuerca fija de bronce. Como no se mueve, obliga al vástago a subir o bajar al girar.'},
+ {id:'gland',n:'Prensaestopas',c:'#9c86f2',at:l=>[3,22.6,.5],s:'R',t:'Aprieta la empaquetadura con dos tornillos. Si gotea por el vástago, aquí se ajusta.'},
+ {id:'bonnet',n:'Bonete',c:'#f08a2c',at:l=>[5.6,14.2,0],s:'R',t:'La tapa atornillada al cuerpo. Guía el vástago y se quita para dar mantenimiento por dentro.'},
+ {id:'body',n:'Cuerpo',c:'#e8dcc0',at:l=>[9.2,4.6,0],s:'R',t:'La carcasa que contiene la presión. Una pared interna en forma de S separa la entrada de la salida.'},
+ {id:'flange',n:'Bridas',c:'#e8dcc0',at:l=>[13.4,8.6,0],s:'R',t:'Los discos con barrenos de cada extremo, parte del mismo cuerpo. Ahí se atornilla la tubería.'}];
+const $=i=>document.getElementById(i),LMAX=3,PITCH=.5;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('list').innerHTML=PARTS.map(p=>`<li><button data-p="${p.id}"><i style="--c:${p.c}"></i><div><b>${p.n}</b><span>${p.t}</span></div></button></li>`).join('');
+$('tags').innerHTML=PARTS.map(p=>`<button class="tag off" id="t-${p.id}" data-p="${p.id}" aria-pressed="false" style="--c:${p.c}"><i></i>${p.n}</button>`).join('');
+$('lines').innerHTML=PARTS.map(p=>`<g id="g-${p.id}"><line/><circle r="4"/></g>`).join('');
+
+// ───────── Formas (distancias con signo) ─────────
+const {min,max,abs,sqrt,PI,sin,cos,atan2,exp,floor,round}=Math;
+const hypot=(a,b,c=0)=>sqrt(a*a+b*b+c*c); // mucho más rápida que Math.hypot
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
+const smin=(a,b,k)=>{const h=max(k-abs(a-b),0)/k;return min(a,b)-h*h*k*.25},smax=(a,b,k)=>-smin(-a,-b,k);
+const cyl=(q,t,r,a,b,rd)=>{const u=q-r+rd,v=abs(t-(a+b)/2)-(b-a)/2+rd;return min(max(u,v),0)+hypot(max(u,0),max(v,0))-rd};
+const ell=(x,y,z,a,b,c)=>{const k=hypot(x/a,y/b,z/c),g=hypot(x/a/a,y/b/b,z/c/c);return g<1e-5?-min(a,b,c):k*(k-1)/g};
+const seg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1);return hypot(x-a[0]-dx*t,y-a[1]-dy*t)};
+// Pared interna: curva en (x,y), guardada en tabla para que sea rápida
+const curve=new THREE.CatmullRomCurve3([[-9.3,7],[-8.5,4.7],[-7.7,2.5],[-6.6,1],[-5,.6],[0,.6],[5,.6],[6.4,.1],[7.3,-1.7],[8,-3.9],[8.9,-6.4]].map(p=>new THREE.Vector3(p[0],p[1],0)),false,'centripetal').getPoints(70).map(v=>[v.x,v.y]);
+const WS=.2,WX=-13,WY=-13,WN=131,web=new Float32Array(WN*WN);
+for(let j=0;j<WN;j++)for(let i=0;i<WN;i++){let d=99;const x=WX+i*WS,y=WY+j*WS;for(let s=0;s<curve.length-1;s++)d=min(d,seg(x,y,curve[s],curve[s+1]));web[j*WN+i]=d}
+const webD=(x,y)=>{const u=clamp((x-WX)/WS,0,WN-1.01),v=clamp((y-WY)/WS,0,WN-1.01),i=u|0,j=v|0,f=u-i,g=v-j,k=j*WN+i;return mix(mix(web[k],web[k+1],f),mix(web[k+WN],web[k+WN+1],f),g)};
+const cavity=(x,y,z)=>{const r=hypot(x,z);
+ let d=smin(ell(x,y-.3,z,9.2,7.7,8.7),hypot(y,z)-5.1,1.2);
+ return smin(d,cyl(r,y,6.8,1,12.6,.3),.9)};
+const bonCav=(x,y,z)=>max(ell(x,y-12,z,6.4,3.1,6.4),11.9-y);
+const sdBody=(x,y,z)=>{const r=hypot(x,z),q=hypot(y,z),ax=abs(x);
+ let o=smin(ell(x,y-.3,z,10.4,8.9,9.9),cyl(q,x,6.4,-13.5,13.5,.1),1.6);
+ o=smin(o,cyl(r,y,8,0,11.5,.1),1.4);
+ let d=smin(o,cyl(q,ax,11.45,12.2,14.6,.22),.9);
+ d=min(d,cyl(q,ax,7.86,13,14.78,.08));
+ d=smin(d,cyl(r,y,10.3,10.3,12.2,.22),.7);
+ d=smax(d,-cavity(x,y,z),.25);
+ let w=smin(webD(x,y)-.55,cyl(r,y,7,-.4,1.35,.35),.5);
+ d=smin(d,max(w,o+.85),.7);
+ d=max(d,-cyl(r,y,6.08,-2.5,3,.05));
+ if(ax>11.6){let a=atan2(z,y);a=((a%(PI/4))+PI/4)%(PI/4)-PI/8;d=max(d,.95-hypot(q*cos(a)-9.525,q*sin(a)))}
+ return d};
+const ARM=[[3.4,14.6],[5.1,17],[5.6,20],[5.5,24],[4.5,27.2],[2.4,29.4]];
+const sdBonnet=(x,y,z)=>{const r=hypot(x,z),ax=abs(x);
+ let d=smin(cyl(r,y,10.3,12.4,14.4,.22),max(ell(x,y-13.4,z,7.3,4.2,7.3),12.5-y),.8);
+ d=smin(d,cyl(r,y,3.4,13,21.2,.15),1);
+ d=smin(d,cyl(r,y,4.15,19.7,21.2,.2),.6);
+ let a=99;for(let i=0;i<5;i++)a=min(a,seg(ax,y,ARM[i],ARM[i+1]));
+ a=hypot(a,z*.72)-.92;
+ d=smin(d,a,.8);
+ d=smin(d,cyl(r,y,3.3,28,31,.2),.7);
+ return max(d,-bonCav(x,y,z),1.5-r,-cyl(r,y,2.42,17,22,.05),-cyl(r,y,2.2,27,32,.05))};
+const ringIn=(r,y)=>r>4.7&&r<6.1&&y>-.55&&y<1.1+min(.8,r-4.7);
+// Obturador: distancia aproximada, l = carrera
+const discD=(r,y,l)=>{y-=l;return min(max(r-5.5,.95-y,y-3.6,(r-4.7-(y-1.1))*.707),max(r-2.6,y-5.4,2-y))};
+const fluidD=(x,y,z)=>{const r=hypot(x,z);return max(min(cavity(x,y,z),bonCav(x,y,z)),-sdBody(x,y,z),ringIn(r,y)?.2:-9,y>12.2?-sdBonnet(x,y,z):-9)};
+
+// ───────── Mallado (surface nets) de media pieza, con tapa plana exacta en z = 0 ─────────
+function mesher(f,x0,x1,y0,y1,zd,h){
+ const nx=(x1-x0)/h+2|0,ny=(y1-y0)/h+2|0,nz=zd/h+3|0,V=new Float32Array(nx*ny*nz),N=(i,j,k)=>(k*ny+j)*nx+i,B=4;
+ const X=i=>x0+i*h,Y=j=>y0+j*h,Z=k=>-(k-.5)*h;
+ for(let k=0;k<nz;k+=B)for(let j=0;j<ny;j+=B)for(let i=0;i<nx;i+=B){
+  const c=f(X(i+1.5),Y(j+1.5),Z(k+1.5)),far=abs(c)>h*6.5;
+  for(let c3=k;c3<min(k+B,nz);c3++)for(let b=j;b<min(j+B,ny);b++)for(let a=i;a<min(i+B,nx);a++)V[N(a,b,c3)]=far?c:f(X(a),Y(b),Z(c3))}
+ const id=new Int32Array(nx*ny*nz).fill(-1),P=[],Nn=[],C=[],I=[],e=.03;
+ const grad=(x,y,z)=>{const a=f(x+e,y-e,z-e),b=f(x-e,y-e,z+e),c=f(x-e,y+e,z-e),d=f(x+e,y+e,z+e);return[a-b-c+d,-a-b+c+d,-a+b-c+d]};
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+  const v=[];let m=0;for(let q=0;q<8;q++){v[q]=V[N(i+(q&1),j+(q>>1&1),k+(q>>2))];if(v[q]<0)m++}
+  if(!m||m==8)continue;
+  let sx=0,sy=0,sz=0,n=0;
+  for(let q=0;q<8;q++)for(let b=1;b<8;b<<=1)if(!(q&b)&&(v[q]<0)!=(v[q|b]<0)){const t=v[q]/(v[q]-v[q|b]);sx+=(q&1)+(b==1?t:0);sy+=(q>>1&1)+(b==2?t:0);sz+=(q>>2)+(b==4?t:0);n++}
+  let x=X(i+sx/n),y=Y(j+sy/n),z=k?Z(k+sz/n):0,g;
+  const ox=x,oy=y,oz=z;
+  for(let s=0;s<2;s++){g=grad(x,y,z);const L=g[0]**2+g[1]**2+(k?g[2]**2:0)||1,d=f(x,y,z)*4*e/L;x=clamp(x-g[0]*d,ox-h*.6,ox+h*.6);y=clamp(y-g[1]*d,oy-h*.6,oy+h*.6);if(k)z=clamp(z-g[2]*d,oz-h*.6,min(oz+h*.6,0))}
+  g=grad(x,y,z);if(!k)g[2]=0;const L=hypot(...g)||1;
+  const a=g[0]/L,b=g[1]/L,c=g[2]/L;
+  const ao=clamp(.34+.3*clamp(f(x+a*.7,y+b*.7,z+c*.7)/.7,0,1)+.36*clamp(f(x+a*3,y+b*3,z+c*3)/3,0,1),0,1);
+  id[N(i,j,k)]=P.length/3;P.push(x,y,z);Nn.push(a,b,c);C.push(ao,ao,ao)}
+ const quad=(a,b,c,d)=>{if(min(a,b,c,d)<0)return;
+  const p=q=>[P[q*3],P[q*3+1],P[q*3+2]],A=p(a),Bq=p(b),D=p(c),E=p(d),u=[D[0]-A[0],D[1]-A[1],D[2]-A[2]],w=[E[0]-Bq[0],E[1]-Bq[1],E[2]-Bq[2]];
+  let s=0;for(const q of[a,b,c,d])s+=(u[1]*w[2]-u[2]*w[1])*Nn[q*3]+(u[2]*w[0]-u[0]*w[2])*Nn[q*3+1]+(u[0]*w[1]-u[1]*w[0])*Nn[q*3+2];
+  s>0?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const s=V[N(i,j,k)]<0;
+  if(s!=V[N(i+1,j,k)]<0)quad(id[N(i,j-1,k-1)],id[N(i,j,k-1)],id[N(i,j,k)],id[N(i,j-1,k)]);
+  if(s!=V[N(i,j+1,k)]<0)quad(id[N(i-1,j,k-1)],id[N(i,j,k-1)],id[N(i,j,k)],id[N(i-1,j,k)]);
+  if(s!=V[N(i,j,k+1)]<0)quad(id[N(i-1,j-1,k)],id[N(i,j-1,k)],id[N(i,j,k)],id[N(i-1,j,k)])}
+ const cap=[],pt=(i,j)=>{const q=id[N(i,j,0)];return q<0?[X(i+.5),Y(j+.5)]:[P[q*3],P[q*3+1]]};
+ for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++)if(V[N(i,j,1)]<0){const a=pt(i-1,j-1),b=pt(i,j-1),c=pt(i,j),d=pt(i-1,j);for(const q of[a,b,c,a,c,d])cap.push(q[0],q[1],0)}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));G.setAttribute('color',new THREE.Float32BufferAttribute(C,3));G.setIndex(I);
+ return[G,capGeo(cap)]}
+function capGeo(p){const g=new THREE.BufferGeometry(),n=p.length/3,N=new Float32Array(n*3),U=new Float32Array(n*2);for(let i=0;i<n;i++){N[i*3+2]=1;U[i*2]=p[i*3]/1.6;U[i*2+1]=p[i*3+1]/1.6}
+ g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));return g}
+
+// ───────── Piezas torneadas: perfil [r,y] cerrado, completas o a la mitad ─────────
+function lathe(prof,half=true,ch=.09){
+ let A=0;prof.forEach((p,i)=>{const q=prof[(i+1)%prof.length];A+=p[0]*q[1]-q[0]*p[1]});if(A<0)prof=[...prof].reverse();
+ const pr=[];prof.forEach((p,i)=>{const a=prof[(i+prof.length-1)%prof.length],b=prof[(i+1)%prof.length],la=hypot(a[0]-p[0],a[1]-p[1]),lb=hypot(b[0]-p[0],b[1]-p[1]);
+  if(p[0]<.01||!ch){pr.push(p);return}const c=min(ch,la*.3,lb*.3);pr.push([p[0]+(a[0]-p[0])/la*c,p[1]+(a[1]-p[1])/la*c],[p[0]+(b[0]-p[0])/lb*c,p[1]+(b[1]-p[1])/lb*c])});
+ const P=[],N=[],I=[],S=half?48:72,T=half?PI:2*PI;
+ pr.forEach((p,i)=>{const q=pr[(i+1)%pr.length],dx=q[0]-p[0],dy=q[1]-p[1],L=hypot(dx,dy);if(L<1e-4||(p[0]<.01&&q[0]<.01))return;const nr=dy/L,ny=-dx/L,b=P.length/3;
+  for(let s=0;s<=S;s++){const t=s/S*T,c=cos(t),z=-sin(t);P.push(p[0]*c,p[1],p[0]*z,q[0]*c,q[1],q[0]*z);N.push(nr*c,ny,nr*z,nr*c,ny,nr*z);if(s<S){const k=b+s*2;I.push(k,k+2,k+1,k+1,k+2,k+3)}}});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setIndex(I);
+ if(!half)return[g];
+ const v=pr.map(p=>new THREE.Vector2(p[0],p[1])),f=THREE.ShapeUtils.triangulateShape(v,[]),cp=[];
+ for(const t of f){for(const k of t)cp.push(v[k].x,v[k].y,0);for(const k of[t[0],t[2],t[1]])cp.push(-v[k].x,v[k].y,0)}
+ return[g,capGeo(cp)]}
+function thread(y0,y1){const S=40,H=round((y1-y0)/PITCH*10),P=[],I=[];
+ for(let j=0;j<=H;j++)for(let i=0;i<=S;i++){const y=y0+(y1-y0)*j/H,t=i/S*2*PI;let u=y/PITCH-i/S;u-=floor(u);const w=clamp(abs(u-.5)*5-.75,0,1),e=min(1,(y-y0)/.3,(y1-y)/.3),r=1.4-.24*w*e;P.push(r*cos(t),y,-r*sin(t))}
+ for(let j=0;j<H;j++)for(let i=0;i<S;i++){const a=j*(S+1)+i;I.push(a,a+1,a+S+1,a+S+1,a+1,a+S+2)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return g}
+
+// ───────── Escena ─────────
+const stage=$('stage');let R;
+try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){$('load').innerHTML='Este navegador no puede mostrar gráficos 3D. La explicación de las piezas está más abajo.'}
+if(R)start();
+async function start(){
+ const step=async(v,t)=>{$('bar').value=v;$('loadtxt').textContent=t;await new Promise(r=>setTimeout(r,20))};
+ R.setPixelRatio(min(devicePixelRatio||1,2));R.setClearColor(0,0);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,10,600);
+ {// estudio de luz para los reflejos
+  const s=new THREE.Scene();s.background=new THREE.Color('#2c4a50');
+  const box=(c,i,x,y,z,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+  box('#fff',7,-7,7,6,6,8);box('#fff',3,8,3,5,2.5,10);box('#cfe',2.2,0,10,-2,12,6);box('#9fd8e0',2.4,-6,2,-9,5,9);box('#fff',1.6,7,1,-8,3,9);
+  const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(s,.03).texture}
+ scene.add(new THREE.HemisphereLight('#ffffff','#3d6a70',.45));
+ const sun=new THREE.DirectionalLight('#fff6e6',1.75);sun.position.set(-22,42,46);sun.target.position.set(0,10,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-26,right:26,top:30,bottom:-30,near:5,far:120});sun.shadow.bias=-.0006;sun.shadow.normalBias=.08;sun.shadow.radius=4;scene.add(sun,sun.target);
+ const back=new THREE.DirectionalLight('#bfeaf2',1.1);back.position.set(25,20,-45);scene.add(back);
+
+ const cv=(w,h,d)=>{const c=document.createElement('canvas');c.width=w;c.height=h;d(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+ const hatch=cv(64,64,(g,w)=>{g.fillStyle='#fff';g.fillRect(0,0,w,w);g.strokeStyle='#d9d9d9';g.lineWidth=5;for(let i=-1;i<4;i++){g.beginPath();g.moveTo(i*32-8,w+8);g.lineTo(i*32+w+8,-8);g.stroke()}});
+ hatch.wrapS=hatch.wrapT=THREE.RepeatWrapping;hatch.generateMipmaps=true;
+ const mats=[],picks=[];
+ const mat=(part,c,o={})=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.42,metalness:.08,envMapIntensity:.55,...o});m.userData={part,base:m.color.clone(),k:1};mats.push(m);return m};
+ const add=(g,m,parent=scene)=>{const o=new THREE.Mesh(g,m);o.receiveShadow=true;o.castShadow=!['bonnet','gland','packing','nut'].includes(m.userData.part);o.userData.part=m.userData.part;parent.add(o);picks.push(o);return o};
+ const cut=(part,c)=>{const k=new THREE.Color(c).lerp(new THREE.Color('#fff'),.06);return mat(part,k,{map:hatch,roughness:.75,metalness:0,envMapIntensity:.3,emissive:k.clone(),emissiveIntensity:.12})};
+ const halfPart=(part,c,prof,parent=scene,o={})=>{const[g,k]=lathe(prof);add(g,mat(part,c,{side:2,...o}),parent);const q=add(k,cut(part,c),parent);q.castShadow=false};
+ const COL=Object.fromEntries(PARTS.map(p=>[p.id,p.c]));
+
+ await step(.15,'Fundiendo el cuerpo…');
+ {const[g,k]=mesher(sdBody,-15.3,15.3,-12.1,12.8,12.1,.22);add(g,mat('body',COL.body,{vertexColors:true,roughness:.5}));add(k,cut('body',COL.body)).castShadow=false}
+ await step(.45,'Montando el bonete…');
+ {const[g,k]=mesher(sdBonnet,-10.9,10.9,11.9,31.6,10.9,.21);add(g,mat('bonnet',COL.bonnet,{vertexColors:true}));add(k,cut('bonnet',COL.bonnet)).castShadow=false}
+ {// marcas de fundición en la cara exterior
+  const t=cv(1024,512,(g)=>{g.fillStyle='#8d7f5e';g.textAlign='center';g.font='600 190px "Barlow Semi Condensed","Arial Narrow",sans-serif';g.fillText('4  150',512,210);g.fillRect(270,330,400,44);g.beginPath();g.moveTo(270,270);g.lineTo(270,434);g.lineTo(150,352);g.fill()});
+  const P=[],U=[],I=[],n=24;for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const x=mix(-6,6,i/n),y=mix(-3.4,2.6,j/n);let z=-13;for(let s=0;s<40;s++)z+=max(sdBody(x,y,z)-.03,0)*.8;P.push(x,y,z);U.push(1-i/n,j/n);if(i<n&&j<n){const a=j*(n+1)+i;I.push(a,a+n+1,a+1,a+1,a+n+1,a+n+2)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();
+  const m=mat('body','#fff',{map:t,transparent:true,polygonOffset:true,polygonOffsetFactor:-2});add(g,m).castShadow=false}
+ const steel={metalness:.85,roughness:.3,envMapIntensity:1.15};
+ halfPart('gasket','#3b4448',[[6.9,12.2],[8.4,12.2],[8.4,12.4],[6.9,12.4]]);
+ halfPart('seat',COL.seat,[[4.7,-.55],[6.25,-.55],[6.25,-.4],[6.1,-.4],[6.1,1.9],[5.5,1.9],[4.7,1.1]],scene,{metalness:.35,roughness:.28});
+ for(let i=0;i<5;i++)halfPart('packing',i%2?'#3f9d52':COL.packing,[[1.42,17.02+i*.68],[2.4,17.02+i*.68],[2.4,17.66+i*.68],[1.42,17.66+i*.68]],scene,{roughness:.9});
+ halfPart('gland',COL.gland,[[1.5,20.45],[2.36,20.45],[2.36,22.1],[3.95,22.1],[3.95,23],[1.5,23]],scene,{metalness:.25,roughness:.32});
+ halfPart('nut',COL.nut,[[1.3,28.05],[2.18,28.05],[2.18,31.02],[2.8,31.02],[2.8,31.6],[1.3,31.6]],scene,{metalness:.7,roughness:.3});
+ // tornillería entera
+ {const m=mat('bolts','#7d8b92',steel),hex=(x,y,z,r,h)=>{const o=add(new THREE.CylinderGeometry(r,r,h,6),m);o.geometry=o.geometry.toNonIndexed();o.geometry.computeVertexNormals();o.position.set(x,y,z)},rod=(x,z,r,a,b)=>add(new THREE.CylinderGeometry(r,r,b-a,20),m).position.set(x,(a+b)/2,z);
+  for(let i=0;i<4;i++){const a=PI/8+i*PI/4,x=9.15*cos(a),z=-9.15*sin(a);rod(x,z,.68,9.1,16.1);hex(x,15,z,1.2,1.15);hex(x,9.75,z,1.1,1.1)}
+  for(const s of[-1,1]){rod(s*3.1,0,.38,21.2,24.6);hex(s*3.1,23.4,0,.72,.75)}}
+ // conjunto móvil
+ const lifter=new THREE.Group(),spin=new THREE.Group();scene.add(lifter);lifter.add(spin);
+ halfPart('disc',COL.disc,[[0,.95],[4.45,.95],[4.7,1.1],[5.5,1.9],[5.5,3.2],[5.1,3.6],[2.6,3.6],[2.6,5.4],[0,5.4]],lifter,{metalness:.15,roughness:.3});
+ {const m=mat('stem',COL.stem,steel);
+  add(lathe([[0,2.4],[1.95,2.4],[1.95,3.5],[1.4,3.7],[1.4,24.6],[0,24.6]],false)[0],m,spin);
+  add(thread(24.5,31.8),m,spin);add(lathe([[0,31.7],[1.15,31.7],[1.15,35.4],[0,35.4]],false)[0],m,spin);
+  const w=mat('wheel',COL.wheel,{roughness:.33});
+  const rim=add(new THREE.TorusGeometry(11.2,.92,20,90),w,spin);rim.rotation.x=PI/2;rim.position.y=33.5;
+  add(lathe([[1.1,32.3],[2.4,32.3],[2.4,34.5],[1.1,34.5]],false,.25)[0],w,spin);
+  for(let i=0;i<5;i++){const a=i*2*PI/5+.3,p=(r,y,o)=>new THREE.Vector3(r*cos(a+o),y,r*sin(a+o));add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p(1.8,33.4,0),p(5,33.1,.1),p(8.4,33.1,.13),p(10.9,33.25,.12)]),20,.62,12),w,spin)}
+  const n=new THREE.CylinderGeometry(1.75,1.75,.95,6).toNonIndexed();n.computeVertexNormals();add(n,mat('bolts','#7d8b92',steel),spin).position.y=35}
+ // sombra de apoyo
+ {const t=cv(256,256,(g)=>{const q=g.createRadialGradient(128,128,10,128,128,126);q.addColorStop(0,'rgba(3,20,24,.62)');q.addColorStop(1,'rgba(3,20,24,0)');g.fillStyle=q;g.fillRect(0,0,256,256)});
+  const o=new THREE.Mesh(new THREE.PlaneGeometry(52,34),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));o.rotation.x=-PI/2;o.position.set(0,-12.2,-3);scene.add(o)}
+
+ // ───────── Flujo: ecuación de Laplace en media cavidad, para 4 aperturas ─────────
+ await step(.7,'Calculando el paso del agua…');
+ const H=.45,GX=-14.85,GY=-8.1,NX=66,NY=52,NZ=21,NT=NX*NY*NZ,cell=(i,j,k)=>(k*NY+j)*NX+i;
+ const base=new Uint8Array(NT);for(let k=0;k<NZ;k++)for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)base[cell(i,j,k)]=fluidD(GX+(i+.5)*H,GY+(j+.5)*H,-(k+.5)*H)<0?1:0;
+ const LIFTS=[0,.9,1.5,2.25,3],D=[1,-1,NX,-NX,NX*NY,-NX*NY];
+ const fields=LIFTS.map(l=>{
+  const F=base.slice(),phi=new Float32Array(NT),list=[];
+  for(let k=0;k<NZ;k++)for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const c=cell(i,j,k);if(!F[c])continue;const x=GX+(i+.5)*H,y=GY+(j+.5)*H,r=hypot(x,(k+.5)*H);if(discD(r,y,l)<(l?0:.3)||(r<1.4&&y>2.4+l)||j==0||j==NY-1||k==NZ-1){F[c]=0;continue}
+   if(i==0){phi[c]=1;continue}if(i==NX-1)continue;phi[c]=.5-x/30;list.push(c)}
+  let vel=null,leak=false;
+  if(!l){phi.fill(0);const q=[];for(let c=0;c<NT;c+=1)if(F[c]&&c%NX==0){phi[c]=1;q.push(c)}
+   while(q.length){const c=q.pop(),i=c%NX;if(i==NX-1){leak=true;continue}for(const d of D){const n=c+d;if((d==-1&&!i)||n<0||n>=NT||!F[n]||phi[n])continue;phi[n]=1;q.push(n)}}}
+  else{// vecinos en arreglos planos: la celda NT vale siempre 0 y representa "sin vecino"
+   const nc=list.length,nb=new Int32Array(nc*6).fill(NT),inv=new Float32Array(nc),ph=new Float32Array(NT+1);ph.set(phi);
+   for(let q=0;q<nc;q++){let m=0;for(const d of D){const e=list[q]+d;if(e>=0&&e<NT&&F[e])nb[q*6+m++]=e}inv[q]=m?1/m:0}
+   for(let it=0;it<200;it++)for(let q=0,b=0;q<nc;q++,b+=6){if(!inv[q])continue;const c=list[q];ph[c]+=1.88*((ph[nb[b]]+ph[nb[b+1]]+ph[nb[b+2]]+ph[nb[b+3]]+ph[nb[b+4]]+ph[nb[b+5]])*inv[q]-ph[c])}
+   phi.set(ph.subarray(0,NT));
+   vel=new Float32Array(NT*3);let sum=0,n=0;
+   for(let c=0;c<NT;c++){if(!F[c])continue;const i=c%NX,g=(d)=>{const m=c+d;return m>=0&&m<NT&&F[m]&&!(d==1&&i==NX-1)&&!(d==-1&&!i)?phi[c]-phi[m]:0};
+    const e=i==0||i==NX-1?1:.5;vel[c*3]=(g(1)-g(-1))*e;vel[c*3+1]=(g(NX)-g(-NX))*.5;vel[c*3+2]=-(g(NX*NY)-g(-NX*NY))*.5;if(i==3){sum+=vel[c*3];n++}}
+   const s=n/sum;for(let c=0;c<NT*3;c++)vel[c]*=s}
+  // se extiende el valor a las celdas sólidas vecinas para poder interpolar
+  const ex=phi.slice(),ok=F.slice();for(let t=0;t<2;t++){const o2=ok.slice(),e2=ex.slice();for(let j=1;j<NY-1;j++)for(let i=1;i<NX-1;i++){const c=cell(i,j,0);if(ok[c])continue;let s=0,n=0;for(const d of[1,-1,NX,-NX])if(ok[c+d]){s+=ex[c+d];n++}if(n){e2[c]=s/n;o2[c]=1}}ex.set(e2);ok.set(o2)}
+  return{F,phi:ex.slice(0,NX*NY),vel,leak,full:phi}});
+ if(fields[0].leak)console.error('La cavidad cerrada tiene fuga: revisar geometría');
+ const at=l=>{let i=0;while(i<LIFTS.length-2&&l>LIFTS[i+1])i++;return[i,clamp((l-LIFTS[i])/(LIFTS[i+1]-LIFTS[i]),0,1)]};
+
+ // lámina de agua en el plano de corte
+ await step(.9,'Llenando de agua…');
+ const MW=256,MH=200,mx0=-14.78,mx1=14.78,my0=-8.1,my1=15.2,md=new Uint8Array(MW*MH*4);
+ for(let j=0;j<MH;j++)for(let i=0;i<MW;i++){const x=mix(mx0,mx1,(i+.5)/MW),y=mix(my0,my1,(j+.5)/MH);md[(j*MW+i)*4]=clamp(128+fluidD(x,y,0)*80,0,255);md[(j*MW+i)*4+3]=255}
+ const tex=(d,w,h)=>{const t=new THREE.DataTexture(d,w,h);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t};
+ const pd=new Uint8Array(NX*NY*4).fill(255),tMask=tex(md,MW,MH),tPhi=tex(pd,NX,NY);
+ const setPhi=l=>{const[i,t]=at(l),a=fields[i].phi,b=fields[i+1].phi,f=i?t:t**.35;for(let c=0;c<NX*NY;c++)pd[c*4]=255*mix(a[c],b[c],f);tPhi.needsUpdate=true};
+ const wm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:2,uniforms:{m:{value:tMask},p:{value:tPhi},lift:{value:3},amt:{value:0},shut:{value:0},time:{value:0},A:{value:new THREE.Vector4(mx0,my0,mx1-mx0,my1-my0)},G:{value:new THREE.Vector4(GX,GY,NX*H,NY*H)}},
+  vertexShader:'varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec2 q;uniform sampler2D m,p;uniform float lift,amt,shut,time;uniform vec4 A,G;
+  float disc(float r,float y){y-=lift;return min(max(max(r-5.5,.95-y),max(y-3.6,(r-4.7-(y-1.1))*.707)),max(max(r-2.6,y-5.4),2.-y));}
+  void main(){float d=(texture2D(m,(q-A.xy)/A.zw).r*255.-128.)/80.;float r=abs(q.x);d=max(d,-disc(r,q.y));d=max(d,-max(r-1.4,2.4+lift-q.y));
+  float a=1.-smoothstep(-.06,.05,d);if(a*amt<.004)discard;
+  float h=texture2D(p,(q-G.xy)/G.zw).r;
+  float w=sin(q.x*.9+sin(q.y*.8+time*.7)*1.3-time*.9)*sin(q.y*1.1+sin(q.x*.6-time*.5)*1.2);
+  vec3 c=mix(vec3(.10,.62,.80),vec3(.01,.20,.72),smoothstep(.05,.95,h));c+=.035*w;c+=vec3(.16,.26,.28)*smoothstep(-.34,-.02,d);
+  float o=mix(.62,.78,h);o*=mix(1.,smoothstep(.3,.7,h)*.92+.08,shut);
+  gl_FragColor=vec4(c,a*o*amt);
+  #include <colorspace_fragment>
+  }`});
+ {const g=new THREE.PlaneGeometry(mx1-mx0,my1-my0);g.translate((mx0+mx1)/2,(my0+my1)/2,-.02);const o=new THREE.Mesh(g,wm);o.renderOrder=2;scene.add(o)}
+
+ // partículas alargadas según su velocidad
+ const NP=innerWidth<700?520:760,pos=new Float32Array(NP*3),ve=new Float32Array(NP*3),al=new Float32Array(NP),stuck=new Float32Array(NP),px=-18.5,OUT=18.5;
+ const qg=new THREE.InstancedBufferGeometry();qg.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));qg.setIndex([0,1,2,0,2,3]);
+ const aP=new THREE.InstancedBufferAttribute(pos,3),aV=new THREE.InstancedBufferAttribute(ve,3),aA=new THREE.InstancedBufferAttribute(al,1);qg.setAttribute('ip',aP);qg.setAttribute('iv',aV);qg.setAttribute('ia',aA);qg.instanceCount=NP;
+ const pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{amt:{value:0}},
+  vertexShader:`attribute vec3 ip,iv;attribute float ia;varying vec2 u;varying float a,k;uniform float amt;
+  void main(){vec4 c=modelViewMatrix*vec4(ip,1.);vec3 v=(modelViewMatrix*vec4(iv,0.)).xyz;float s=length(v.xy);vec2 d=s>.05?v.xy/s:vec2(1.,0.);float w=.15,l=w+min(s*.075,1.7);k=l/w;u=vec2(position.x*k,position.y);c.xy+=d*position.x*l+vec2(-d.y,d.x)*position.y*w;a=ia*amt;gl_Position=projectionMatrix*c;}`,
+  fragmentShader:`varying vec2 u;varying float a,k;void main(){float x=max(abs(u.x)-(k-1.),0.);float r=length(vec2(x,u.y));float f=(1.-smoothstep(.45,1.,r))*mix(.25,1.,clamp((u.x/k+1.)*.5,0.,1.));if(f*a<.01)discard;gl_FragColor=vec4(.90,.98,1.,f*a);
+  #include <colorspace_fragment>
+  }`});
+ {const o=new THREE.Mesh(qg,pm);o.frustumCulled=false;o.renderOrder=3;scene.add(o)}
+ const spawn=(n,x)=>{const r=4.7*sqrt(Math.random()),t=Math.random()*PI;pos[n*3]=x;pos[n*3+1]=r*cos(t);pos[n*3+2]=-r*sin(t)-.02;stuck[n]=0};
+ const inside=(F,x,y,z)=>{const i=floor((x-GX)/H),j=floor((y-GY)/H),k=floor(-z/H);return i<0||i>=NX?hypot(y,z)<5.1:j>=0&&j<NY&&k>=0&&k<NZ&&F[cell(i,j,k)]>0};
+ const V3=[0,0,0];
+ const sample=(v,x,y,z)=>{V3[0]=V3[1]=V3[2]=0;const u=(x-GX)/H-.5,w=(y-GY)/H-.5,s=-z/H-.5;if(u<0||u>=NX-1){V3[0]=1;return}
+  const i=floor(u),j=clamp(floor(w),0,NY-2),k0=floor(s),f=u-i,g=w-j,h=s-k0;
+  for(let c=0;c<2;c++)for(let b=0;b<2;b++)for(let a=0;a<2;a++){const k=clamp(k0+c,0,NZ-1),m=cell(i+a,j+b,k)*3,q=(a?f:1-f)*(b?g:1-g)*(c?h:1-h);V3[0]+=v[m]*q;V3[1]+=v[m+1]*q;V3[2]+=v[m+2]*q}};
+ let lift=LMAX,target=LMAX,mode='parts',sel=null,water=0,playing=!still;
+ const flowOf=l=>l<.02?0:1-(1-l/LMAX)**1.9;
+ const advect=dt=>{const[i,t]=at(max(lift,.9)),f1=fields[max(i,1)],f2=fields[i+1],Q=flowOf(lift)*8.5,F=(t>.5?f2:f1).F,shutF=fields[0].full;
+  for(let n=0;n<NP;n++){const a=n*3;let x=pos[a],y=pos[a+1],z=pos[a+2];
+   sample(f1.vel,x,y,z);const p=V3[0],q=V3[1],r=V3[2];sample(f2.vel,x,y,z);
+   const m=i?t:0,vx=mix(p,V3[0],m)*Q,vy=mix(q,V3[1],m)*Q,vz=mix(r,V3[2],m)*Q;
+   ve[a]=vx;ve[a+1]=vy;ve[a+2]=vz;
+   const X=x+vx*dt,Y=y+vy*dt,Z=min(z+vz*dt,-.02);
+   if(inside(F,X,Y,Z)){x=X;y=Y;z=Z}else if(inside(F,X,Y,z)){x=X;y=Y}else if(inside(F,X,y,Z)){x=X;z=Z}else if(inside(F,x,Y,Z)){y=Y;z=Z}else stuck[n]+=dt*2;
+   const rr=hypot(x,z);if(rr<5.5&&y>1&&y<4+lift){const top=(rr<4.7?.95:.95+rr-4.7)+lift-.12;if(y>top&&y<top+1.6)y=max(top,.9)}
+   pos[a]=x;pos[a+1]=y;pos[a+2]=z;
+   if(Q>.5&&hypot(vx,vy,vz)<Q*.13)stuck[n]+=dt;
+   let on=x<-15?(x+18.5)/3.5:x>15?(OUT-x)/3.5:1;
+   if(lift<.05){const ci=floor((x-GX)/H),cj=floor((y-GY)/H),ck=floor(-z/H);on*=ci<0?1:ci>=NX?0:(shutF[cell(ci,clamp(cj,0,NY-1),clamp(ck,0,NZ-1))]>.5?.6:0)}
+   if(stuck[n]>1.2)on=0;
+   al[n]+=(clamp(on,0,1)*.92-al[n])*min(1,dt*5);
+   if(x>OUT||(stuck[n]>1.2&&al[n]<.03&&Q>0)){spawn(n,x>OUT?px-Math.random():px+Math.random()*3);al[n]=0}}
+  aP.needsUpdate=aV.needsUpdate=aA.needsUpdate=true};
+ for(let n=0;n<NP;n++)spawn(n,-18.5-Math.random()*48);
+ for(let s=0;s<330;s++)advect(1/40);
+ setPhi(lift);
+
+ // ───────── Cámara y gestos ─────────
+ const HOME={az:.42,el:.36};let az=HOME.az,el=HOME.el,taz=az,tel=el,zoom=1,tz=1,near=0,tnear=0,W=1,Hh=1;
+ const look=new THREE.Vector3(),v=new THREE.Vector3();
+ const place=()=>{const a=W/Hh,tan=Math.tan(cam.fov*PI/360),full=max(57/2/tan,(a<1?33:42)/2/tan/a),d=mix(full,max(19/2/tan,23/2/tan/a),near)/zoom;
+  look.set(0,mix(13.6,2.6,near),0);cam.position.set(sin(az)*cos(el)*d,look.y+sin(el)*d,cos(az)*cos(el)*d);cam.lookAt(look);cam.updateMatrixWorld()};
+ const size=()=>{W=stage.clientWidth;Hh=stage.clientHeight;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix();dirty=true};
+ let dirty=true;const pts=new Map();let moved=0,pinch=0,hold=null;
+ stage.prepend(R.domElement);
+ stage.addEventListener('pointerdown',e=>{if(e.target.closest('.tools'))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==1){moved=0;hold=e.target.closest('.tag')}pinch=0});
+ addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];
+  if(pts.size==1){moved+=abs(dx)+abs(dy);if(moved>5){taz-=dx*.0085;tel=clamp(tel+dy*.006,-.3,1.25);$('hint').style.opacity=0}}
+  p[0]=e.clientX;p[1]=e.clientY;
+  if(pts.size==2){moved=99;const[a,b]=[...pts.values()],d=hypot(a[0]-b[0],a[1]-b[1]);if(pinch)tz=clamp(tz*d/pinch,.8,3);pinch=d}});
+ const ray=new THREE.Raycaster();
+ const up=e=>{if(!pts.delete(e.pointerId))return;pinch=0;if(e.type=='pointerup'&&moved<=5&&!hold&&!pts.size){const b=stage.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/W*2-1,1-(e.clientY-b.top)/Hh*2),cam);const h=ray.intersectObjects(picks,false)[0];let id=h?.object.userData.part;if(id=='body'&&abs(h.point.x)>12.1)id='flange';if(id&&PARTS.some(p=>p.id==id))pick(id);else if(!h)pick(null)}};
+ addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ stage.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();tz=clamp(tz*exp(-e.deltaY*.01),.8,3)},{passive:false});
+ stage.addEventListener('keydown',e=>{if(e.target!=stage)return;const k={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(k){taz+=k[0];tel=clamp(tel+k[1],-.3,1.25);e.preventDefault()}else if(e.key=='+')tz=min(3,tz*1.2);else if(e.key=='-')tz=max(.8,tz/1.2)});
+
+ // ───────── Interfaz ─────────
+ const icon=(i,p)=>$(i).innerHTML=`<svg viewBox="0 0 24 24">${p}</svg>`;
+ const ui=()=>{
+  const s=target/LMAX,wet=mode=='water';
+  $('m-parts').setAttribute('aria-pressed',!wet);$('m-open').setAttribute('aria-pressed',wet&&s>.999);$('m-shut').setAttribute('aria-pressed',wet&&s<.001);
+  $('turns').value=s*6;$('turns').style.setProperty('--p',s*100+'%');
+  const n=(s*6).toFixed(1).replace('.0','').replace('.',',');$('out').textContent=s<.001?'Cerrada':`Abierta ${n} ${n=='1'?'vuelta':'vueltas'}`;
+  const p=PARTS.find(p=>p.id==sel);
+  const T=p?[p.n,p.t]:!wet?['Está cortada a la mitad','Cada color es una pieza distinta. Toca un nombre o una pieza para saber qué hace.']
+   :s<.001?['Cerrada: el agua se detiene','El obturador quedó apretado contra el asiento y tapa el hueco. El agua empuja desde abajo, pero no tiene por dónde cruzar.']
+   :s>.999?['Abierta: el agua cruza','El obturador está arriba. El agua baja, sube por el asiento, rodea el obturador y sale por el otro lado.']
+   :['A medias: pasa menos agua','La rendija entre el obturador y el asiento es más chica. Así se regula el caudal, girando el volante poco a poco.'];
+  const html=`<b>${T[0]}</b>${T[1]}`;if($('say').innerHTML!=html)$('say').innerHTML=html;
+  for(const q of PARTS)$('t-'+q.id).setAttribute('aria-pressed',q.id==sel);
+  $('pause').hidden=!wet;$('pause').setAttribute('aria-label',playing?'Pausar el agua':'Mover el agua');icon('pause',playing?'<path d="M8 5v14M16 5v14"/>':'<path d="M7 4l12 8-12 8z"/>');
+  $('zoom').setAttribute('aria-pressed',!!tnear);$('zoom').setAttribute('aria-label',tnear?'Ver la válvula completa':'Acercar al asiento');icon('zoom',`<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6${tnear?'':'M10.5 7.5v6'}"/>`);
+  dirty=true};
+ const pick=id=>{sel=sel==id?null:id;ui()};
+ const front=()=>{taz=round((taz-HOME.az)/(2*PI))*2*PI+HOME.az;tel=HOME.el};
+ $('tags').addEventListener('click',e=>{const b=e.target.closest('.tag');if(b&&moved<=5)pick(b.dataset.p)});
+ $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode='parts';sel=b.dataset.p;tnear=0;tz=1;front();ui();stage.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})});
+ $('m-parts').onclick=()=>{mode='parts';sel=null;target=LMAX;ui()};
+ $('m-open').onclick=()=>{mode='water';sel=null;target=LMAX;front();ui()};
+ $('m-shut').onclick=()=>{mode='water';sel=null;target=0;front();ui()};
+ $('turns').oninput=e=>{mode='water';sel=null;target=e.target.value/6*LMAX;ui()};
+ $('pause').onclick=()=>{playing=!playing;ui()};
+ $('zoom').onclick=()=>{tnear=tnear?0:1;tz=1;ui()};
+ $('home').onclick=()=>{front();tz=1;tnear=0;sel=null;ui()};
+
+ // etiquetas: dos columnas a los lados, con línea hasta la pieza
+ const proj=(x,y,z)=>{v.set(x,y,z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*Hh]};
+ const widths={};const labels=()=>{
+  const facing=cos(az)*cos(el)>.12,wet=mode=='water',show=p=>near>.5?['disc','seat','body'].includes(p.id)||p.id==sel:wet?['disc','seat'].includes(p.id)||p.id==sel:true;
+  const half=min(W/2-8,Hh*.36),top=proj(0,30.6+lift,0)[1]+24;
+  for(const s of['L','R','top']){let y=s=='top'?8:near>.5?12:top;
+   for(const p of PARTS){if(p.s!=s)continue;const el=$('t-'+p.id),g=$('g-'+p.id),vis=show(p)&&(facing||['wheel','stem','flange','body','bonnet'].includes(p.id));
+    el.classList.toggle('off',!vis);g.style.display=vis?'':'none';if(!vis)continue;
+    const w=widths[p.id]??=el.offsetWidth,A=proj(...p.at(lift));
+    const ty=s=='top'?8:clamp(A[1]-15-34,y,Hh-90);
+    const step=s=='top'?0:min(ty,y+(Hh<520?4:26));const yy=s=='top'?8:max(y,step);y=yy+(Hh<520?36:40);
+    const x=s=='R'?W/2+half-w:W/2-half;
+    el.style.transform=`translate(${round(x)}px,${round(yy)}px)`;
+    const l=g.firstChild,c=g.lastChild,ex=s=='R'?x+8:x+w-8;l.setAttribute('x1',ex);l.setAttribute('y1',yy+15);l.setAttribute('x2',A[0]);l.setAttribute('y2',A[1]);c.setAttribute('cx',A[0]);c.setAttribute('cy',A[1])}}
+  const shut=lift<.05;for(const[i,s,t]of[['fin',-1,shut?'Agua detenida':'Entra →'],['fout',1,shut?'No pasa':'Sale →']]){const e=$(i);if(e.textContent!=t){e.textContent=t}e.classList.toggle('dry',shut&&s>0);
+   e.style.opacity=water>.5&&near<.5&&facing?1:0;const p=proj(s*12.6,-13.6,0),w=e.offsetWidth;e.style.transform=`translate(${round(clamp(p[0]-w/2,8,W-w-8))}px,${round(min(p[1]-8,Hh-90))}px)`}};
+
+ // ───────── Ciclo ─────────
+ let last=0,seen=true,phiL=-1;
+ const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(stage);
+ const ro=new ResizeObserver(size);ro.observe(stage);size();
+ document.fonts?.ready.then(()=>{for(const k in widths)delete widths[k];dirty=true});
+ const frame=t=>{requestAnimationFrame(frame);if(!seen)return;const dt=min((t-last)/1000,.05)||.016;last=t;const e=still?1:1-exp(-dt*9);
+  const move=target-lift;if(abs(move)>.0005){const sp=still?9:1.25*dt+abs(move)*dt*1.2;lift+=clamp(move,-sp,sp);dirty=true}else lift=target;
+  const ch=[az,el,zoom,near,water];az+=(taz-az)*e;el+=(tel-el)*e;zoom+=(tz-zoom)*e;near+=(tnear-near)*(still?1:1-exp(-dt*5));water=clamp(water+(mode=='water'?dt:-dt)*(still?99:2),0,1);
+  if([az,el,zoom,near,water].some((q,i)=>abs(q-ch[i])>1e-5))dirty=true;
+  for(const m of mats){const u=m.userData,p=u.part=='flange'?'body':u.part,k=!sel||p==sel||(sel=='flange'&&p=='body')?1:.26;if(abs(u.k-k)>.004){u.k+=(k-u.k)*e;m.color.copy(u.base).multiplyScalar(u.k);m.envMapIntensity=(u.env??=m.envMapIntensity)*mix(.3,1,u.k);if(m.emissiveIntensity&&m.emissive.r+m.emissive.g>0)m.emissiveIntensity=.12*u.k;dirty=true}}
+  const run=water>0&&playing;if(run)advect(dt);
+  if(!dirty&&!run)return;
+  if(phiL!=lift){lifter.position.y=lift;spin.rotation.y=lift/PITCH*2*PI;setPhi(lift);wm.uniforms.lift.value=lift;R.shadowMap.needsUpdate=true;phiL=lift}
+  wm.uniforms.amt.value=pm.uniforms.amt.value=water*(sel?.35:1);wm.uniforms.shut.value=1-clamp(lift/.12,0,1);if(run)wm.uniforms.time.value+=dt;
+  place();labels();R.render(scene,cam);dirty=false};
+ $('load').remove();ui();requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>

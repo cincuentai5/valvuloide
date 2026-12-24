@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cédulas de tubería en 3D | Valvuloide</title>
+<meta name="description" content="Explicación 3D interactiva de las cédulas de tubería de acero desde 1/2 hasta 12 pulgadas, con el tubo cortado a la mitad para ver el espesor de pared.">
+<link rel="canonical" href="https://valvuloide.online/tuberia-cedulas/"><meta name="theme-color" content="#01040a"><link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Cédulas de tubería en 3D"><meta property="og:description" content="Explicación 3D interactiva de las cédulas de tubería de acero desde 1/2 hasta 12 pulgadas, con el tubo cortado a la mitad para ver el espesor de pared."><meta property="og:url" content="https://valvuloide.online/tuberia-cedulas/"><meta property="og:image" content="https://valvuloide.online/assets/portada.jpg">
+<script>if(/[?&]visor/.test(location.search))document.documentElement.classList.add('visor');if(/[?&]mini/.test(location.search))document.documentElement.classList.add('mini','visor')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f3a40;--deep:#0a2a2f;--lift:#17505a;--ink:#f4f1e6;--soft:#b9d0cf;--line:#2f6a72;--hot:#ffd23f;--water:#52c3ff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(29px,4.4vw,50px)}
+h2{font-size:clamp(30px,4vw,44px)}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.app{position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:radial-gradient(90% 60% at 50% 34%,#2a7480 0,#17505a 45%,var(--bg) 100%)}
+header{padding:14px 122px 0 16px}
+#stage{position:relative;height:clamp(350px,47svh,620px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 34px);mask-image:linear-gradient(transparent,#000 34px)}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lines g line{stroke:var(--ink);stroke-width:1.25;opacity:.85}
+#lines circle{fill:var(--ink);stroke:var(--deep);stroke-width:1.5}
+.tag{position:absolute;left:0;top:0;height:30px;padding:0 10px 0 7px;border:0;border-radius:15px;background:var(--deep);font-size:14px;font-weight:500;line-height:30px;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:opacity .25s,background .2s,color .2s}
+.tag::after{content:"";position:absolute;inset:-6px 0}
+.tag i,.parts i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tag[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.tag.off{transition:none;opacity:0;pointer-events:none}
+.flow{position:absolute;left:0;top:0;padding:3px 10px;border-radius:6px;background:var(--water);color:#06222e;font-weight:600;font-size:15px;line-height:22px;white-space:nowrap;pointer-events:none;transition:opacity .25s}
+.flow.dry{background:var(--soft)}
+.tools{position:absolute;right:12px;top:14px;z-index:2;display:flex;gap:8px}
+.tools button{width:44px;height:44px;border:0;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+[hidden]{display:none!important}
+.tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;padding:24px}
+#load progress{width:200px;accent-color:var(--hot);margin:auto}
+.panel{background:var(--deep);padding:12px 16px 22px;display:grid;gap:12px;align-content:start}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);padding:4px;border-radius:12px}
+.modes button{height:46px;border:0;border-radius:9px;background:none;font-weight:600}
+.modes button[aria-pressed=true]{background:var(--hot);color:#1d2a10}
+.turn label{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.turn output{color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;display:block;touch-action:pan-y;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--water) var(--p,100%),var(--line) var(--p,100%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--water) var(--p,100%),var(--line) var(--p,100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#e2412f;border:4px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#e2412f;border:4px solid var(--ink)}
+#say{min-height:6em}
+.tag.sm{height:24px;line-height:24px;font-size:13px}.tag.sm::after{inset:-1px 0}
+@media(max-width:899px){.panel{gap:7px}}
+.pickrow{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;font-weight:500}
+.chips{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding:3px 16px 3px 3px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-width:44px;height:44px;padding:0 12px;border:0;border-radius:22px;background:var(--bg);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--deep);font-weight:600}
+.read{margin:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px 10px;border-block:1px solid var(--line);padding:9px 0}
+.read dt{font-size:14px;color:var(--soft)}.read dd{margin:0;font:600 18px/1.25 "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap}
+.tag b{font-weight:600;font-variant-numeric:tabular-nums}
+#lines .dim{stroke-width:2;opacity:1;marker-start:url(#ar);marker-end:url(#ar)}
+.thead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-bottom:22px}.thead h2{margin:0}.thead .modes{grid-template-columns:repeat(2,110px)}
+.scroll{overflow-x:auto;margin-inline:-16px;padding-inline:16px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px;min-width:100%}
+th,td{padding:0 4px;height:44px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{color:var(--hot);font-weight:600}
+tr>:first-child{position:sticky;left:-16px;background:var(--deep);text-align:left;padding:0 12px 0 16px;z-index:1;font-weight:600}
+td button{width:100%;min-width:56px;height:36px;border:0;border-radius:8px;background:none;padding:0 6px}
+td button:hover{background:var(--bg)}td button[aria-pressed=true]{background:var(--hot);color:#1d2a10;font-weight:600}
+.no{color:var(--line)}
+.hint{margin:14px 0 44px;color:var(--soft);font-size:15px}
+.facts dt{font-size:clamp(32px,4vw,42px)!important}
+@media(max-width:350px){h1{font-size:25px}.read{grid-template-columns:repeat(2,1fr)}}
+#say b{display:block;font:600 24px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:5px}
+.band{padding:clamp(40px,6vw,76px) max(16px,calc(50vw - 600px))}
+.band h2{margin-bottom:clamp(20px,3vw,34px)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));column-gap:44px;list-style:none;margin:0;padding:0}
+.parts button{width:100%;height:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start}
+.parts i{width:18px;height:18px;margin-top:4px}
+.parts b{display:block;font-weight:600;font-size:19px}
+.parts span{color:var(--soft)}
+.parts button:hover b{color:var(--hot)}
+.route{background:var(--water);color:#06222e}
+.route ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:24px 32px}
+.route li{border-top:3px solid #06222e;padding-top:12px}
+.route b,.specs b{display:block;font:600 23px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:4px}
+.specs{background:var(--deep)}
+.specs dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 44px}
+.specs dt{font:600 clamp(42px,6vw,62px)/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--hot);margin-bottom:8px}
+.specs dd{margin:0;max-width:46ch}
+.note{margin-top:36px;color:var(--soft);font-size:15px;max-width:75ch}
+@media(min-width:900px){
+.app{grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto 1fr}
+header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
+#stage{grid-column:1;grid-row:1/3;height:clamp(560px,100svh,900px)}
+.tools{top:auto;right:auto;left:calc(100% - 360px);bottom:16px}.tools button{background:var(--bg)}
+.panel{grid-column:2;grid-row:2;padding:0 30px 30px;gap:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/equipo.css?v=my128y7t">
+</head>
+<body>
+<nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 26v28l26-14 26 14V26L32 40z" fill="#218eff"/><path d="M32 40V14M17 12h30" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg>Valvuloide</a><a href="../#equipos">Todos los equipos</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="context-stroke"/></marker></defs></svg>
+<main>
+<section class="app">
+<header><h1>Cédulas de tubería, de ½&Prime; a 12&Prime;</h1></header>
+<div id="stage" tabindex="0" role="group" aria-label="Modelo 3D de la tubería cortada a la mitad. Arrastra o usa las flechas para girarlo.">
+<div id="load"><span id="loadtxt">Cortando la tubería…</span><progress id="bar" max="1" value="0.05"></progress></div>
+<svg id="lines" aria-hidden="true"></svg>
+<div id="tags"></div>
+</div>
+<div class="tools">
+<button id="zoom" aria-pressed="false"></button>
+<button id="home" aria-label="Volver a la vista inicial"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
+</div>
+<div class="panel">
+<div class="modes" role="group" aria-label="Qué quieres ver">
+<button id="m-one">Un tubo</button><button id="m-sch">Cédulas</button><button id="m-size">Medidas</button>
+</div>
+<div class="pickrow" id="r-size"><span>Medida</span><div class="chips" id="sizes" role="group" aria-label="Medida nominal"></div></div>
+<div class="pickrow"><span>Cédula</span><div class="chips" id="scheds" role="group" aria-label="Cédula"></div></div>
+<dl class="read" id="read"></dl>
+<div id="say" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="band"><h2>Las partes de un tubo</h2><ul class="parts" id="list"></ul></section>
+
+<section class="band route"><h2>Qué es la cédula</h2>
+<ol>
+<li><b>Es el grueso de la pared</b>A mayor número de cédula, más gruesa la pared, para la misma medida de tubería.</li>
+<li><b>Crece hacia adentro</b>El exterior no cambia. Así todas las cédulas de una medida usan las mismas bridas, conexiones y soportes.</li>
+<li><b>Más cédula, menos hueco</b>La pared gruesa aguanta más presión, pero pesa y cuesta más, y deja menos paso.</li>
+<li><b>No es un espesor fijo</b>Cédula 40 son 2.77 mm en ½&Prime; y 10.31 mm en 12&Prime;. Siempre hay que decir medida y cédula.</li>
+</ol></section>
+
+<section class="band specs"><div class="thead"><h2>Tabla de espesores</h2><div class="modes" role="group" aria-label="Unidades"><button id="u-mm">mm</button><button id="u-in">pulgadas</button></div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabla de espesores, se desliza de lado"><table id="tab"></table></div>
+<p class="hint">Desliza la tabla de lado para ver todas las cédulas. Toca un espesor para verlo en 3D.</p>
+<dl class="facts">
+<div><dt>4&Prime; no mide 4&Prime;</dt><dd>La medida es un nombre. Un tubo de 4&Prime; mide 114.3 mm (4½&Prime;) por fuera, y por dentro depende de la cédula.</dd></div>
+<div><dt>STD, XS, XXS</dt><dd>Son nombres anteriores a los números: estándar, extrafuerte y doble extrafuerte. STD equivale a cédula 40 hasta 10&Prime;, y XS a cédula 80 hasta 8&Prime;. En medidas mayores ya no coinciden.</dd></div>
+<div><dt>Cómo se pide</dt><dd>Medida, cédula y material. Por ejemplo: tubo de 4&Prime;, cédula 40, acero al carbono A106 grado B.</dd></div>
+</dl>
+<p class="note">Espesores nominales de tubo de acero según ASME B36.10M, consultados en tablas publicadas y no en la norma original. El tubo real puede venir hasta 12.5 % más delgado en las especificaciones comunes. No se incluyen cédula 5 ni las de acero inoxidable (5S, 10S, 40S, 80S). El interior y el peso están calculados a partir del exterior y el espesor. La presión que aguanta depende también del material y la temperatura, así que no se elige solo por la cédula.</p>
+</section>
+</main>
+<nav class="vv-mas" aria-label="Más equipos"><a class="sig" href="../valvula-compuerta/">Siguiente: Válvula de compuerta</a><a href="../#equipos">Todos los equipos</a></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script>
+{
+// ───────── Datos: [medida, exterior en pulgadas, exterior en mm, espesores en pulgadas por cédula] ─────────
+const K=['10','20','30','40','STD','60','80','XS','100','120','140','160','XXS'];
+const row=(n,o,m,t)=>({n,o,m,t:Object.fromEntries(t.split(' ').flatMap(p=>{const[k,v]=p.split(':');return k.split('/').map(q=>[q,+v])}))});
+const DATA=[
+ row('½',.84,21.3,'10:.083 30:.095 40/STD:.109 80/XS:.147 160:.188 XXS:.294'),
+ row('¾',1.05,26.7,'10:.083 30:.095 40/STD:.113 80/XS:.154 160:.219 XXS:.308'),
+ row('1',1.315,33.4,'10:.109 30:.114 40/STD:.133 80/XS:.179 160:.25 XXS:.358'),
+ row('1¼',1.66,42.2,'10:.109 30:.117 40/STD:.14 80/XS:.191 160:.25 XXS:.382'),
+ row('1½',1.9,48.3,'10:.109 30:.125 40/STD:.145 80/XS:.2 160:.281 XXS:.4'),
+ row('2',2.375,60.3,'10:.109 30:.125 40/STD:.154 80/XS:.218 160:.344 XXS:.436'),
+ row('2½',2.875,73,'10:.12 30:.188 40/STD:.203 80/XS:.276 160:.375 XXS:.552'),
+ row('3',3.5,88.9,'10:.12 30:.188 40/STD:.216 80/XS:.3 160:.438 XXS:.6'),
+ row('3½',4,101.6,'10:.12 30:.188 40/STD:.226 80/XS:.318 XXS:.636'),
+ row('4',4.5,114.3,'10:.12 30:.188 40/STD:.237 80/XS:.337 120:.438 160:.531 XXS:.674'),
+ row('5',5.563,141.3,'10:.134 40/STD:.258 80/XS:.375 120:.5 160:.625 XXS:.75'),
+ row('6',6.625,168.3,'10:.134 40/STD:.28 80/XS:.432 120:.562 160:.719 XXS:.864'),
+ row('8',8.625,219.1,'10:.148 20:.25 30:.277 40/STD:.322 60:.406 80/XS:.5 100:.594 120:.719 140:.812 160:.906 XXS:.875'),
+ row('10',10.75,273,'10:.165 20:.25 30:.307 40/STD:.365 60:.5 XS:.5 80:.594 100:.719 120:.844 140/XXS:1 160:1.125'),
+ row('12',12.75,323.8,'10:.18 20:.25 30:.33 STD:.375 40:.406 XS:.5 60:.562 80:.688 100:.844 120/XXS:1 140:1.125 160:1.312')];
+// cédulas de una medida, de delgada a gruesa, juntando las que tienen el mismo espesor
+const groups=d=>{const g=[];for(const k of K)if(d.t[k]){const e=g.find(q=>q.t==d.t[k]);e?e.k.push(k):g.push({k:[k],t:d.t[k]})}return g.sort((a,b)=>a.t-b.t)};
+const PARTS=[
+ {id:'out',n:'Exterior',c:'#f08a2c',t:'La superficie de afuera. Su diámetro es el mismo en todas las cédulas de una medida.'},
+ {id:'wall',n:'Pared',c:'#ffd23f',t:'El metal que ves en el corte. Su espesor es lo que indica la cédula.'},
+ {id:'in',n:'Interior',c:'#52c3ff',t:'El hueco por donde pasa el fluido. Se hace más chico cuando la pared engorda.'},
+ {id:'bevel',n:'Bisel',c:'#a48cf5',t:'El corte inclinado de la punta, de unos 37.5°. Deja lugar para la soldadura entre dos tubos.'},
+ {id:'land',n:'Talón',c:'#58c06b',t:'El filo recto que queda al final del bisel, de unos 1.6 mm. Evita que la punta se queme al soldar.'}];
+const $=i=>document.getElementById(i),{min,max,abs,PI,sin,cos,round,exp,tan}=Math;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('list').innerHTML=PARTS.map(p=>`<li><button data-p="${p.id}"><i style="--c:${p.c}"></i><div><b>${p.n}</b><span>${p.t}</span></div></button></li>`).join('');
+
+// ───────── Estado y textos (funcionan aunque no haya 3D) ─────────
+let mode='one',si=9,sc='40',unit='mm',part=null,redraw=()=>{},front=()=>{},near=false;
+const D=()=>DATA[si],T=()=>D().t[sc];
+const fx=(v,d)=>(round(v*10**d+1e-6)/10**d).toFixed(d); // redondeo como en la norma: 9.525 → 9.53
+const F=(inch,mm=inch*25.4,d=2)=>unit=='mm'?fx(mm,d)+' mm':inch.toFixed(3)+' in';
+const od=d=>F(d.o,d.m,1),wall=t=>F(t),bore=(d,t)=>F(d.o-2*t,d.m-2*t*25.4,1);
+const kg=(d,t)=>.0246615*(d.m-t*25.4)*t*25.4;
+const has=()=>DATA.map((d,i)=>i).filter(i=>DATA[i].t[sc]);
+const nm=k=>/^\d/.test(k)?'cédula '+k:k;
+const chip=(id,l,on)=>`<button data-v="${id}" aria-pressed="${on}">${l}</button>`;
+const text=()=>{const d=D(),t=T();
+ if(part){const p=PARTS.find(p=>p.id==part);return[p.n,p.t]}
+ if(mode=='one')return[`Tubo de ${d.n}″, ${nm(sc)}`,`La pared mide ${wall(t)}. Toca otra cédula: el exterior se queda igual y el hueco cambia.`];
+ if(mode=='sch'){const g=groups(d),a=g[0].t,b=g[g.length-1].t;return[`Las cédulas de ${d.n}″, juntas`,`Todas miden ${od(d)} por fuera. El hueco baja de ${bore(d,a)} a ${bore(d,b)}.`]}
+ const h=has(),a=DATA[h[0]],b=DATA[h[h.length-1]],m=DATA.length-h.length;return[`${sc[0]>'9'?sc:'Cédula '+sc} en cada medida`,`Misma cédula, distinto espesor: ${wall(a.t[sc])} en ${a.n}″ y ${wall(b.t[sc])} en ${b.n}″.${m?` Hay ${m} ${m==1?'medida que no la usa':'medidas que no la usan'}.`:' Están a escala.'}`]};
+const center=el=>{const b=el.querySelector('[aria-pressed=true]');if(b)el.scrollLeft=b.offsetLeft-el.clientWidth/2+b.offsetWidth/2};
+const ui=()=>{
+ const d=D(),t=T();for(const m of['one','sch','size'])$('m-'+m).setAttribute('aria-pressed',mode==m);for(const u of['mm','in'])$('u-'+u).setAttribute('aria-pressed',unit==u);
+ const h=has();$('sizes').innerHTML=DATA.map((q,i)=>mode=='size'&&!h.includes(i)?'':chip(i,q.n+'″',i==si)).join('');
+ $('scheds').innerHTML=mode=='size'?K.map(k=>chip(k,k,k==sc)).join(''):groups(d).map(g=>chip(g.k[0],g.k.join(' / '),g.k.includes(sc))).join('');
+ center($('sizes'));center($('scheds'));
+ $('read').innerHTML=[['Exterior',od(d),'out'],['Espesor',wall(t),'wall'],['Interior',bore(d,t),'in'],['Peso',kg(d,t).toFixed(1)+' kg/m','']].map(([a,b,c])=>`<div><dt>${a}</dt><dd${c?` style="color:${PARTS.find(p=>p.id==c).c}"`:''}>${b}</dd></div>`).join('');
+ const x=text();$('say').innerHTML=`<b>${x[0]}</b>${x[1]}`;
+ $('tab').innerHTML='<thead><tr><th scope="col">Medida</th><th scope="col">Exterior</th>'+K.map(k=>`<th scope="col">${k}</th>`).join('')+'</tr></thead><tbody>'+DATA.map((q,i)=>`<tr><th scope="row">${q.n}″</th><td>${unit=='mm'?q.m.toFixed(1):q.o.toFixed(3)}</td>`+K.map(k=>q.t[k]?`<td><button data-i="${i}" data-k="${k}" aria-label="${q.n} pulgadas, ${nm(k)}" aria-pressed="${i==si&&k==sc}">${unit=='mm'?fx(q.t[k]*25.4,2):q.t[k].toFixed(3)}</button></td>`:'<td class="no">–</td>').join('')+'</tr>').join('')+'</tbody>';
+ $('zoom').setAttribute('aria-pressed',near);$('zoom').setAttribute('aria-label',near?'Ver completo':'Acercar a la pared');$('zoom').innerHTML=`<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6${near?'':'M10.5 7.5v6'}"/></svg>`;
+ redraw()};
+const setSize=i=>{si=i;part=null;if(!D().t[sc])sc='40';ui()};
+const setSch=k=>{sc=k;part=null;if(!D().t[sc]){const h=has();si=h.reduce((a,b)=>abs(b-si)<abs(a-si)?b:a)}ui()};
+const setMode=m=>{mode=m;part=null;near=false;front();ui()};
+$('sizes').onclick=e=>{const b=e.target.closest('button');if(b)setSize(+b.dataset.v)};
+$('scheds').onclick=e=>{const b=e.target.closest('button');if(b)setSch(b.dataset.v)};
+for(const m of['one','sch','size'])$('m-'+m).onclick=()=>setMode(m);
+for(const u of['mm','in'])$('u-'+u).onclick=()=>{unit=u;ui()};
+const show=()=>$('stage').scrollIntoView({behavior:still?'auto':'smooth',block:'center'});
+$('tab').onclick=e=>{const b=e.target.closest('button');if(!b)return;si=+b.dataset.i;sc=b.dataset.k;setMode('one');show()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if((b.dataset.p=='bevel'||b.dataset.p=='land')&&T()*25.4<3){si=9;sc='40'}setMode('one');part=b.dataset.p;ui();show()};
+$('zoom').onclick=()=>{near=!near;ui()};
+
+function capGeo(p){const g=new THREE.BufferGeometry(),n=p.length/3,N=new Float32Array(n*3),U=new Float32Array(n*2);for(let i=0;i<n;i++){N[i*3+2]=1;U[i*2]=p[i*3]/1.6;U[i*2+1]=p[i*3+1]/1.6}
+ g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));return g}
+
+const stage=$('stage');let R;
+try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){$('load').innerHTML='Este navegador no puede mostrar gráficos 3D. La tabla de espesores está más abajo.'}
+if(R)start();
+function start(){
+ R.setPixelRatio(min(devicePixelRatio||1,2));R.setClearColor(0,0);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,10,600);
+ {// estudio de luz para los reflejos
+  const s=new THREE.Scene();s.background=new THREE.Color('#2c4a50');
+  const box=(c,i,x,y,z,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+  box('#fff',7,-7,7,6,6,8);box('#fff',3,8,3,5,2.5,10);box('#cfe',2.2,0,10,-2,12,6);box('#9fd8e0',2.4,-6,2,-9,5,9);box('#fff',1.6,7,1,-8,3,9);
+  const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(s,.03).texture}
+ scene.add(new THREE.HemisphereLight('#ffffff','#3d6a70',.45));
+ const sun=new THREE.DirectionalLight('#fff6e6',1.75);sun.position.set(-20,30,48);sun.target.position.set(0,0,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-26,right:26,top:34,bottom:-34,near:5,far:120});sun.shadow.bias=-.0006;sun.shadow.normalBias=.08;sun.shadow.radius=4;scene.add(sun,sun.target);
+ const back=new THREE.DirectionalLight('#bfeaf2',1.1);back.position.set(25,20,-45);scene.add(back);
+
+ const cv=(w,h,d)=>{const c=document.createElement('canvas');c.width=w;c.height=h;d(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+ const hatch=cv(64,64,(g,w)=>{g.fillStyle='#fff';g.fillRect(0,0,w,w);g.strokeStyle='#d9d9d9';g.lineWidth=5;for(let i=-1;i<4;i++){g.beginPath();g.moveTo(i*32-8,w+8);g.lineTo(i*32+w+8,-8);g.stroke()}});
+ hatch.wrapS=hatch.wrapT=THREE.RepeatWrapping;hatch.generateMipmaps=true;
+ const mats=[],picks=[];
+ const mat=(part,c,o={})=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.42,metalness:.08,envMapIntensity:.55,...o});m.userData={part,base:m.color.clone(),k:1};mats.push(m);return m};
+ const add=(g,m,parent=scene)=>{const o=new THREE.Mesh(g,m);o.receiveShadow=true;o.castShadow=true;o.userData.part=m.userData.part;parent.add(o);picks.push(o);return o};
+ const cut=(part,c)=>{const k=new THREE.Color(c).lerp(new THREE.Color('#fff'),.06);return mat(part,k,{map:hatch,roughness:.75,metalness:0,envMapIntensity:.3,emissive:k.clone(),emissiveIntensity:.12})};
+
+
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,34),null);
+ {const t=cv(256,256,(g)=>{const q=g.createRadialGradient(128,128,10,128,128,126);q.addColorStop(0,'rgba(3,20,24,.6)');q.addColorStop(1,'rgba(3,20,24,0)');g.fillStyle=q;g.fillRect(0,0,256,256)});
+  floor.material=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false});floor.rotation.x=-PI/2;floor.position.z=-3;scene.add(floor)}
+ let G=new THREE.Group();scene.add(G);
+ // tira de revolución de media vuelta entre dos puntos [r,y]
+ const rev=(a,b)=>{const P=[],N=[],I=[],S=96,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nr=dy/L,ny=-dx/L;
+  for(let s=0;s<=S;s++){const t=s/S*PI,c=cos(t),z=-sin(t);P.push(a[0]*c,a[1],a[0]*z,b[0]*c,b[1],b[0]*z);N.push(nr*c,ny,nr*z,nr*c,ny,nr*z);if(s<S){const k=s*2;I.push(k,k+2,k+1,k+1,k+2,k+3)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setIndex(I);return g};
+ const caps=pts=>{const p=[];for(let i=1;i<pts.length-1;i++){for(const k of[0,i,i+1])p.push(pts[k][0],pts[k][1],0);for(const k of[0,i+1,i])p.push(-pts[k][0],pts[k][1],0)}return capGeo(p)};
+ const RAMP=['#ffe27a','#ffb03a','#f4683f','#e23b7d','#9a63ee'].map(c=>new THREE.Color(c));
+ const ramp=f=>{const x=clamp(f,0,1)*(RAMP.length-1),i=min(x|0,RAMP.length-2);return RAMP[i].clone().lerp(RAMP[i+1],x-i)};
+ const LEN=30;let segs=[],an=null,key='',W=1,Hh=1,TH=48,dirty=true,widths={};
+ const wipe=()=>{G.traverse(o=>{if(o.geometry){o.geometry.dispose();if(o.material.map&&o.material.map!=hatch)o.material.map.dispose();o.material.dispose()}});scene.remove(G);G=new THREE.Group();scene.add(G);mats.length=picks.length=0;segs=[];an=null};
+ const flat=o=>{o.castShadow=false;return o};
+ const buildOne=()=>{const d=D(),R=10,s=R/(d.o/2),t=T()*s,r=R-t,h=LEN/2,bv=T()*25.4>=3,ld=bv?1.6/25.4*s:t,e=bv?(t-ld)*tan(37.5*PI/180):0;
+  const O=new THREE.Group();O.rotation.z=-PI/2;G.add(O);
+  const m=(id,c,o)=>mat(id,c,{side:2,...o});
+  add(rev([R,-h+e],[R,h-e]),m('out',PARTS[0].c,{metalness:.25,roughness:.36}),O);add(rev([r,h],[r,-h]),m('in',PARTS[2].c,{metalness:.1,roughness:.4}),O);
+  const lm=m('land',bv?PARTS[4].c:PARTS[1].c),bm=m('bevel',PARTS[3].c);
+  add(rev([r+ld,h],[r,h]),lm,O);add(rev([r,-h],[r+ld,-h]),lm,O);if(bv){add(rev([R,h-e],[r+ld,h]),bm,O);add(rev([r+ld,-h],[R,-h+e]),bm,O)}
+  flat(add(caps(bv?[[r,-h],[r+ld,-h],[R,-h+e],[R,h-e],[r+ld,h],[r,h]]:[[r,-h],[R,-h],[R,h],[r,h]]),cut('wall',PARTS[1].c),O));
+  // leyenda pintada por fuera, como en un tubo real
+  const tx=cv(1024,160,g=>{g.fillStyle='#fff6e4';g.textAlign='center';g.textBaseline='middle';g.font='600 104px "Barlow Semi Condensed","Arial Narrow",sans-serif';g.fillText(`${d.n}″  ${/^\d/.test(sc)?'CÉD '+sc:sc}  ${d.m.toFixed(1)} × ${fx(T()*25.4,2)} mm`,512,84,1000)});
+  const P=[],U=[],I=[],N=[],n=14;for(let j=0;j<=n;j++)for(let i=0;i<=1;i++){const a=(j/n-.5)*.36+.12,x=mix(-11,11,i);P.push(x,(R+.03)*sin(a),-(R+.03)*cos(a));N.push(0,sin(a),-cos(a));U.push(1-i,j/n);if(!i&&j<n){const k=j*2;I.push(k,k+2,k+1,k+1,k+2,k+3)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);flat(add(g,m('out','#fff',{map:tx,transparent:true,roughness:.8,polygonOffset:true,polygonOffsetFactor:-2}),G));
+  an={R,r,t,ld,e,h,bv};floor.position.y=-R-1.6};
+ const buildStack=()=>{const list=mode=='sch'?groups(D()).map(g=>({t:g.t,o:D().o,l:(/^\d/.test(g.k[0])?'Céd ':'')+g.k.join(' / '),v:g.k[0],on:g.k.includes(sc)})):has().map(i=>({t:DATA[i].t[sc],o:DATA[i].o,l:DATA[i].n+'″',v:i,on:i==si}));
+  const n=list.length,s=10/(max(...list.map(q=>q.o))/2),L=TH/n,gap=min(.22,L*.08);
+  list.forEach((q,i)=>{const R=q.o/2*s,r=R-q.t*s,y1=TH/2-i*L,y0=y1-L+gap,c=ramp(n>1?i/(n-1):0),v=q.v;
+   const outM=mat(v,'#8fa3ab',{side:2,metalness:.45,roughness:.38}),inM=mat(v,c.clone().lerp(new THREE.Color('#ffffff'),.12),{side:2,roughness:.5}),ed=mat(v,c,{side:2,roughness:.5});
+   add(rev([R,y0],[R,y1]),outM,G);add(rev([r,y1],[r,y0]),inM,G);add(rev([R,y1],[r,y1]),ed,G);add(rev([r,y0],[R,y0]),ed,G);flat(add(caps([[r,y0],[R,y0],[R,y1],[r,y1]]),cut(v,c),G));
+   segs.push({...q,R,r,y:(y0+y1)/2,L,c:'#'+c.getHexString()})});floor.position.y=-TH/2-1};
+
+ // ───────── Etiquetas ─────────
+ const tags=$('tags'),lines=$('lines');
+ const mkTags=()=>{widths={};
+  if(mode=='one'){const val={out:od(D()),wall:wall(T()),in:bore(D(),T())};tags.innerHTML=PARTS.filter(p=>an.bv||!['bevel','land'].includes(p.id)).map(p=>`<button class="tag" data-p="${p.id}" aria-pressed="${p.id==part}" style="--c:${p.c}"><i></i>${p.n}${val[p.id]?' <b>'+val[p.id]+'</b>':''}</button>`).join('');
+   lines.innerHTML=PARTS.map(p=>`<g data-p="${p.id}"><line/><circle r="4"/></g>`).join('')+['out','in','wall'].map(k=>`<line class="dim" id="d-${k}" style="stroke:${k=='in'?'#0b3a5c':k=='wall'?'#3a1c00':PARTS[0].c}"/>`).join('')}
+  else{tags.innerHTML=segs.map(q=>`<button class="tag" data-v="${q.v}" aria-pressed="${q.on}" style="--c:${q.c}"><i></i>${q.l} <b>${wall(q.t)}</b></button>`).join('');lines.innerHTML=segs.map(()=>'<g><line/><circle r="3"/></g>').join('')}};
+ redraw=()=>{const k=[mode,si*(mode!='size'),mode!='size'||sc,mode=='one'&&sc,TH].join();
+  if(k!=key){const m=key.split(',')[0];wipe();mode=='one'?buildOne():buildStack();key=k;R.shadowMap.needsUpdate=true}
+  else for(const q of segs)q.on=mode=='sch'?D().t[sc]==q.t:q.v==si;
+  mkTags();dirty=true};
+ tags.addEventListener('click',e=>{const b=e.target.closest('.tag');if(!b||moved>5)return;tap(b.dataset.p||b.dataset.v)});
+ const tap=id=>{if(mode=='one'){part=part==id?null:id;ui()}else if(mode=='sch')setSch(String(id));else setSize(+id)};
+
+ // ───────── Cámara y gestos ─────────
+ const HOME={one:[.5,.3],sch:[.34,.3],size:[.34,.26]};let [az,el]=HOME.one,taz=az,tel=el,zoom=1,tz=1,nr=0;
+ const look=new THREE.Vector3(),want=new THREE.Vector3(),nearP=new THREE.Vector3(),v=new THREE.Vector3();let nearS=12,off=0;
+ front=()=>{const h=HOME[mode];taz=round((taz-h[0])/(2*PI))*2*PI+h[0];tel=h[1];tz=1};
+ $('home').onclick=()=>{near=false;part=null;front();ui()};
+ const labW=()=>mode=='one'?0:max(0,...segs.map((q,i)=>widths[i]??0))+46;
+ const place=()=>{const a=W/Hh,tn=tan(cam.fov*PI/360),lw=labW(),one=mode=='one';
+  const q=segs.find(q=>q.on);
+  if(one)want.set(LEN/2-3,-(an.R-an.t/2),0),nearS=max(7,an.t*4);else if(q)want.set(q.R-(q.R-q.r)/2,q.y,0),nearS=max(q.L*2.4,(q.R-q.r)*4,3);
+  nearP.lerp(want,still?1:.2);
+  const full=one?max(33/2/tn,39/2/tn/a):max((TH+9)/2/tn,25/2/tn/(max(W-lw,120)/Hh))+6,d=mix(full,max(nearS/2/tn,nearS/2/tn/a)+6,nr)/zoom;
+  look.set(one?-.8:0,0,0).lerp(nearP,nr);cam.position.set(look.x+sin(az)*cos(el)*d,look.y+sin(el)*d,cos(az)*cos(el)*d);cam.lookAt(look);
+  off=one?0:lw/2*(1-nr)*(W<700?1:.9);cam.near=max(1,d-70);cam.far=d+90;cam.setViewOffset(W,Hh,off,0,W,Hh);cam.updateProjectionMatrix();cam.updateMatrixWorld()};
+ const size=()=>{W=stage.clientWidth;Hh=stage.clientHeight;R.setSize(W,Hh,false);cam.aspect=W/Hh;const h=clamp(round(20*(Hh-50)/clamp(W-225,110,Hh*.62)),26,60);if(abs(h-TH)>2){TH=h;if(mode!='one')redraw()}dirty=true};
+ const pts=new Map();let moved=0,pinch=0,hold=null;stage.prepend(R.domElement);
+ stage.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==1){moved=0;hold=e.target.closest('.tag')}pinch=0});
+ addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];
+  if(pts.size==1){moved+=abs(dx)+abs(dy);if(moved>5){taz-=dx*.0085;tel=clamp(tel+dy*.006,-.5,1.3)}}
+  p[0]=e.clientX;p[1]=e.clientY;
+  if(pts.size==2){moved=99;const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)tz=clamp(tz*d/pinch,.8,4);pinch=d}});
+ const ray=new THREE.Raycaster();
+ const up=e=>{if(!pts.delete(e.pointerId))return;pinch=0;if(e.type=='pointerup'&&moved<=5&&!hold&&!pts.size){const b=stage.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/W*2-1,1-(e.clientY-b.top)/Hh*2),cam);const h=ray.intersectObjects(picks,false)[0];if(h)tap(h.object.userData.part)}};
+ addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ stage.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();tz=clamp(tz*exp(-e.deltaY*.01),.8,4)},{passive:false});
+ stage.addEventListener('keydown',e=>{if(e.target!=stage)return;const k={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(k){taz+=k[0];tel=clamp(tel+k[1],-.5,1.3);e.preventDefault()}else if(e.key=='+')tz=min(4,tz*1.2);else if(e.key=='-')tz=max(.8,tz/1.2)});
+
+ const proj=(x,y,z=0)=>{v.set(x,y,z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*Hh]};
+ const line=(l,a,b)=>{l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1])};
+ const lead=(g,a,b)=>{line(g.firstChild,a,b);const c=g.lastChild;c.setAttribute('cx',b[0]);c.setAttribute('cy',b[1])};
+ const labels=()=>{const T0=[...tags.children],facing=cos(az)*cos(el)>.12;
+  if(mode=='one'){const{R:o,r,t,ld,e,h}=an,xo=-h-2.2,pos={out:['T',0,[xo,o*.35]],wall:['T',1,[h*.5,o-t/2]],in:['B',0,[-h*.55,-r*.3]],bevel:['B',.64,[h-e*.5,-(r+ld+(t-ld)*.5)]],land:['B',1,[h,-(r+ld*.5)]]};
+   const span=min(W-16,Hh*1.25),x0=(W-span)/2;
+   for(const g of lines.querySelectorAll('g'))g.style.display='none';
+   T0.forEach((b,i)=>{const id=b.dataset.p,[s,u,p]=pos[id],vis=facing&&(nr<.5||['wall','bevel','land'].includes(id));b.classList.toggle('off',!vis);if(!vis)return;const w=widths[i]??=b.offsetWidth,x=x0+(span-w)*u,y=s=='T'?8:Hh-40,A=nr>.5&&id=='wall'?proj(h-e-t*1.2,-(o-t/2)):proj(p[0],p[1]);
+    b.style.transform=`translate(${round(x)}px,${round(y)}px)`;const g=lines.querySelector(`g[data-p=${id}]`);g.style.display='';lead(g,[clamp(A[0],x+14,x+w-14),s=='T'?y+30:y],A)});
+   const dim=(k,a,b,on)=>{const l=$('d-'+k);l.style.display=facing&&on?'':'none';const A=proj(...a),B=proj(...b),m=Math.hypot(A[0]-B[0],A[1]-B[1])<24?'none':'';l.style.markerStart=l.style.markerEnd=m;line(l,A,B)};
+   dim('out',[xo,-o],[xo,o],nr<.5);dim('in',[-h*.55,-r],[-h*.55,r],nr<.5);
+   if(nr<.5)dim('wall',[h*.5,o-t],[h*.5,o],1);else dim('wall',[h-e-t*1.2,-o],[h-e-t*1.2,-(o-t)],1);return}
+  const n=segs.length,lw=labW(),st=min(Hh<560?38:66,(Hh-12)/n),mid=proj(0,0)[1],top=clamp(mid-st*n/2,6,max(6,Hh-6-st*n)),x=min(W-lw+38,proj(0,0)[0]+Hh*.42);
+  T0.forEach((b,i)=>{const q=segs[i],g=lines.children[i],vis=facing&&(nr<.5||q.on);widths[i]??=b.offsetWidth;b.classList.toggle('off',!vis);b.classList.toggle('sm',st<32);g.style.display=vis?'':'none';if(!vis)return;const y=nr>.5?10:top+st*i+(st-(st<32?24:30))/2,A=proj((q.R+q.r)/2,q.y);b.style.transform=`translate(${round(x)}px,${round(y)}px)`;lead(g,[x+2,y+(st<32?12:15)],A)})};
+
+ // ───────── Ciclo ─────────
+ let last=0,seen=true;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(stage);
+ $('load').remove();size();const ro=new ResizeObserver(size);ro.observe(stage);
+ document.fonts?.ready.then(()=>{key='';redraw()});
+ const frame=t=>{requestAnimationFrame(frame);if(!seen)return;const dt=min((t-last)/1000,.05)||.016;last=t;const e=still?1:1-exp(-dt*9),c=[az,el,zoom,nr,nearP.y,nearP.x];
+  az+=(taz-az)*e;el+=(tel-el)*e;zoom+=(tz-zoom)*e;nr+=((near?1:0)-nr)*(still?1:1-exp(-dt*6));
+  for(const m of mats){const u=m.userData,k=mode!='one'||!part||u.part==part?1:.3;if(abs(u.k-k)>.004){u.k+=(k-u.k)*e;m.color.copy(u.base).multiplyScalar(u.k);m.envMapIntensity=(u.env??=m.envMapIntensity)*mix(.3,1,u.k);if(m.emissiveIntensity&&m.emissive.r+m.emissive.g>0)m.emissiveIntensity=.12*u.k;dirty=true}}
+  if(!dirty&&![az,el,zoom,nr].some((q,i)=>abs(q-c[i])>1e-5))return;
+  dirty=false;place();if(abs(nearP.y-c[4])+abs(nearP.x-c[5])>1e-3)dirty=true;labels();R.render(scene,cam)};
+ redraw();requestAnimationFrame(frame);
+}
+ui();
+}
+</script>
+</body>
+</html>
