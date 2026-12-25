@@ -2,10 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Cavitación en una bomba | Valvuloide</title>
-<meta name="description" content="Explicación 3D interactiva de la cavitación en una bomba centrífuga: cómo se forman y revientan las burbujas de vapor en el impulsor cuando falta presión en la succión.">
+<title>Cavitación en bombas: qué es y cómo evitarla | Valvuloide</title>
+<meta name="description" content="Qué es la cavitación en una bomba centrífuga y cómo se evita. Mira en 3D cómo se forman y revientan las burbujas en el impulsor.">
 <link rel="canonical" href="https://valvuloide.online/cavitacion/"><meta name="theme-color" content="#01040a"><link rel="icon" href="../assets/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icono-180.png">
-<meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Cavitación en una bomba"><meta property="og:description" content="Explicación 3D interactiva de la cavitación en una bomba centrífuga: cómo se forman y revientan las burbujas de vapor en el impulsor cuando falta presión en la succión."><meta property="og:url" content="https://valvuloide.online/cavitacion/"><meta property="og:image" content="https://valvuloide.online/assets/compartir/cavitacion.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cavitación en una bomba en 3D"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Cavitación en bombas: qué es y cómo evitarla"><meta property="og:description" content="Qué es la cavitación en una bomba centrífuga y cómo se evita. Mira en 3D cómo se forman y revientan las burbujas en el impulsor."><meta property="og:url" content="https://valvuloide.online/cavitacion/"><meta property="og:image" content="https://valvuloide.online/assets/compartir/cavitacion.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cavitación en una bomba en 3D"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://valvuloide.online/cavitacion/#pagina","url":"https://valvuloide.online/cavitacion/","name":"Cavitación en bombas: qué es y cómo evitarla","description":"Qué es la cavitación en una bomba centrífuga y cómo se evita. Mira en 3D cómo se forman y revientan las burbujas en el impulsor.","image":"https://valvuloide.online/assets/compartir/cavitacion.jpg","inLanguage":"es","isAccessibleForFree":true,"publisher":{"@id":"https://valvuloide.online/#org"},"about":"Cavitación en una bomba","learningResourceType":"Modelo 3D interactivo"},{"@type":"Organization","@id":"https://valvuloide.online/#org","name":"Valvuloide","url":"https://valvuloide.online/","logo":"https://valvuloide.online/assets/icono-180.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Valvuloide","item":"https://valvuloide.online/"},{"@type":"ListItem","position":2,"name":"Cavitación en una bomba","item":"https://valvuloide.online/cavitacion/"}]}]}</script>
 <script>if(/[?&]visor/.test(location.search))document.documentElement.classList.add('visor');if(/[?&]mini/.test(location.search))document.documentElement.classList.add('mini','visor');if(/[?&]caso/.test(location.search))document.documentElement.classList.add('caso','visor')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
@@ -86,7 +87,7 @@ header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
 .flow.steam{background:#ffe3c7;color:#3a1d08}
 .read{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:9px}.read dt{font-size:14px;color:var(--soft)}.read dd{margin:0;font:600 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
 </style>
-<link rel="stylesheet" href="../assets/equipo.css?v=my2a5m64">
+<link rel="stylesheet" href="../assets/equipo.css?v=fd6631c6">
 </head>
 <body>
 <nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><span class="der"><button type="button" class="vv-examen">Examen</button><a href="../#buscar"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar equipo</a></span></nav>
@@ -423,7 +424,7 @@ async function start(){
 }
 </script>
 <script type="application/json" id="vv-ex">{"q":"Una bomba está cavitando. ¿Qué NO conviene hacer?","o":["Cerrar más la válvula de succión","Subir el nivel del tanque de succión","Limpiar el filtro de la succión"],"r":"Estrangular la succión le quita todavía más presión. Si hay que regular, se hace en la descarga."}</script>
-<script src="../assets/practica.js?v=my2a5m64"></script>
-<script src="../assets/reporte.js?v=my2a5m64" data-c="ZW5pbG5vLmVkaW9sdXZsYXZAb3RjYXRub2M="></script>
+<script src="../assets/practica.js?v=fd6631c6"></script>
+<script src="../assets/reporte.js?v=fd6631c6" data-c="ZW5pbG5vLmVkaW9sdXZsYXZAb3RjYXRub2M="></script>
 </body>
 </html>
