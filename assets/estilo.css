@@ -201,3 +201,5 @@ html{scroll-padding-top:0}
 .busca p:empty{margin:0}.busca p:not(:empty){margin:10px 0 0}.busca p{font-size:16px;line-height:1.5;color:#d5e3f5}
 .lista b i{display:block;margin-top:4px;font-style:normal;font-weight:500;font-size:.86em;color:#8cc6ff}.lista a[aria-current] b i{color:#000814}
 @media(max-width:1023px){.busca:has(#borrar:not([hidden]))+.familias{display:none}}
+
+.pie p a{color:#fff;display:inline-block;padding:10px 0;text-underline-offset:4px}

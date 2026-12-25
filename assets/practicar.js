@@ -2,7 +2,7 @@
 (()=>{
   const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   const lee=()=>{try{return JSON.parse(localStorage.getItem('valvuloide'))||{}}catch{return{}}},guarda=f=>{const d=lee();f(d);try{localStorage.setItem('valvuloide',JSON.stringify(d))}catch{}};
-  const datos=$('#datos');if(datos)caso(JSON.parse(datos.textContent));else indice();
+  const datos=$('#datos');if(datos)caso(JSON.parse(datos.textContent));else if($('.casos'))indice();
   function indice(){
     const pinta=()=>{
       const d=lee(),ex=d.ex||{},ca=d.casos||{},paso=e=>e&&e[0]/e[1]>=.66;

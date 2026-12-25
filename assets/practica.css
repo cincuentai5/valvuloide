@@ -37,3 +37,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
 .mira iframe{height:calc(100% - 52px)}#aviso{bottom:8px}
 @media(min-width:1000px){body:has(.caso-p) .vv-barra{position:sticky;top:0;z-index:5}.mira{top:60px;height:calc(100svh - 60px)}}
 @media(max-width:999px){.mira iframe{height:calc(100% - 40px)}#aviso{bottom:4px;background:none}}
+/* Acerca de */
+.texto section{max-width:70ch}.texto section p+p{margin-top:12px}.texto .revisadas{margin:18px 0 0;padding:0;list-style:none}.texto .revisadas li{border-top:1px solid #16304f;padding:12px 0}.texto .revisadas a{color:#fff;text-underline-offset:4px}.texto .revisadas span{color:var(--soft);display:block}
+.vv-reportar.boton{margin-top:8px}.caso-p+.vv-rev{position:relative;z-index:3}
