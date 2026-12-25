@@ -95,7 +95,7 @@ header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
 .flow.steam{background:#ffe3c7;color:#3a1d08}
 .read{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:9px}.read dt{font-size:14px;color:var(--soft)}.read dd{margin:0;font:600 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
 </style>
-<link rel="stylesheet" href="../assets/equipo.css?v=my28fos7">
+<link rel="stylesheet" href="../assets/equipo.css?v=my2a5m64">
 </head>
 <body>
 <nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><span class="der"><a href="../practica/">Practica</a><a href="../#buscar"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar equipo</a></span></nav>
@@ -160,14 +160,14 @@ header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
 const PARTS=[
 {id:'ext',n:'Diámetro exterior',c:'#4fa3ff',at:[0,0,0],p:['T',0,0],d:'De orilla a orilla de la brida.'},
  {id:'cir',n:'Círculo de barrenos',c:'#ffd23f',at:[0,0,0],p:['T',1,1],d:'Diámetro del círculo que pasa por el centro de todos los barrenos.'},
- {id:'lar',n:'Largo',c:'#ffffff',at:[0,0,0],p:['T',0,.55],d:'Largo del espárrago completo, de punta a punta.'},
+ {id:'lar',n:'Largo',c:'#ffffff',at:[0,0,0],p:['B',0,0],d:'Largo del espárrago completo, de punta a punta. Mídelo en el que está suelto, abajo de la brida.'},
  {id:'esp',n:'Espárrago',c:'#a9b8c2',at:[0,0,0],p:['T',1,0],d:'Diámetro de la barra roscada.'},
  {id:'lla',n:'Llave',c:'#f08a2c',at:[0,0,0],p:['T',0,1],d:'Medida entre dos caras opuestas de la tuerca.'},
- {id:'bar',n:'Barrenos',c:'#f0408a',at:[0,0,0],p:['B',0,0],d:'Cantidad de agujeros y su diámetro.'},
- {id:'com',n:'Comal',c:'#e2412f',at:[0,0,0],p:['B',0,.5],d:'Diámetro de la placa que se mete entre las bridas para cerrar el paso.'},
+ {id:'bar',n:'Barrenos',c:'#f0408a',at:[0,0,0],p:['B',0,.5],d:'Cantidad de agujeros y su diámetro. El de abajo está vacío para que lo veas: el espárrago entra con holgura.'},
+ {id:'com',n:'Comal',c:'#e2412f',at:[0,0,0],p:['T',0,.5],d:'Diámetro de la placa que se mete entre las bridas para cerrar el paso.'},
  {id:'cue',n:'Cuello',c:'#58c06b',at:[0,0,0],p:['B',0,1],d:'Largo desde la cara de la brida hasta donde se suelda al tubo.'}];
 const VAL0=0,SL=[0,1],SLM=[],MVAL={},INTRO=["",""];
-const VISTA=[0.52,0.2],CEN=[0,0.2],PUNTOS=[[-9.8,-6.8,0],[9.8,-6.8,0],[-9.8,7.4,0],[9.8,7.4,0],[0,-6,-6]],CERCA=[0,4.5,9,8],SPAN=1.3,VCERCA=["lla","esp","bar","lar"],VATRAS=[],GRUPO={},REMAP=id=>id;
+const VISTA=[0.52,0.2],CEN=[0,-0.6],PUNTOS=[[-9.8,-8.1,0],[9.8,-8.1,0],[-9.8,6.6,0],[9.8,6.6,0],[0,-6,-6]],CERCA=[0,4.5,9,8],SPAN=1.3,VCERCA=["lla","esp"],VATRAS=[],GRUPO={},REMAP=id=>id;
 const $=i=>document.getElementById(i);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('list').innerHTML=PARTS.map(p=>`<li><button data-p="${p.id}"><i style="--c:${p.c}"></i><div><b>${p.n}</b><span>${p.t}</span></div></button></li>`).join('');
@@ -398,36 +398,45 @@ async function start(){
 
  // ───────── Este equipo ─────────
  await step(.4,'Torneando la brida…');
- const POD={1:1.315,2:2.375,3:3.5,4:4.5,6:6.625,8:8.625,10:10.75,12:12.75};let G=null,m0=0,p0=0,Q={},GI,GD,GE,GC,GW,SP=[],NU=[],nt,cm=0,gi=0,gap=.16;
- const obj=(k)=>({ext:[-Q.t*.5-.1,Q.R*.98,0],cir:[Q.xr,Q.rc*.93,-Q.rc*.36],lar:[-Q.L*.3,Q.R+.75,.2],esp:[-Q.t*.35,Q.rc,Q.re],lla:[Q.xn,Q.rc-Q.ra*.6,Q.ra*.7],bar:[-Q.t*.6-.1,-Q.rc-Q.rh*.9,.03],com:[0,Q.rj*.93,0],cue:[Q.H*.86,-Q.po*.98,0]})[k];
+ const POD={1:1.315,2:2.375,3:3.5,4:4.5,6:6.625,8:8.625,10:10.75,12:12.75};let G=null,m0=0,p0=0,Q={},GI,GD,GE,GC,GW,GL,GF,SP=[],NU=[],nt,cm=0,gi=0,gap=.16;
+ const obj=(k)=>({ext:[-Q.t*.5-.1,Q.R*.98,0],cir:[Q.xr,Q.rc*.93,-Q.rc*.36],lar:cm>.5?[-Q.t*.35,-Q.rc,Q.re]:[Q.lx-Q.L*.2,Q.ly-Q.re-.45,.3],esp:[-Q.t*.35,Q.rc,Q.re],lla:[Q.xn,Q.rc-Q.ra*.6,Q.ra*.7],bar:cm>.5?[-Q.t*.6-.1,-Q.rc-Q.rh*.9,.03]:[Q.t*.55,-Q.rc,-Q.rh*.8],com:[0,Q.rj*.93,0],cue:[Q.H*.86,-Q.po*.98,0]})[k];
  const cota=(g,x0,y0,x1,y1,part)=>{const L=hypot(x1-x0,y1-y0),e=x1!=x0?'x':'y',o={emissive:COL[part],emissiveIntensity:.12};tubo(part,.055,L,e,(x0+x1)/2,(y0+y1)/2,.25,g,o);for(const s of[-1,1]){const c=add(new THREE.ConeGeometry(.17,.5,14),mat(part,COL[part],o),g);if(e=='x'){c.rotation.z=-s*PI/2;c.position.set(s<0?min(x0,x1)+.25:max(x0,x1)-.25,y0,.25)}else{c.rotation.z=s<0?PI:0;c.position.set(x0,s<0?min(y0,y1)+.25:max(y0,y1)-.25,.25)}}};
+ // disco de la brida con sus barrenos de verdad: medio disco cortado por el centro de dos de ellos
+ const disco=(t,s,g)=>{const{pi,rc,rh,N}=Q,R=Q.R,p=[],arc=(cx,r,a,b,n)=>{for(let i=0;i<=n;i++){const q=a+(b-a)*i/n;p.push([cx+r*cos(q),r*sin(q)])}};arc(0,R,0,PI,120);arc(-rc,rh,PI,0,20);arc(0,pi,PI,0,72);arc(rc,rh,PI,0,20);
+  const hs=[];for(let i=1;i<N/2;i++){const a=i*TAU/N,h=[];for(let j=0;j<28;j++)h.push([rc*cos(a)+rh*cos(j*TAU/28),rc*sin(a)+rh*sin(j*TAU/28)]);hs.push(h)}
+  const o=extr('ext',p,t-.07,s<0?.07:-t,g,{},null,hs);o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0)));
+  const c=add(new THREE.CylinderGeometry(rh-.006,rh-.006,t-.07,30,1,true,PI/2,PI),mat('bar',COL.bar,{side:2,roughness:.6}),g);c.rotation.z=PI/2;c.position.set(s*(t+.07)/2,-rc,0)};
+ // espárrago suelto con rosca, a escala
+ const suelto=(re,L,S)=>{const n=round(L/max(.1,S/8)),h=L/n,p=[[0,-L/2]];for(let i=0;i<n;i++)p.push([re-.55*h,-L/2+i*h],[re,-L/2+(i+.5)*h]);p.push([re-.55*h,L/2],[0,L/2]);const e=ejeX(Q.lx,Q.ly,0,GL);add(lathe(p,false,0)[0],mat('esp',COL.esp,{side:2,...steel}),e)};
  const arma=()=>{
   if(G){scene.remove(G);G.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});mats.splice(m0,Q.mn);picks.splice(p0,Q.pn)}
   m0=mats.length;p0=picks.length;G=grp();SP=[];NU=[];const f=DATOS[iB],b=k=>num(bueno(f,k)),S=11/b('ext'),d=f.dud?.d||f.d,po=(POD[d]||d)/2*S;
   const R=5.5,rc=b('cir')/2*S,re=b('esp')/2*S,rh=b('bar')/2*S,ra=b('lla')/2*S,L=b('lar')*S,H=b('cue')*S,rk=b('com')/2*S,N=+bueno(f,'n'),t=clamp((L-4*re-.3*S)/2,.45,H*.62),pi=po*(d<4?.8:.92),rj=max(po*1.12,rk-.35*S),rub=min(po+t*.55,rc-ra*1.3);
-  Q={S,R,rc,re,rh,ra,L,H,rk,N,t,po,pi,rj,xn:t+re+.08,xr:t+.03,te:max(.22,t*.34)};
+  Q={S,R,rc,re,rh,ra,L,H,rk,N,t,po,pi,rj,xn:t+re+.08,xr:t+.03,te:max(.22,t*.34),lx:-L/2-.35,ly:-R-.45-re};
   GI=grp(0,0,0,G);GD=grp(0,0,0,G);for(const[g,s]of[[GI,-1],[GD,1]]){const e=ejeX(0,0,0,g);if(s<0)e.rotation.z=PI/2;
-   half('ext',[[pi,0],[rj,0],[rj,.07],[R,.07],[R,t],[pi,t]],e);half('cue',[[pi,t],[rub,t],[po,min(H*.88,t+(H-t)*.7)],[po,H],[pi,H]],e);half('tubo',[[pi,H+.05],[po,H+.05],[po,9.6],[pi,9.6]],e,{},'#e8dcc0');half('tubo',[[po-.02,H-.06],[po+.09,H+.02],[po-.02,H+.1]],e,{},'#a48cf5');
+   half('ext',[[pi,0],[rj,0],[rj,.08],[pi,.08]],e);disco(t,s,g);
+   for(const pr of[[[pi,0],[rj,0],[rj,.07],[rc-rh,.07],[rc-rh,t],[pi,t]],[[rc+rh,.07],[R,.07],[R,t],[rc+rh,t]]]){const k=add(lathe(pr,true,0)[1],cut('ext',COL.ext),e);k.position.z=.006;k.castShadow=false}
+   half('cue',[[pi,t],[rub,t],[po,min(H*.88,t+(H-t)*.7)],[po,H],[pi,H]],e);half('tubo',[[pi,H+.05],[po,H+.05],[po,9.6],[pi,9.6]],e,{},'#e8dcc0');half('tubo',[[po-.02,H-.06],[po+.09,H+.02],[po-.02,H+.1]],e,{},'#a48cf5');
    for(const q of[-1,1])caja('bar',t-.02,2*rh,.03,s*(t/2+.04),q*rc,.012,g)}
   const jg=ejeX(0,0,0,G);half('junta',[[pi,-.07],[rj*.97,-.07],[rj*.97,.07],[pi,.07]],jg,{},'#c9d3d8');Q.junta=jg;
-  GE=grp(0,0,0,G);for(let i=0;i<N;i++){const a=i*TAU/N,y=rc*cos(a),z=-rc*sin(a);if(z>.01)continue;SP.push(tubo('esp',re,L,'x',0,y,z,GE,steel));for(const s of[-1,1]){const u=hx(ra*1.1547,2*re,'x',0,y,z,GE,'lla',COL.lla);u.rotation.set(0,0,PI/2);NU.push([u,s]);if(!i&&s>0)nt=u}}
+  GE=grp(0,0,0,G);GF=grp(0,0,0,GE);GL=grp(0,0,0,G);suelto(re,L,S);for(let i=0;i<N;i++){const a=i*TAU/N,y=rc*cos(a),z=-rc*sin(a);if(z>.01)continue;const P=i==N/2?GF:GE;SP.push(tubo('esp',re,L,'x',0,y,z,P,steel));for(const s of[-1,1]){const u=hx(ra*1.1547,2*re,'x',0,y,z,P,'lla',COL.lla);u.rotation.set(0,0,PI/2);NU.push([u,s]);if(!i&&s>0)nt=u}}
   const ar=add(new THREE.TorusGeometry(rc,.075,10,90,PI),mat('cir',COL.cir,{emissive:COL.cir,emissiveIntensity:.12}),GD);ar.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0)));ar.position.x=Q.xr;
-  cota(G,-L/2,R+.75,L/2,R+.75,'lar');cota(G,-8.9,-R,-8.9,R,'ext');cota(GD,0,-R-.7,H,-R-.7,'cue');
+  cota(GL,Q.lx-L/2,Q.ly-re-.45,Q.lx+L/2,Q.ly-re-.45,'lar');cota(G,-8.9,-R,-8.9,R,'ext');cota(GD,0,-R-.7,H,-R-.7,'cue');
   GC=grp(0,0,0,G);{const e=ejeX(0,0,0,GC);half('com',[[0,-Q.te/2],[rk,-Q.te/2],[rk,Q.te/2],[0,Q.te/2]],e);const a=PI/N,w=min(.9,2*rc*sin(PI/N)-2.6*re),h=grp(0,0,0,GC);h.rotation.x=-a;const q0=rk*.96,q1=R+1.5;caja('com',Q.te,q1-q0,max(.2,w),0,(q0+q1)/2,0,h);const an=add(new THREE.TorusGeometry(.42,.13,10,28),mat('com',COL.com),h);an.position.y=q1+.3;an.rotation.y=PI/2}
   // llave de estrella: hueco hexagonal a la medida de la tuerca
   GW=grp(0,rc,0,G);{const ro=ra*1.62,mg=ra*.55,lh=clamp(ra*9,3,6.5),p=[];for(let i=0;i<=30;i++){const a=PI/2+asn(mg/ro)+(TAU-2*asn(mg/ro))*i/30;p.push([ro*cos(a),ro*sin(a)])}p.push([mg,lh],[-mg,lh]);const hu=[];for(let i=0;i<6;i++){const a=i*TAU/6;hu.push([ra*1.18*cos(a),ra*1.18*sin(a)])}const o=extr('lla',p,re*1.3,-re*.65,GW,{metalness:.45,roughness:.3},'#dde6ea',[hu]);o.rotation.y=PI/2}
   Q.mn=mats.length-m0;Q.pn=picks.length-p0;for(const m of mats.slice(m0))m.envMapIntensity=m.envMapIntensity};
- const asn=Math.asin;arma();piso(-7,0,34,24);
+ const asn=Math.asin;arma();piso(-8.7,0,34,24);
  let t0=0;const abre=()=>mode=='comal'||sel=='com'?1:0;
  sim=dt=>{t0+=dt;cm+=(abre()-cm)*(1-exp(-dt*4));if(abs(abre()-cm)<.002)cm=abre();if(mode=='llave')gi+=dt};estado=()=>[cm,gi];
  lamina(0,0,19.2,9,`if(ay<rb&&(x<-.1*tp||tp<.5))c=vec4(mix(vec3(.10,.50,.86),vec3(.06,.40,.76),ay/rb)+.04*onda(x-time*3.*(1.-tp),y,time),.5);`,{rb:Q.pi,tp:0});
  burbujas(70,()=>[-9.4+rnd()*(cm>.5?9:1.5),(rnd()*2-1)*Q.pi*.9,-rnd()*Q.pi*.6,cm>.5?(rnd()-.5)*.5:5+rnd()*2,(rnd()-.5)*.2,.05+rnd()*.05],(x,y)=>abs(x)>9.4||abs(y)>Q.pi||cm>.5&&x>-.3?-1:.7,{q:()=>cm>.5?.5:1});
- aplica=()=>{const g=mix(.14,Q.te+.28,cm);GI.position.x=-g/2;GD.position.x=g/2;const ex=(Q.te+.14)*cm;for(const s of SP)s.scale.y=(Q.L+ex)/Q.L;for(const[u,s]of NU)u.position.x=s*(Q.t+Q.re+.02+g/2);GC.visible=cm>.02;GC.position.y=(1-cm)*13;Q.junta.scale.y=1;Q.junta.visible=cm<.5;U.rb.value=Q.pi;U.tp.value=cm>.6?1:0;
+ aplica=()=>{const g=mix(.14,Q.te+.28,cm);GI.position.x=-g/2;GD.position.x=g/2;const ex=(Q.te+.14)*cm;for(const s of SP)s.scale.y=(Q.L+ex)/Q.L;for(const[u,s]of NU)u.position.x=s*(Q.t+Q.re+.02+g/2);GC.visible=cm>.02;GF.visible=cm>.5;GL.visible=cm<=.5;GC.position.y=(1-cm)*13;Q.junta.scale.y=1;Q.junta.visible=cm<.5;U.rb.value=Q.pi;U.tp.value=cm>.6?1:0;
   GW.visible=mode=='llave';const c=gi%2.4/2.4,av=c<.6?c/.6:1-(c-.6)/.4,a=-.15+1.0472*smoo(av);GW.position.x=nt.position.x;GW.rotation.x=a-.15;nt.rotation.set(mode=='llave'?(c<.6?a-.15:.8972-.15):0,0,PI/2,'XYZ');return round(cm*200)+round(gi*60)*1000+iB+mode};
  const smoo=x=>x*x*(3-2*x);
  const lista=f=>Object.keys(f.dud||{}).filter(k=>k!='d').map(k=>`${NOM[k].toLowerCase()} ${valor(f,k)} (probable ${prob(f,k)})`);
  const aviso=f=>{if(!f.dud)return'';const l=lista(f);return`<p><span class="dud">Por verificar.</span> ${f.dud.d?`Parece ser de ${f.dud.d}". `:''}${l.length?`No cuadra: ${l.slice(0,2).join(', ')}${l.length>2?` y ${l.length-2} más, marcadas en amarillo`:''}. Se usa lo probable.`:''}</p>`};
- const textos=()=>{const f=DATOS[iB],N=+bueno(f,'n');INTRO[0]=`Brida de ${f.d}" clase ${f.c}`;INTRO[1]=`${aviso(f)}<p>Lleva ${N} espárragos de ${fm(bueno(f,'esp'))} por ${fm(bueno(f,'lar'))} y ${N*2} tuercas. Toca una medida para saber qué es.</p>`;
+ const textos=()=>{const f=DATOS[iB],N=+bueno(f,'n');INTRO[0]=`Brida de ${f.d}" clase ${f.c}`;INTRO[1]=`${aviso(f)}<p>Lleva ${N} espárragos de ${fm(bueno(f,'esp'))} por ${fm(bueno(f,'lar'))} y ${N*2} tuercas. Sacamos uno para que veas su largo y el barreno vacío. Toca una medida para saber qué es.</p>`;
   for(const p of PARTS){const v=p.id=='bar'?`${valor(f,'n')} de ${fm(f.bar)}`:valor(f,p.id),du=f.dud&&(f.dud[p.id]||p.id=='bar'&&f.dud.n),pr=du?(p.id=='bar'?`${bueno(f,'n')} de ${fm(bueno(f,'bar'))}`:prob(f,p.id)):'';p.t=`<span class="cod">${du?`<span class="dud">${v} (por verificar)</span>`:v}</span>${du?`Valor probable: ${pr}. `:''}${p.d}`;const b=$('t-'+p.id);if(b)b.innerHTML=`<i></i><span>${p.n}<b${du?' class="d"':''}>${v}</b></span>`;delete widths[p.id]}
   const s=50/(num(bueno(f,'ext'))/2),r=k=>(num(bueno(f,k))/2*s).toFixed(2);let h=`<circle r="50" fill="${COL.ext}"/><circle r="${(Q.rj/5.5*50).toFixed(1)}" fill="#7dbcff"/><circle r="${(Q.pi/5.5*50).toFixed(1)}" fill="#04182c"/><circle r="${r('cir')}" fill="none" stroke="${COL.cir}" stroke-width="1.2" stroke-dasharray="3 2.4"/>`;for(let i=0;i<N;i++){const a=(i+.5)*TAU/N;h+=`<circle cx="${(r('cir')*sin(a)).toFixed(2)}" cy="${(-r('cir')*cos(a)).toFixed(2)}" r="${r('bar')}" fill="#04182c"/>`}$('fr').innerHTML=h;
   $('frt').textContent=`${N} barrenos de ${fm(bueno(f,'bar'))} en un círculo de ${fm(bueno(f,'cir'))}.`};
@@ -437,7 +446,7 @@ async function start(){
  fase=()=>mode+iB+UN;
  TXT=new Proxy({},{get:()=>{const f=DATOS[iB],N=+bueno(f,'n');return mode=='llave'?[`Llave de ${fm(bueno(f,'lla'))}`,`${aviso(f)}<p>Es para tuerca pesada en espárrago de ${fm(bueno(f,'esp'))}. Son ${N*2} tuercas: aprieta de un lado y detén con otra llave igual del otro.</p>`]:[`Comal de ${fm(bueno(f,'com'))}`,`${aviso(f)}<p>Placa ciega que cierra el paso. Cabe justo por dentro de los espárragos, que ahora deben ser más largos que ${fm(bueno(f,'lar'))}.</p>`]}});
  LECT=()=>{const f=DATOS[iB],q=k=>f.dud?.[k]?' (?)':'';return[`${bueno(f,'n')} de ${fm(bueno(f,'esp'))}${q('n')||q('esp')}`,fm(bueno(f,'lla'))+q('lla')]};
- AT=p=>{const q=obj(p.id),s=['cir','cue'].includes(p.id)?GD.position.x:0;return[q[0]+s,q[1],q[2]]};
+ AT=p=>{const q=obj(p.id),s=['cir','cue'].concat(cm>.5?[]:'bar').includes(p.id)?GD.position.x:0;return[q[0]+s,q[1],q[2]]};
  ROTULOS=()=>mode=='comal'?[[-6.4,-7.2,'Con presión',0],[6.4,-7.2,'Aislado',1,'air']]:[];
  setTimeout(()=>{textos();foco();ui()});
 
@@ -518,7 +527,7 @@ async function start(){
 }
 }
 </script>
-<script src="../assets/practica.js?v=my28fos7"></script>
-<script src="../assets/reporte.js?v=my28fos7" data-c="ZW5pbG5vLmVkaW9sdXZsYXZAb3RjYXRub2M="></script>
+<script src="../assets/practica.js?v=my2a5m64"></script>
+<script src="../assets/reporte.js?v=my2a5m64" data-c="ZW5pbG5vLmVkaW9sdXZsYXZAb3RjYXRub2M="></script>
 </body>
 </html>
