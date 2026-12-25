@@ -203,3 +203,5 @@ html{scroll-padding-top:0}
 @media(max-width:1023px){.busca:has(#borrar:not([hidden]))+.familias{display:none}}
 
 .pie p a{color:#fff;display:inline-block;padding:10px 0;text-underline-offset:4px}
+.pie{flex-wrap:wrap}.pie .vv-firma{flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:15px;line-height:1.5;color:#9db3d0}.pie .vv-firma b{color:#fff;font-weight:600}
+@media(max-width:1023px){.pie .vv-firma{flex:none}}

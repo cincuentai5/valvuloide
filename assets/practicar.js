@@ -34,3 +34,10 @@
     conecta();
   }
 })();
+// «Acerca de»: dejar de contar las visitas de este dispositivo
+(()=>{
+  const b=document.getElementById('no-contar'),e=document.getElementById('no-contar-e');if(!b)return;
+  const K='vv-no-contar',no=()=>{try{return localStorage.getItem(K)==='1'}catch{return false}};
+  const pinta=()=>{b.textContent=no()?'Volver a contar mis visitas':'No contar mis visitas';e.textContent=no()?'En este dispositivo tus visitas ya no se cuentan.':'En este dispositivo tus visitas sí se cuentan.'};
+  b.onclick=()=>{const antes=no();try{antes?localStorage.removeItem(K):localStorage.setItem(K,'1')}catch{}pinta();if(no()===antes)e.textContent='Tu navegador no permite guardar esta opción.'};pinta();
+})();
