@@ -88,7 +88,8 @@ header{grid-column:2;grid-row:1;background:var(--deep);padding:34px 30px 22px}
 .flow.steam{background:#ffe3c7;color:#3a1d08}
 .read{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:9px}.read dt{font-size:14px;color:var(--soft)}.read dd{margin:0;font:600 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
 </style>
-<link rel="stylesheet" href="../assets/equipo.css?v=5183cbf9">
+<link rel="stylesheet" href="../assets/equipo.css?v=ed02b948">
+<script src="../assets/sin3d.js?v=ed02b948"></script>
 </head>
 <body>
 <nav class="vv-barra" aria-label="Sitio"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#218eff" d="M3 20h15.5L32 43.5 45.500 20H61L38.500 60h-13z"/><path fill="#fff" d="M16 5h32v7H35.500v19L32 37l-3.500-6V12H16z"/></svg>Valvuloide</a><span class="der"><button type="button" class="vv-examen">Examen</button><a href="../#buscar"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar equipo</a></span></nav>
@@ -234,7 +235,7 @@ function lathe(prof,half=true,ch=.09){
 
 
 const stage=$('stage');let R;
-try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){$('load').innerHTML='Este navegador no puede mostrar gráficos 3D. La explicación de las piezas está más abajo.'}
+try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){window.vvSin3D?vvSin3D($('load'),'La explicación de las piezas está más abajo.'):$('load').textContent='Este navegador no puede mostrar gráficos 3D. La explicación de las piezas está más abajo.'}
 if(R)start();
 async function start(){
  const step=async(v,t)=>{$('bar').value=v;$('loadtxt').textContent=t;await new Promise(r=>setTimeout(r,20))};
@@ -435,7 +436,7 @@ async function start(){
 }
 </script>
 <script type="application/json" id="vv-ex">{"q":"La bomba golpea, pero no entrega producto. ¿Qué es lo más común?","o":["Tiene aire atrapado","Tiene la carrera al máximo","El producto está muy limpio"],"r":"El aire se comprime y se estira en cada golpe, así que las bolas no abren. Hay que purgar."}</script>
-<script src="../assets/practica.js?v=5183cbf9"></script>
-<script src="../assets/reporte.js?v=5183cbf9" data-c="ZW5pbG5vLmVkaW9sdXZsYXZAb3RjYXRub2M="></script>
+<script src="../assets/practica.js?v=ed02b948"></script>
+<script src="../assets/reporte.js?v=ed02b948" data-c="ZW5pbG5vLmVkaW9sdXZsYXZAb3RjYXRub2M="></script>
 </body>
 </html>

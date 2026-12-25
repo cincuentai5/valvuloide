@@ -205,3 +205,16 @@ html{scroll-padding-top:0}
 .pie p a{color:#fff;display:inline-block;padding:10px 0;text-underline-offset:4px}
 .pie{flex-wrap:wrap}.pie .vv-firma{flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:15px;line-height:1.5;color:#9db3d0}.pie .vv-firma b{color:#fff;font-weight:600}
 @media(max-width:1023px){.pie .vv-firma{flex:none}}
+/* Aviso de 3D apagado (sin3d.js): la portada deja de ser fija para que quepa */
+.vv-sin3d{max-width:460px;margin:auto;text-align:left;font-size:16px;line-height:1.5;color:#d3dff0;pointer-events:auto;cursor:auto;user-select:text;-webkit-user-select:text}
+.vv-sin3d>b{display:block;color:#fff;font-weight:600;font-size:22px;line-height:1.25}
+.vv-sin3d p{margin:10px 0 0}
+.vv-sin3d kbd{font:500 15px/1.4 ui-monospace,Consolas,monospace;color:#fff;background:#0b2340;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.vv-sin3d button{margin-top:18px;min-height:44px;padding:10px 20px;border:0;border-radius:999px;background:#218eff;color:#01040a;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer}
+.vv-sin3d button:hover{background:#4ea5ff}.vv-sin3d button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vv-sin3d{margin:0}
+.sin3d main{height:0;position:absolute;top:0}
+.sin3d .hero-ui{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-content:space-between;align-items:end;gap:40px;min-height:100vh;padding:130px 40px 64px}
+.sin3d #aviso3d{grid-column:1/-1}
+.sin3d .hero-title,.sin3d .hero-copy{position:static;width:auto;transform:none!important}
+@media(max-width:900px){.sin3d .hero-ui{grid-template-columns:minmax(0,1fr);padding:112px 24px 48px;gap:32px}}

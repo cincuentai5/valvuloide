@@ -62,3 +62,15 @@
 .vv-firma{background:#01040a;border-top:1px solid #16304f;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:20px max(16px,calc(50vw - 600px)) 28px;font:400 15px/1.5 Barlow,"Segoe UI",sans-serif;color:#9db3d0}
 .vv-firma b{color:#fff;font-weight:600}
 .visor .vv-firma,.mini .vv-firma,.examen .vv-firma{display:none!important}
+/* Aviso de 3D apagado (sin3d.js) */
+.vv-sin3d{max-width:460px;margin:auto;text-align:left;font-size:16px;line-height:1.5;color:#d3dff0;pointer-events:auto;cursor:auto;user-select:text;-webkit-user-select:text}
+.vv-sin3d>b{display:block;color:#fff;font-weight:600;font-size:22px;line-height:1.25}
+.vv-sin3d p{margin:10px 0 0}
+.vv-sin3d kbd{font:500 15px/1.4 ui-monospace,Consolas,monospace;color:#fff;background:#0b2340;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.vv-sin3d button{margin-top:18px;min-height:44px;padding:10px 20px;border:0;border-radius:999px;background:#218eff;color:#01040a;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer}
+.vv-sin3d button:hover{background:#4ea5ff}.vv-sin3d button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vv-tapa{position:absolute;inset:0;z-index:20;display:grid;place-content:center;padding:24px;background:#0a2747}
+.visor .vv-sin3d .extra{display:none}
+.app:has(.vv-sin3d) .tools,.app:has(.vv-sin3d) #tags,.app:has(.vv-sin3d) #stage>svg{display:none!important}
+#stage:has(.vv-sin3d){touch-action:auto}
+@media(max-width:899px){#stage:has(.vv-sin3d){height:auto!important;min-height:clamp(400px,57svh,640px)}#stage:has(.vv-sin3d) #load,.vv-tapa{position:relative;inset:auto;padding:130px 20px 32px}}

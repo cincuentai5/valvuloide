@@ -16,10 +16,12 @@
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
-<link rel="stylesheet" href="assets/estilo.css?v=5183cbf9">
+<link rel="stylesheet" href="assets/estilo.css?v=ed02b948">
+<script src="assets/sin3d.js?v=ed02b948"></script>
 <script>
 // Si no hay WebGL o la escena falla, la página se muestra sin 3D en lugar de quedarse cargando.
-function sin3D(){document.documentElement.classList.add('sin3d');document.documentElement.classList.remove('is-loading')}
+function sin3D(){document.documentElement.classList.add('sin3d');document.documentElement.classList.remove('is-loading');
+  var a=document.getElementById('aviso3d');if(a&&!a.firstChild&&window.vvSin3D)vvSin3D(a,'Las páginas de cada equipo explican sus piezas por escrito.')}
 addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.js')>0)sin3D()});
 </script>
 <noscript><style>.preloader,#scene,.logo-flight,.second-ui{display:none!important}.site-header,.hero-ui *{opacity:1!important;transform:none!important;filter:none!important}main{height:100vh!important}</style></noscript>
@@ -41,6 +43,7 @@ addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.j
 </header>
 
 <section class="hero-ui" aria-label="Presentación">
+  <div id="aviso3d"></div>
   <div class="hero-title"><span class="kicker"><i></i>Anatomía industrial</span><h1>La industria por dentro</h1></div>
   <div class="hero-copy"><p>64 modelos 3D para ver por dentro válvulas, bombas, calderas, compresores, motores y más. Gíralos, ábrelos, ciérralos y mira qué pasa adentro.</p><div class="actions"><a class="pill primary" href="#equipos">Ver equipos</a><a class="pill light" href="#comparar">Comparar válvulas</a></div></div>
 </section>
@@ -211,7 +214,7 @@ addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('escena.j
 
 <footer class="pie"><span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#marca"/></svg><span>Valvuloide</span></span><p>Modelos didácticos. Para seleccionar u operar un equipo real, usa los datos del fabricante y las normas que apliquen. <a href="acerca/">Acerca de Valvuloide</a></p><div class="vv-firma"><span>Creado por <b>Damian</b> <span aria-hidden="true">👽</span></span><span>© 2026 Valvuloide</span></div></footer>
 </div>
-<script src="assets/escena.js?v=5183cbf9"></script>
-<script src="assets/visor.js?v=5183cbf9"></script>
+<script src="assets/escena.js?v=ed02b948"></script>
+<script src="assets/visor.js?v=ed02b948"></script>
 </body>
 </html>
