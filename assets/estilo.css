@@ -218,3 +218,11 @@ html{scroll-padding-top:0}
 .sin3d #aviso3d{grid-column:1/-1}
 .sin3d .hero-title,.sin3d .hero-copy{position:static;width:auto;transform:none!important}
 @media(max-width:900px){.sin3d .hero-ui{grid-template-columns:minmax(0,1fr);padding:112px 24px 48px;gap:32px}}
+/* diez familias: dos filas de cinco en computadora; tarjetas bajas en pantallas cortas */
+@media(min-width:901px){.feature-grid{grid-template-columns:repeat(5,1fr)}.feature-grid article{height:226px;padding:18px}}
+@media(min-width:1360px){.feature-grid article{height:200px;padding:20px}}
+@media(min-width:901px) and (max-height:740px){.feature-grid article{height:96px}.feature-grid p{display:none}}
+@media(max-width:900px){.feature-grid article:last-child{grid-column:auto;height:auto}}
+@media(max-width:560px) and (max-height:760px){.feature-grid{gap:8px;bottom:16px}.feature-grid article{height:58px;padding:8px 14px;border-radius:16px}.feature-grid h3{margin:0}.feature-grid article>span{font-size:12px}}
+@media(min-width:1360px) and (min-height:660px){.feature-grid article{height:200px}.feature-grid p{display:block}}
+@media(max-width:380px){.second-ui h2{font-size:32px!important}}
