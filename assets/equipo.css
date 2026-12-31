@@ -74,3 +74,8 @@
 .app:has(.vv-sin3d) .tools,.app:has(.vv-sin3d) #tags,.app:has(.vv-sin3d) #stage>svg{display:none!important}
 #stage:has(.vv-sin3d){touch-action:auto}
 @media(max-width:899px){#stage:has(.vv-sin3d){height:auto!important;min-height:clamp(400px,57svh,640px)}#stage:has(.vv-sin3d) #load,.vv-tapa{position:relative;inset:auto;padding:130px 20px 32px}}
+
+/* Tabla comparativa dentro de la guía */
+.vv-guia .comp{margin-top:40px}.vv-guia table{width:100%;border-collapse:collapse;text-align:left}.vv-guia th,.vv-guia td{padding:12px 20px 12px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}.vv-guia thead th,.vv-guia thead td{border-top:0;font-weight:600}.vv-guia tbody th{font-weight:600;width:26%}.vv-guia tbody td{width:37%;color:var(--soft)}
+.vv-guia .dos>div+div{margin-top:40px}.vv-guia a.enlace{display:inline;min-height:0;padding:0;color:var(--water);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:599px){.vv-guia thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vv-guia table,.vv-guia tbody,.vv-guia tr,.vv-guia tbody th,.vv-guia tbody td{display:block;width:auto;border:0;padding:0}.vv-guia tr{border-top:1px solid var(--line);padding:12px 0}.vv-guia tbody td{margin-top:4px}.vv-guia tbody td::before{content:attr(data-c)": ";color:var(--ink);font-weight:600}}
